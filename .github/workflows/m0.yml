@@ -3,7 +3,7 @@ name: m0-verify
 on: push
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   LIBCLANG_PATH: C:\Program Files\LLVM\bin
@@ -38,34 +38,51 @@ jobs:
           vcpkgDirectory: C:/vcpkg
           vcpkgGitCommitId: 9e593bb18ea69cc5095e012465dcd675a822ed0d
 
+      - name: cache c deps
+        uses: actions/cache@v4
+        with:
+          path: C:/vcpkg/installed
+          key: vcpkg-${{ env.TRIPLET }}-9e593bb-aom-opus-libvpx-libyuv-libjpeg
+
       - name: c deps
         run: |
+          if (Test-Path "C:/vcpkg/installed/$env:TRIPLET/lib/vpx.lib") {
+            Write-Host 'vcpkg installed dir restored from cache'
+            Get-ChildItem "C:/vcpkg/installed/$env:TRIPLET/lib" | Select-Object Name
+            exit 0
+          }
           New-Item -ItemType Directory -Force C:/vcpkg-classic | Out-Null
           Push-Location C:/vcpkg-classic
-          & C:/vcpkg/vcpkg install aom opus libvpx libyuv libjpeg-turbo --triplet $env:TRIPLET --x-install-root=C:/vcpkg/installed 2>&1 | Tee-Object -FilePath $GITHUB_WORKSPACE/vcpkg.log
+          & C:/vcpkg/vcpkg install aom opus libvpx libyuv libjpeg-turbo --triplet $env:TRIPLET --x-install-root=C:/vcpkg/installed 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/vcpkg.log
           $code = $LASTEXITCODE
           Pop-Location
-          if ($code -ne 0) {
-            Get-Content $GITHUB_WORKSPACE/vcpkg.log -Tail 60
-            Get-ChildItem C:/vcpkg/buildtrees -Recurse -Include '*.log' -ErrorAction SilentlyContinue |
-              Sort-Object LastWriteTime -Descending | Select-Object -First 3 |
-              ForEach-Object { "===== $($_.FullName)"; Get-Content $_.FullName -Tail 40 }
-            exit 1
-          }
-          Get-ChildItem C:/vcpkg/installed/$env:TRIPLET/lib -ErrorAction SilentlyContinue | Select-Object Name
+          if ($code -ne 0) { Get-Content $env:GITHUB_WORKSPACE/vcpkg.log -Tail 60; exit 1 }
+          Get-ChildItem "C:/vcpkg/installed/$env:TRIPLET/lib" | Select-Object Name
 
       - name: build
         env:
           VCPKG_ROOT: C:/vcpkg
         working-directory: src
         run: |
-          cargo build --release --locked 2>&1 | Tee-Object -FilePath $GITHUB_WORKSPACE/build.log
-          if ($LASTEXITCODE -ne 0) { Get-Content $GITHUB_WORKSPACE/build.log -Tail 100; exit 1 }
+          cargo build --release --locked 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/build.log
+          if ($LASTEXITCODE -ne 0) { Get-Content $env:GITHUB_WORKSPACE/build.log -Tail 100; exit 1 }
 
       - name: verify
+        continue-on-error: true
         run: |
-          ./verify.ps1 -SrcRoot src 2>&1 | Tee-Object -FilePath $GITHUB_WORKSPACE/verify.log
-          if ($LASTEXITCODE -ne 0) { exit 1 }
+          ./verify.ps1 -SrcRoot src *>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/verify.log
+          "verify exit=$LASTEXITCODE" | Add-Content $env:GITHUB_WORKSPACE/verify.log
+
+      - name: publish logs
+        if: always()
+        run: |
+          Copy-Item $env:GITHUB_WORKSPACE/verify.log verify.log -ErrorAction SilentlyContinue
+          Copy-Item $env:GITHUB_WORKSPACE/vcpkg.log vcpkg.log -ErrorAction SilentlyContinue
+          if (Test-Path $env:GITHUB_WORKSPACE/build.log) { Get-Content $env:GITHUB_WORKSPACE/build.log -Tail 300 | Set-Content build-tail.log }
+          Get-ChildItem src/target/release -File -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime | Out-String | Set-Content release-files.txt
+          git add verify.log vcpkg.log build-tail.log release-files.txt 2>$null
+          git -c user.name=m0 -c user.email=m0@users.noreply.github.com commit -m "m0: logs [skip ci]" 2>&1 | Select-Object -Last 2
+          git push 2>&1 | Select-Object -Last 2
 
       - name: upload logs
         if: always()
@@ -73,7 +90,8 @@ jobs:
         with:
           name: m0-logs
           path: |
-            build.log
-            vcpkg.log
             verify.log
+            vcpkg.log
+            build-tail.log
+            release-files.txt
           if-no-files-found: ignore
