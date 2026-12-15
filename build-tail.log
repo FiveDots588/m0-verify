@@ -297,4 +297,4 @@ warning: linker stdout: liblibsodium_sys-8526f7f0488f2475.rlib(codecs.obj) : war
   = note: `#[warn(linker_messages)]` on by default
 
 warning: `rustdesk` (bin "rustdesk") generated 1 warning
-    Finished `release` profile [optimized] target(s) in 12m 01s
+    Finished `release` profile [optimized] target(s) in 11m 31s

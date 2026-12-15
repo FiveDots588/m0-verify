@@ -1,40 +1,31 @@
-===== 1. product shape =====
+===== 1. build output shape =====
 top-level files: .cargo-artifact-lock, .cargo-build-lock, .cargo-lock, liblibrustdesk.d, liblibrustdesk.rlib, librustdesk.d, librustdesk.dll, librustdesk.dll.exp, librustdesk.dll.lib, librustdesk.lib, librustdesk.pdb, naming.d, naming.exe, naming.pdb, rustdesk.d, rustdesk.exe, rustdesk.pdb, service.d, service.exe, service.pdb
 top-level dirs : build, examples, incremental
 PASS  exe-present :: src\target\release\rustdesk.exe
-FAIL  only-rustdesk-exe :: .cargo-artifact-lock,.cargo-build-lock,.cargo-lock,liblibrustdesk.d,liblibrustdesk.rlib,librustdesk.d,librustdesk.dll,librustdesk.dll.exp,librustdesk.dll.lib,librustdesk.lib,librustdesk.pdb,naming.d,naming.exe,naming.pdb,rustdesk.d,rustdesk.exe,rustdesk.pdb,service.d,service.exe,service.pdb
-FAIL  no-librustdesk-dll :: librustdesk.dll absent
-PASS  no-data-dir :: data/ absent
-PASS  no-sciter-dll :: sciter.dll absent
+PASS  no-data-dir-in-build :: data/ absent
+PASS  no-sciter-dll-in-build :: sciter.dll absent
+INFO  librustdesk.dll : present (cargo cdylib byproduct, exe does not need it - see check exe-runs-without-siblings)
 PASS  exe-size :: 34.4 MB
-===== 2. exe runs standalone (no sciter.dll / data/ next to it) =====
+===== 2. exe runs from build dir =====
 version output: 1.5.5 (exit=0)
 PASS  version-runs :: exit=0
-get-id output: 223159571 (exit=0)
+get-id output: 507672806 (exit=0)
 PASS  get-id-runs :: exit=0
-===== 3. registry footprint before service install =====
-if: D:\a\m0-verify\m0-verify\verify.ps1:46
-Line |
-  46 |  Check 'no-arp-entry-before' ($arp.Count -eq 0) (if ($arp.Count -eq 0) …
-     |                                                  ~~
-     | The term 'if' is not recognized as a name of a cmdlet, function, script file, or executable program. Check the
-     | spelling of the name, or if a path was included, verify that the path is correct and try again.
-
-===== 4. copy to Program Files and probe is_installed() =====
-installed file: rustdesk.exe
-PASS  installed-dir-only-exe :: exe only in install dir
+===== 3. registry footprint before install =====
+PASS  no-arp-entry-before-install :: none
+===== 4. deploy as single exe under Program Files (no registry write) =====
+install dir files: rustdesk.exe
+install dir dirs : 
+PASS  install-dir-only-exe :: rustdesk.exe
+installed exe version: 1.5.5 (exit=0)
+PASS  exe-runs-without-siblings :: exit=0
 password cmd exit=0
-PASS  password-accepted :: exit=0
-FAIL  password-persisted :: password key found in a RustDesk toml
-if: D:\a\m0-verify\m0-verify\verify.ps1:72
-Line |
-  72 |  Check 'no-arp-entry-after-install' ($arp.Count -eq 0) (if ($arp.Count …
-     |                                                         ~~
-     | The term 'if' is not recognized as a name of a cmdlet, function, script file, or executable program. Check the
-     | spelling of the name, or if a path was included, verify that the path is correct and try again.
-
-===== 5. system service, no window, no --tray =====
-
+PASS  password-command-accepted :: exit=0
+toml files found: 0
+FAIL  password-persisted :: no toml contains a password key
+PASS  no-arp-entry-after-deploy :: none
+PASS  no-arp-subkey :: 
+===== 5. system service: running, no window, no --tray =====
 SERVICE_NAME: RustDesk 
         TYPE               : 10  WIN32_OWN_PROCESS  
         STATE              : 4  RUNNING 
@@ -43,29 +34,17 @@ SERVICE_NAME: RustDesk
         SERVICE_EXIT_CODE  : 0  (0x0)
         CHECKPOINT         : 0x0
         WAIT_HINT          : 0x0
-
-if: D:\a\m0-verify\m0-verify\verify.ps1:82
-Line |
-  82 |  … k 'service-running' ($svc -and $svc.Status -eq 'Running') (if ($svc)  …
-     |                                                               ~~
-     | The term 'if' is not recognized as a name of a cmdlet, function, script file, or executable program. Check the
-     | spelling of the name, or if a path was included, verify that the path is correct and try again.
-
+PASS  service-running :: Running
 rustdesk.exe process count: 2
-pid=8188 sid=0 cmd="C:\Program Files\RustDesk\rustdesk.exe" --service
-pid=1880 sid=2 cmd="C:\Program Files\RustDesk\rustdesk.exe" --server
+  pid=4244 sid=0 cmd="C:\Program Files\RustDesk\rustdesk.exe" --service
+  pid=4504 sid=2 cmd="C:\Program Files\RustDesk\rustdesk.exe" --server
 PASS  service-process-exists :: 2 process(es)
+PASS  service-process-session0 :: service procs=1
 PASS  no-tray-process :: tray procs=0
-PASS  no-visible-window :: windowed procs=0
-if: D:\a\m0-verify\m0-verify\verify.ps1:101
-Line |
- 101 |  … eck 'no-sciter-module-loaded' ($sciterLoaded.Count -eq 0) (if ($scite …
-     |                                                               ~~
-     | The term 'if' is not recognized as a name of a cmdlet, function, script file, or executable program. Check the
-     | spelling of the name, or if a path was included, verify that the path is correct and try again.
-
-loaded module count: 58
+PASS  no-visible-window :: all MainWindowHandle=0
+loaded module count (sum): 105
+PASS  no-sciter-module-loaded :: no sciter module
 ===== 6. cleanup =====
 ===== SUMMARY =====
-FAILED: only-rustdesk-exe, no-librustdesk-dll, password-persisted
+FAILED: password-persisted
 verify exit=1
