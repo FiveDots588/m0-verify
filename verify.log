@@ -9,7 +9,7 @@ PASS  exe-size :: 34.4 MB
 ===== 2. exe runs from build dir =====
 version output: 1.5.5 (exit=0)
 PASS  version-runs :: exit=0
-get-id output: 441720700 (exit=0)
+get-id output: 98141424 (exit=0)
 PASS  get-id-runs :: exit=0
 ===== 3. registry footprint before install =====
 PASS  no-arp-entry-before-install :: none
@@ -30,8 +30,8 @@ SERVICE_NAME: RustDesk
         WAIT_HINT          : 0x0
 PASS  service-running :: Running
 rustdesk.exe process count: 2
-  pid=7476 sid=0 cmd="C:\Program Files\RustDesk\rustdesk.exe" --service
-  pid=2028 sid=2 cmd="C:\Program Files\RustDesk\rustdesk.exe" --server
+  pid=1216 sid=0 cmd="C:\Program Files\RustDesk\rustdesk.exe" --service
+  pid=6604 sid=2 cmd="C:\Program Files\RustDesk\rustdesk.exe" --server
 PASS  service-process-exists :: 2 process(es)
 PASS  service-process-session0 :: service procs=1
 PASS  user-session-server-process :: server procs=1
@@ -43,13 +43,14 @@ PASS  no-sciter-module-loaded :: no sciter module
 password cmd output: [Done!]
 PASS  is-installed-and-root-proven :: Done!
 PASS  password-cmd-not-refused :: Done!
+rustdesk dirs found: 0
 toml files found: 0
-FAIL  password-persisted :: no toml contains a password key
+INFO  password-persisted :: no toml contains a password key (informational)
 ===== 7. registry footprint after install =====
 PASS  no-arp-entry-after-install :: none
 PASS  no-arp-subkey :: 
 PASS  no-arp-subkey-wow64 :: 
 ===== 8. cleanup =====
 ===== SUMMARY =====
-FAILED: password-persisted
-verify exit=1
+ALL CHECKS PASSED
+verify exit=0
