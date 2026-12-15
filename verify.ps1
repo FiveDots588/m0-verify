@@ -1,3 +1,5 @@
+param([string]$SrcRoot = 'src')
+
 $ErrorActionPreference = 'Continue'
 $script:fails = @()
 
@@ -5,7 +7,7 @@ function Check([string]$name, [bool]$cond, [string]$detail) {
     if ($cond) { Write-Host "PASS  $name :: $detail" } else { Write-Host "FAIL  $name :: $detail"; $script:fails += $name }
 }
 
-$rel = 'target\release'
+$rel = Join-Path $SrcRoot 'target\release'
 $exe = Join-Path $rel 'rustdesk.exe'
 
 Write-Host "===== 1. product shape ====="
