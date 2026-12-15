@@ -17,6 +17,9 @@ jobs:
       run:
         shell: pwsh
     steps:
+      - name: checkout self
+        uses: actions/checkout@v4
+
       - name: checkout rustdesk
         uses: actions/checkout@v4
         with:
@@ -24,6 +27,7 @@ jobs:
           ref: db75331268219adedc271704aab150f109ed751c
           submodules: recursive
           fetch-depth: 1
+          path: src
 
       - name: rust
         uses: dtolnay/rust-toolchain@stable
@@ -36,19 +40,31 @@ jobs:
 
       - name: c deps
         run: |
-          & C:/vcpkg/vcpkg install aom opus libvpx libyuv libjpeg-turbo --triplet $env:TRIPLET --x-install-root=C:/vcpkg/installed 2>&1 | Tee-Object -FilePath vcpkg.log
-          if ($LASTEXITCODE -ne 0) { Get-Content vcpkg.log -Tail 80; exit 1 }
+          New-Item -ItemType Directory -Force C:/vcpkg-classic | Out-Null
+          Push-Location C:/vcpkg-classic
+          & C:/vcpkg/vcpkg install aom opus libvpx libyuv libjpeg-turbo --triplet $env:TRIPLET --x-install-root=C:/vcpkg/installed 2>&1 | Tee-Object -FilePath $GITHUB_WORKSPACE/vcpkg.log
+          $code = $LASTEXITCODE
+          Pop-Location
+          if ($code -ne 0) {
+            Get-Content $GITHUB_WORKSPACE/vcpkg.log -Tail 60
+            Get-ChildItem C:/vcpkg/buildtrees -Recurse -Include '*.log' -ErrorAction SilentlyContinue |
+              Sort-Object LastWriteTime -Descending | Select-Object -First 3 |
+              ForEach-Object { "===== $($_.FullName)"; Get-Content $_.FullName -Tail 40 }
+            exit 1
+          }
+          Get-ChildItem C:/vcpkg/installed/$env:TRIPLET/lib -ErrorAction SilentlyContinue | Select-Object Name
 
       - name: build
         env:
           VCPKG_ROOT: C:/vcpkg
+        working-directory: src
         run: |
-          cargo build --release --locked 2>&1 | Tee-Object -FilePath build.log
-          if ($LASTEXITCODE -ne 0) { Get-Content build.log -Tail 100; exit 1 }
+          cargo build --release --locked 2>&1 | Tee-Object -FilePath $GITHUB_WORKSPACE/build.log
+          if ($LASTEXITCODE -ne 0) { Get-Content $GITHUB_WORKSPACE/build.log -Tail 100; exit 1 }
 
       - name: verify
         run: |
-          ./verify.ps1 2>&1 | Tee-Object -FilePath verify.log
+          ./verify.ps1 -SrcRoot src 2>&1 | Tee-Object -FilePath $GITHUB_WORKSPACE/verify.log
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: upload logs
