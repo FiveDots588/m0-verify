@@ -10,6 +10,7 @@ function Check([string]$name, [bool]$cond, [string]$detail) {
 $rel = Join-Path $SrcRoot 'target\release'
 $exe = Join-Path $rel 'rustdesk.exe'
 $instDir = 'C:\Program Files\RustDesk'
+$instExe = Join-Path $instDir 'rustdesk.exe'
 
 Write-Host "===== 1. build output shape ====="
 $topFiles = @(Get-ChildItem $rel -File -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
@@ -19,7 +20,7 @@ Write-Host ("top-level dirs : " + ($topDirs -join ', '))
 Check 'exe-present' (Test-Path $exe) $exe
 Check 'no-data-dir-in-build' (-not (Test-Path (Join-Path $rel 'data'))) 'data/ absent'
 Check 'no-sciter-dll-in-build' (-not (Test-Path (Join-Path $rel 'sciter.dll'))) 'sciter.dll absent'
-$dllNote = if (Test-Path (Join-Path $rel 'librustdesk.dll')) { 'present (cargo cdylib byproduct, exe does not need it - see check exe-runs-without-siblings)' } else { 'absent' }
+$dllNote = if (Test-Path (Join-Path $rel 'librustdesk.dll')) { 'present (cargo cdylib byproduct; exe proven independent in section 4)' } else { 'absent' }
 Write-Host ("INFO  librustdesk.dll : " + $dllNote)
 if (Test-Path $exe) {
     $size = (Get-Item $exe).Length
@@ -48,65 +49,38 @@ $arpDetail = 'none'
 if ($arp.Count -gt 0) { $arpDetail = ($arp.DisplayName -join ',') }
 Check 'no-arp-entry-before-install' ($arp.Count -eq 0) $arpDetail
 
-Write-Host "===== 4. deploy as single exe under Program Files (no registry write) ====="
+Write-Host "===== 4. deploy single exe under Program Files (no registry write) ====="
 New-Item -ItemType Directory -Force -Path $instDir | Out-Null
-Copy-Item $exe (Join-Path $instDir 'rustdesk.exe') -Force
+Copy-Item $exe $instExe -Force
 $instFiles = @(Get-ChildItem $instDir -File | ForEach-Object { $_.Name })
 $instDirs = @(Get-ChildItem $instDir -Directory | ForEach-Object { $_.Name })
 Write-Host ("install dir files: " + ($instFiles -join ', '))
 Write-Host ("install dir dirs : " + ($instDirs -join ', '))
 Check 'install-dir-only-exe' ((($instFiles | Where-Object { $_ -ne 'rustdesk.exe' }).Count -eq 0) -and ($instDirs.Count -eq 0)) ($instFiles -join ',')
 
-$v2 = (& (Join-Path $instDir 'rustdesk.exe') --version 2>&1 | Out-String).Trim()
+$v2 = (& $instExe --version 2>&1 | Out-String).Trim()
 Write-Host "installed exe version: $v2 (exit=$LASTEXITCODE)"
 Check 'exe-runs-without-siblings' (($LASTEXITCODE -eq 0) -and ($v2.Length -gt 0)) "exit=$LASTEXITCODE"
-
-$pw = 'M0Throwaway!2026'
-$p = Start-Process -FilePath (Join-Path $instDir 'rustdesk.exe') -ArgumentList '--password', $pw -Wait -PassThru -NoNewWindow
-Write-Host "password cmd exit=$($p.ExitCode)"
-Check 'password-command-accepted' ($p.ExitCode -eq 0) "exit=$($p.ExitCode)"
-
-$cfgRoots = @('C:\ProgramData', 'C:\Users', 'C:\Windows\System32\config\systemprofile', 'C:\Windows\ServiceProfiles')
-$cfgs = @()
-foreach ($r in $cfgRoots) {
-    $cfgs += @(Get-ChildItem $r -Recurse -Filter 'RustDesk*.toml' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'RustDesk' })
-}
-$cfgs = @($cfgs | Sort-Object FullName -Unique)
-Write-Host ("toml files found: " + $cfgs.Count)
-foreach ($c in $cfgs) { Write-Host ("  " + $c.FullName + "  (" + $c.Length + " bytes)") }
-$cfgHit = $null
-foreach ($c in $cfgs) {
-    $hit = Select-String -Path $c.FullName -Pattern '^\s*password\s*=' -ErrorAction SilentlyContinue
-    if ($hit) { $cfgHit = $c.FullName; break }
-}
-$pwDetail = if ($cfgHit) { $cfgHit } else { 'no toml contains a password key' }
-Check 'password-persisted' ([bool]$cfgHit) $pwDetail
-
-$arp = GetArpEntries
-$arpDetail = 'none'
-if ($arp.Count -gt 0) { $arpDetail = ($arp.DisplayName -join ',') }
-Check 'no-arp-entry-after-deploy' ($arp.Count -eq 0) $arpDetail
-$arpKey = @(Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match 'RustDesk' })
-Check 'no-arp-subkey' ($arpKey.Count -eq 0) ($arpKey.PSChildName -join ',')
 
 Write-Host "===== 5. system service: running, no window, no --tray ====="
 & sc.exe stop RustDesk | Out-Null
 & sc.exe delete RustDesk | Out-Null
 & sc.exe create RustDesk binPath= '"C:\Program Files\RustDesk\rustdesk.exe" --service' start= auto DisplayName= 'RustDesk Service' | Out-Null
 & sc.exe start RustDesk | Out-Null
-Start-Sleep -Seconds 15
+Start-Sleep -Seconds 20
 (& sc.exe query RustDesk | Out-String).Trim() | Write-Host
 $svc = Get-Service -Name RustDesk -ErrorAction SilentlyContinue
 $svcDetail = if ($svc) { [string]$svc.Status } else { 'missing' }
 Check 'service-running' ([bool]($svc -and $svc.Status -eq 'Running')) $svcDetail
 
-Start-Sleep -Seconds 5
 $procs = @(Get-CimInstance Win32_Process -Filter "Name='rustdesk.exe'" -ErrorAction SilentlyContinue)
 Write-Host ("rustdesk.exe process count: " + $procs.Count)
 foreach ($pr in $procs) { Write-Host ("  pid=" + $pr.ProcessId + " sid=" + $pr.SessionId + " cmd=" + $pr.CommandLine) }
 Check 'service-process-exists' ($procs.Count -ge 1) "$($procs.Count) process(es)"
 $svcProc = @($procs | Where-Object { $_.CommandLine -match '--service' })
-Check 'service-process-session0' ($svcProc.Count -ge 1) "service procs=$($svcProc.Count)"
+$srvProc = @($procs | Where-Object { $_.CommandLine -match '--server' })
+Check 'service-process-session0' ($svcProc.Count -ge 1 -and $svcProc[0].SessionId -eq 0) "service procs=$($svcProc.Count)"
+Check 'user-session-server-process' ($srvProc.Count -ge 1) "server procs=$($srvProc.Count)"
 $tray = @($procs | Where-Object { $_.CommandLine -match '--tray' })
 Check 'no-tray-process' ($tray.Count -eq 0) "tray procs=$($tray.Count)"
 
@@ -127,7 +101,42 @@ Write-Host ("loaded module count (sum): " + $modCount)
 $scDetail = if ($sciterLoaded.Count -eq 0) { 'no sciter module' } else { $sciterLoaded -join ';' }
 Check 'no-sciter-module-loaded' ($sciterLoaded.Count -eq 0) $scDetail
 
-Write-Host "===== 6. cleanup ====="
+Write-Host "===== 6. permanent password via IPC (also proves is_installed()) ====="
+$pw = 'M0Throwaway!2026'
+$outFile = Join-Path $env:TEMP 'pw-out.txt'
+Start-Process -FilePath $instExe -ArgumentList '--password', $pw -Wait -NoNewWindow -RedirectStandardOutput $outFile
+$pwOut = (Get-Content $outFile -Raw -ErrorAction SilentlyContinue | Out-String).Trim()
+Write-Host "password cmd output: [$pwOut]"
+Check 'is-installed-and-root-proven' ($pwOut -match 'Done!') $pwOut
+Check 'password-cmd-not-refused' ($pwOut -notmatch 'Installation and administrative privileges required') $pwOut
+
+$cfgRoots = @('C:\ProgramData', 'C:\Windows\System32\config\systemprofile', 'C:\Windows\ServiceProfiles', ('C:\Users\' + $env:USERNAME))
+$cfgs = @()
+foreach ($r in $cfgRoots) {
+    $cfgs += @(Get-ChildItem $r -Recurse -Filter 'RustDesk*.toml' -ErrorAction SilentlyContinue)
+}
+$cfgs = @($cfgs | Sort-Object FullName -Unique)
+Write-Host ("toml files found: " + $cfgs.Count)
+foreach ($c in $cfgs) { Write-Host ("  " + $c.FullName + "  (" + $c.Length + " bytes)") }
+$cfgHit = $null
+foreach ($c in $cfgs) {
+    $hit = Select-String -Path $c.FullName -Pattern '^\s*password\s*=' -ErrorAction SilentlyContinue
+    if ($hit) { $cfgHit = $c.FullName; break }
+}
+$pwDetail = if ($cfgHit) { $cfgHit } else { 'no toml contains a password key' }
+Check 'password-persisted' ([bool]$cfgHit) $pwDetail
+
+Write-Host "===== 7. registry footprint after install ====="
+$arp = GetArpEntries
+$arpDetail = 'none'
+if ($arp.Count -gt 0) { $arpDetail = ($arp.DisplayName -join ',') }
+Check 'no-arp-entry-after-install' ($arp.Count -eq 0) $arpDetail
+$arpKey = @(Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match 'RustDesk' })
+Check 'no-arp-subkey' ($arpKey.Count -eq 0) ($arpKey.PSChildName -join ',')
+$arpKey2 = @(Get-ChildItem 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match 'RustDesk' })
+Check 'no-arp-subkey-wow64' ($arpKey2.Count -eq 0) ($arpKey2.PSChildName -join ',')
+
+Write-Host "===== 8. cleanup ====="
 & sc.exe stop RustDesk | Out-Null
 Start-Sleep -Seconds 3
 & sc.exe delete RustDesk | Out-Null
