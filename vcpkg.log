@@ -1,0 +1,346 @@
+Computing installation plan...
+A suitable version of cmake was not found (required v4.4.0).
+Downloading https://github.com/Kitware/CMake/releases/download/v4.4.0/cmake-4.4.0-windows-x86_64.zip -> cmake-4.4.0-windows-x86_64.zip
+Successfully downloaded cmake-4.4.0-windows-x86_64.zip
+Extracting cmake...
+The following packages will be built and installed:
+    aom:x64-windows-static@3.13.3
+    libjpeg-turbo:x64-windows-static@3.2.0
+    libvpx:x64-windows-static@1.16.0#2
+    libyuv:x64-windows-static@1916
+    opus:x64-windows-static@1.5.2#1
+  * pkgconf:x64-windows@3.0.3
+  * vcpkg-cmake:x64-windows@2024-04-23
+  * vcpkg-cmake-config:x64-windows@2026-07-21
+  * vcpkg-cmake-get-vars:x64-windows@2025-05-29
+  * vcpkg-msbuild:x64-windows@2023-08-08
+  * vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03
+  * vcpkg-tool-meson:x64-windows@1.9.0#10
+Additional packages (*) will be modified to complete this operation.
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+Detecting compiler hash for triplet x64-windows-static...
+Compiler found: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+%VCPKG_BINARY_SOURCES%: warning: The 'x-gha' binary caching backend has been removed. Consider using a NuGet-based binary caching provider instead, see extended documentation at https://learn.microsoft.com/vcpkg/users/binarycaching?WT.mc_id=vcpkg_inproduct_cli.
+  on expression: clear;x-gha,readwrite
+                                      ^
+Installing 1/12 vcpkg-cmake:x64-windows@2024-04-23...
+vcpkg-cmake:x64-windows@2024-04-23 package ABI: 6b46dcf5c0c9c169d418c03827d2821abcb19b7ebb3bc5751582feb9eae6a356
+Building vcpkg-cmake:x64-windows@2024-04-23...
+-- Installing: C:/vcpkg/packages/vcpkg-cmake_x64-windows/share/vcpkg-cmake/vcpkg_cmake_configure.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-cmake_x64-windows/share/vcpkg-cmake/vcpkg_cmake_build.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-cmake_x64-windows/share/vcpkg-cmake/vcpkg_cmake_install.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-cmake_x64-windows/share/vcpkg-cmake/vcpkg-port-config.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-cmake_x64-windows/share/vcpkg-cmake/copyright
+-- Performing post-build validation
+Elapsed time to handle vcpkg-cmake:x64-windows: 173 ms
+Installing 2/12 vcpkg-cmake-config:x64-windows@2026-07-21...
+vcpkg-cmake-config:x64-windows@2026-07-21 package ABI: c9712b2fd251025600312858965b98b19ef795eef127b6bccd5a15cbffe2526c
+Building vcpkg-cmake-config:x64-windows@2026-07-21...
+-- Installing: C:/vcpkg/packages/vcpkg-cmake-config_x64-windows/share/vcpkg-cmake-config/vcpkg_cmake_config_fixup.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-cmake-config_x64-windows/share/vcpkg-cmake-config/vcpkg-port-config.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-cmake-config_x64-windows/share/vcpkg-cmake-config/copyright
+-- Skipping post-build validation due to VCPKG_POLICY_EMPTY_PACKAGE
+Elapsed time to handle vcpkg-cmake-config:x64-windows: 32.5 ms
+Installing 3/12 aom:x64-windows-static@3.13.3...
+aom:x64-windows-static@3.13.3 package ABI: 5508e6026ca42811e3c86c5324b4b4e129bb4de25d4e1d3cf67e25c702919901
+Building aom:x64-windows-static@3.13.3...
+-- Fetching https://aomedia.googlesource.com/aom v3.13.3...
+-- Extracting source C:/vcpkg/downloads/aom-92d4c37fbdd08944a0e721bbaeb13318f10aebb0.tar.gz
+-- Applying patch aom-rename-static.diff
+-- Applying patch aom-uninitialized-pointer.diff
+-- Using source at C:/vcpkg/buildtrees/aom/src/18f10aebb0-2b7a995b05.clean
+Downloading https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54221_64bit/strawberry-perl-5.42.2.1-64bit-portable.zip -> strawberry-perl-5.42.2.1-64bit-portable.zip
+Successfully downloaded strawberry-perl-5.42.2.1-64bit-portable.zip
+Downloading nasm-3.01-win64.zip, trying https://www.nasm.us/pub/nasm/releasebuilds/3.01/win64/nasm-3.01-win64.zip
+Successfully downloaded nasm-3.01-win64.zip
+-- Configuring x64-windows-static
+-- Building x64-windows-static-dbg
+-- Building x64-windows-static-rel
+-- Fixing pkgconfig file: C:/vcpkg/packages/aom_x64-windows-static/lib/pkgconfig/aom.pc
+Downloading msys2-mingw-w64-x86_64-pkgconf-1~2.5.1-1-any.pkg.tar.zst, trying https://mirror.msys2.org/mingw/mingw64/mingw-w64-x86_64-pkgconf-1~2.5.1-1-any.pkg.tar.zst
+Successfully downloaded msys2-mingw-w64-x86_64-pkgconf-1~2.5.1-1-any.pkg.tar.zst
+Downloading msys2-msys2-runtime-3.6.5-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/msys2-runtime-3.6.5-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-msys2-runtime-3.6.5-1-x86_64.pkg.tar.zst
+-- Using msys root at C:/vcpkg/downloads/tools/msys2/3e71d1f8e22ab23f
+-- Fixing pkgconfig file: C:/vcpkg/packages/aom_x64-windows-static/debug/lib/pkgconfig/aom.pc
+-- Installing: C:/vcpkg/packages/aom_x64-windows-static/share/aom/copyright
+-- Performing post-build validation
+Elapsed time to handle aom:x64-windows-static: 2.9 min
+Installing 4/12 libjpeg-turbo:x64-windows-static@3.2.0...
+libjpeg-turbo:x64-windows-static@3.2.0 package ABI: 3078d7de2a62a6d823d57163500b31a5142d8e793be48c856832351d8a20e049
+Building libjpeg-turbo:x64-windows-static@3.2.0...
+Downloading https://github.com/libjpeg-turbo/libjpeg-turbo/archive/3.2.0.tar.gz -> libjpeg-turbo-libjpeg-turbo-3.2.0.tar.gz
+Successfully downloaded libjpeg-turbo-libjpeg-turbo-3.2.0.tar.gz
+-- Extracting source C:/vcpkg/downloads/libjpeg-turbo-libjpeg-turbo-3.2.0.tar.gz
+-- Applying patch add-options-for-docs-headers.patch
+-- Applying patch workaround_cmake_system_processor.patch
+-- Using source at C:/vcpkg/buildtrees/libjpeg-turbo/src/3.2.0-3cdbbb0a83.clean
+-- Configuring x64-windows-static
+-- Building x64-windows-static-dbg
+-- Building x64-windows-static-rel
+-- Fixing pkgconfig file: C:/vcpkg/packages/libjpeg-turbo_x64-windows-static/lib/pkgconfig/libjpeg.pc
+-- Fixing pkgconfig file: C:/vcpkg/packages/libjpeg-turbo_x64-windows-static/lib/pkgconfig/libturbojpeg.pc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.5.1-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.5-1-x86_64.pkg.tar.zst
+-- Using msys root at C:/vcpkg/downloads/tools/msys2/3e71d1f8e22ab23f
+-- Fixing pkgconfig file: C:/vcpkg/packages/libjpeg-turbo_x64-windows-static/debug/lib/pkgconfig/libjpeg.pc
+-- Fixing pkgconfig file: C:/vcpkg/packages/libjpeg-turbo_x64-windows-static/debug/lib/pkgconfig/libturbojpeg.pc
+-- Installing: C:/vcpkg/packages/libjpeg-turbo_x64-windows-static/share/libjpeg-turbo/copyright
+-- Performing post-build validation
+Elapsed time to handle libjpeg-turbo:x64-windows-static: 22 s
+Installing 5/12 vcpkg-cmake-get-vars:x64-windows@2025-05-29...
+vcpkg-cmake-get-vars:x64-windows@2025-05-29 package ABI: 71d52c00e32bc6219f0e80ef58bd1a0cff571c8602ecd86e7f8b3c06b673002e
+Building vcpkg-cmake-get-vars:x64-windows@2025-05-29...
+-- Installing: C:/vcpkg/packages/vcpkg-cmake-get-vars_x64-windows/share/vcpkg-cmake-get-vars/vcpkg_cmake_get_vars.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-cmake-get-vars_x64-windows/share/vcpkg-cmake-get-vars/cmake_get_vars
+-- Installing: C:/vcpkg/packages/vcpkg-cmake-get-vars_x64-windows/share/vcpkg-cmake-get-vars/cmake_get_vars/CMakeLists.txt
+-- Installing: C:/vcpkg/packages/vcpkg-cmake-get-vars_x64-windows/share/vcpkg-cmake-get-vars/cmake-get-vars.cmake.in
+-- Installing: C:/vcpkg/packages/vcpkg-cmake-get-vars_x64-windows/share/vcpkg-cmake-get-vars/vcpkg-port-config.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-cmake-get-vars_x64-windows/share/vcpkg-cmake-get-vars/copyright
+-- Performing post-build validation
+Elapsed time to handle vcpkg-cmake-get-vars:x64-windows: 36.3 ms
+Installing 6/12 vcpkg-tool-meson:x64-windows@1.9.0#10...
+vcpkg-tool-meson:x64-windows@1.9.0#10 package ABI: ba92baea6427109ee8d94477a7955ccfa6abfae72ce51f22763ae594df6bb716
+Building vcpkg-tool-meson:x64-windows@1.9.0#10...
+-- Installing: C:/vcpkg/packages/vcpkg-tool-meson_x64-windows/share/vcpkg-tool-meson/copyright
+Downloading https://github.com/mesonbuild/meson/archive/1.9.0.tar.gz -> meson-1.9.0.tar.gz
+Successfully downloaded meson-1.9.0.tar.gz
+-- Applying patch C:/vcpkg/packages/vcpkg-tool-meson_x64-windows/share/vcpkg-tool-meson/meson-intl.patch
+-- Applying patch C:/vcpkg/packages/vcpkg-tool-meson_x64-windows/share/vcpkg-tool-meson/adjust-python-dep.patch
+-- Applying patch C:/vcpkg/packages/vcpkg-tool-meson_x64-windows/share/vcpkg-tool-meson/adjust-args.patch
+-- Applying patch C:/vcpkg/packages/vcpkg-tool-meson_x64-windows/share/vcpkg-tool-meson/remove-pkgconfig-specialization.patch
+-- Applying patch C:/vcpkg/packages/vcpkg-tool-meson_x64-windows/share/vcpkg-tool-meson/meson-56879d5.diff
+Downloading https://www.python.org/ftp/python/3.14.2/python-3.14.2-embed-amd64.zip -> python-3.14.2-embed-amd64.zip
+Successfully downloaded python-3.14.2-embed-amd64.zip
+-- Found Python version '3.14.2 at C:/vcpkg/downloads/tools/python/python-3.14.2-x64-1/python.exe'
+-- Using meson: C:/vcpkg/downloads/tools/meson-1.9.0-633807/meson.py
+-- Performing post-build validation
+Elapsed time to handle vcpkg-tool-meson:x64-windows: 1.3 s
+Installing 7/12 pkgconf:x64-windows@3.0.3...
+pkgconf:x64-windows@3.0.3 package ABI: 570582b172ab114a1a7779e876b289f5183a5f1a323019caf2193fcbeec43f0c
+Building pkgconf:x64-windows@3.0.3...
+-- Found Python version '3.14.2 at C:/vcpkg/downloads/tools/python/python-3.14.2-x64-1/python.exe'
+-- Using meson: C:/vcpkg/downloads/tools/meson-1.9.0-633807/meson.py
+Downloading https://github.com/pkgconf/pkgconf/archive/pkgconf-3.0.3.tar.gz -> pkgconf-pkgconf-pkgconf-3.0.3.tar.gz
+Successfully downloaded pkgconf-pkgconf-pkgconf-3.0.3.tar.gz
+-- Extracting source C:/vcpkg/downloads/pkgconf-pkgconf-pkgconf-3.0.3.tar.gz
+-- Using source at C:/vcpkg/buildtrees/pkgconf/src/conf-3.0.3-bff6744efe.clean
+-- Configuring x64-windows-dbg
+-- Getting CMake variables for x64-windows
+-- Loading CMake variables from C:/vcpkg/buildtrees/pkgconf/cmake-get-vars_C_CXX-x64-windows.cmake.log
+-- Configuring x64-windows-dbg done
+-- Configuring x64-windows-rel
+-- Configuring x64-windows-rel done
+-- Package x64-windows-dbg
+-- Package x64-windows-rel
+-- Fixing pkgconfig file: C:/vcpkg/packages/pkgconf_x64-windows/lib/pkgconfig/libpkgconf.pc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.5.1-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.5-1-x86_64.pkg.tar.zst
+-- Using msys root at C:/vcpkg/downloads/tools/msys2/3e71d1f8e22ab23f
+-- Fixing pkgconfig file: C:/vcpkg/packages/pkgconf_x64-windows/debug/lib/pkgconfig/libpkgconf.pc
+-- Installing: C:/vcpkg/packages/pkgconf_x64-windows/share/pkgconf/copyright
+-- Performing post-build validation
+Elapsed time to handle pkgconf:x64-windows: 8.4 s
+Installing 8/12 vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03...
+vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03 package ABI: b570eac4050befdab424e4f04b6bde196e156063ae5ccdcbc3b79a9227facb66
+Building vcpkg-pkgconfig-get-modules:x64-windows@2024-04-03...
+-- Installing: C:/vcpkg/packages/vcpkg-pkgconfig-get-modules_x64-windows/share/vcpkg-pkgconfig-get-modules/copyright
+-- Performing post-build validation
+Elapsed time to handle vcpkg-pkgconfig-get-modules:x64-windows: 31.9 ms
+Installing 9/12 vcpkg-msbuild:x64-windows@2023-08-08...
+vcpkg-msbuild:x64-windows@2023-08-08 package ABI: d3e01ca3c3e67b9efdd2a3c553067e9f0848c665a807e3298186c80b2c18d024
+Building vcpkg-msbuild:x64-windows@2023-08-08...
+-- Installing: C:/vcpkg/packages/vcpkg-msbuild_x64-windows/share/vcpkg-msbuild/vcpkg_msbuild.props.in
+-- Installing: C:/vcpkg/packages/vcpkg-msbuild_x64-windows/share/vcpkg-msbuild/vcpkg_msbuild.targets.in
+-- Installing: C:/vcpkg/packages/vcpkg-msbuild_x64-windows/share/vcpkg-msbuild/z_vcpkg_msbuild_create_props.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-msbuild_x64-windows/share/vcpkg-msbuild/vcpkg_msbuild_install.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-msbuild_x64-windows/share/vcpkg-msbuild/vcpkg-port-config.cmake
+-- Installing: C:/vcpkg/packages/vcpkg-msbuild_x64-windows/share/vcpkg-msbuild/copyright
+-- Performing post-build validation
+Elapsed time to handle vcpkg-msbuild:x64-windows: 34.4 ms
+Installing 10/12 libvpx:x64-windows-static@1.16.0#2...
+libvpx:x64-windows-static@1.16.0#2 package ABI: 4c7643956c701bfcc9f26e6b01cb7842aa9e4e92e53661856619a380268ec0db
+Building libvpx:x64-windows-static@1.16.0#2...
+Downloading https://github.com/webmproject/libvpx/archive/v1.16.0.tar.gz -> webmproject-libvpx-v1.16.0.tar.gz
+Successfully downloaded webmproject-libvpx-v1.16.0.tar.gz
+-- Extracting source C:/vcpkg/downloads/webmproject-libvpx-v1.16.0.tar.gz
+-- Applying patch 0003-add-uwp-v142-and-v143-support.patch
+-- Applying patch 0004-remove-library-suffixes.patch
+-- Applying patch 0005-dont-expect-gnu-diff.patch
+-- Applying patch 0006-gen-vcxproj-ignore-unknown-flags.patch
+-- Applying patch 0007-msvc-use-Fo-in-toolchain-probe.patch
+-- Using source at C:/vcpkg/buildtrees/libvpx/src/v1.16.0-dea66e956a.clean
+Downloading msys2-make-4.4.1-2-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/make-4.4.1-2-x86_64.pkg.tar.zst
+Successfully downloaded msys2-make-4.4.1-2-x86_64.pkg.tar.zst
+Downloading msys2-perl-5.40.3-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/perl-5.40.3-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-perl-5.40.3-1-x86_64.pkg.tar.zst
+Downloading msys2-bash-5.3.009-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/bash-5.3.009-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-bash-5.3.009-1-x86_64.pkg.tar.zst
+Downloading msys2-coreutils-8.32-5-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/coreutils-8.32-5-x86_64.pkg.tar.zst
+Successfully downloaded msys2-coreutils-8.32-5-x86_64.pkg.tar.zst
+Downloading msys2-file-5.46-2-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/file-5.46-2-x86_64.pkg.tar.zst
+Successfully downloaded msys2-file-5.46-2-x86_64.pkg.tar.zst
+Downloading msys2-gawk-5.3.2-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/gawk-5.3.2-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-gawk-5.3.2-1-x86_64.pkg.tar.zst
+Downloading msys2-grep-1~3.0-7-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/grep-1~3.0-7-x86_64.pkg.tar.zst
+Successfully downloaded msys2-grep-1~3.0-7-x86_64.pkg.tar.zst
+Downloading msys2-gzip-1.14-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/gzip-1.14-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-gzip-1.14-1-x86_64.pkg.tar.zst
+Downloading msys2-diffutils-3.12-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/diffutils-3.12-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-diffutils-3.12-1-x86_64.pkg.tar.zst
+Downloading msys2-pkgconf-2.5.1-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/pkgconf-2.5.1-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-pkgconf-2.5.1-1-x86_64.pkg.tar.zst
+Downloading msys2-sed-4.9-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/sed-4.9-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-sed-4.9-1-x86_64.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.5-1-x86_64.pkg.tar.zst
+Downloading msys2-libintl-0.22.5-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/libintl-0.22.5-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-libintl-0.22.5-1-x86_64.pkg.tar.zst
+Downloading msys2-libxcrypt-4.5.2-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/libxcrypt-4.5.2-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-libxcrypt-4.5.2-1-x86_64.pkg.tar.zst
+Downloading msys2-libiconv-1.18-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/libiconv-1.18-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-libiconv-1.18-1-x86_64.pkg.tar.zst
+Downloading msys2-gmp-6.3.0-2-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/gmp-6.3.0-2-x86_64.pkg.tar.zst
+Successfully downloaded msys2-gmp-6.3.0-2-x86_64.pkg.tar.zst
+Downloading msys2-gcc-libs-15.2.0-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/gcc-libs-15.2.0-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-gcc-libs-15.2.0-1-x86_64.pkg.tar.zst
+Downloading msys2-libbz2-1.0.8-4-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/libbz2-1.0.8-4-x86_64.pkg.tar.zst
+Successfully downloaded msys2-libbz2-1.0.8-4-x86_64.pkg.tar.zst
+Downloading msys2-liblzma-5.8.2-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/liblzma-5.8.2-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-liblzma-5.8.2-1-x86_64.pkg.tar.zst
+Downloading msys2-libzstd-1.5.7-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/libzstd-1.5.7-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-libzstd-1.5.7-1-x86_64.pkg.tar.zst
+Downloading msys2-zlib-1.3.1-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/zlib-1.3.1-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-zlib-1.3.1-1-x86_64.pkg.tar.zst
+Downloading msys2-libreadline-8.3.003-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/libreadline-8.3.003-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-libreadline-8.3.003-1-x86_64.pkg.tar.zst
+Downloading msys2-mpfr-4.2.2-1-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/mpfr-4.2.2-1-x86_64.pkg.tar.zst
+Successfully downloaded msys2-mpfr-4.2.2-1-x86_64.pkg.tar.zst
+Downloading msys2-libpcre-8.45-5-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/libpcre-8.45-5-x86_64.pkg.tar.zst
+Successfully downloaded msys2-libpcre-8.45-5-x86_64.pkg.tar.zst
+Downloading msys2-ncurses-6.5.20240831-2-x86_64.pkg.tar.zst, trying https://mirror.msys2.org/msys/x86_64/ncurses-6.5.20240831-2-x86_64.pkg.tar.zst
+Successfully downloaded msys2-ncurses-6.5.20240831-2-x86_64.pkg.tar.zst
+-- Using msys root at C:/vcpkg/downloads/tools/msys2/9181087bf6e6a4f1
+-- Generating makefile
+-- Generating MSBuild projects
+-- Getting CMake variables for x64-windows-static
+-- Loading CMake variables from C:/vcpkg/buildtrees/libvpx/cmake-get-vars_C_CXX-x64-windows-static.cmake.log
+-- Building vpx.vcxproj for Release
+-- Building vpx.vcxproj for Debug
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vp8.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vp8cx.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vp8dx.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vpx_codec.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vpx_decoder.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vpx_encoder.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vpx_ext_ratectrl.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vpx_frame_buffer.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vpx_image.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vpx_integer.h
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/include/vpx/vpx_tpl.h
+-- Fixing pkgconfig file: C:/vcpkg/packages/libvpx_x64-windows-static/lib/pkgconfig/vpx.pc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.5.1-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.5-1-x86_64.pkg.tar.zst
+-- Using msys root at C:/vcpkg/downloads/tools/msys2/3e71d1f8e22ab23f
+-- Fixing pkgconfig file: C:/vcpkg/packages/libvpx_x64-windows-static/debug/lib/pkgconfig/vpx.pc
+-- Installing: C:/vcpkg/packages/libvpx_x64-windows-static/share/libvpx/copyright
+-- Performing post-build validation
+Elapsed time to handle libvpx:x64-windows-static: 1.9 min
+Installing 11/12 libyuv:x64-windows-static@1916...
+libyuv:x64-windows-static@1916 package ABI: 763c180851bf89a183c43752a16546c5fddafe4d25858813f62341245e7456c4
+Building libyuv:x64-windows-static@1916...
+-- Fetching https://chromium.googlesource.com/libyuv/libyuv d98915a654d3564e4802a0004add46221c4e4348...
+-- Extracting source C:/vcpkg/downloads/libyuv-d98915a654d3564e4802a0004add46221c4e4348.tar.gz
+-- Applying patch cmake.diff
+-- Using source at C:/vcpkg/buildtrees/libyuv/src/221c4e4348-91b05942c0.clean
+-- Configuring x64-windows-static
+-- Building x64-windows-static-dbg
+-- Building x64-windows-static-rel
+-- Getting CMake variables for x64-windows-static
+-- Loading CMake variables from C:/vcpkg/buildtrees/libyuv/cmake-get-vars_C_CXX-x64-windows-static.cmake.log
+-- Installing: C:/vcpkg/packages/libyuv_x64-windows-static/share/libyuv/copyright
+-- Performing post-build validation
+Elapsed time to handle libyuv:x64-windows-static: 6.2 s
+Installing 12/12 opus:x64-windows-static@1.5.2#1...
+opus:x64-windows-static@1.5.2#1 package ABI: 56f3aa2aafc44c258dfa7527d60797472389fa5da5c3f8b18ec4ffa1fd1be8c3
+Building opus:x64-windows-static@1.5.2#1...
+Downloading https://github.com/xiph/opus/archive/v1.5.2.tar.gz -> xiph-opus-v1.5.2.tar.gz
+Successfully downloaded xiph-opus-v1.5.2.tar.gz
+-- Extracting source C:/vcpkg/downloads/xiph-opus-v1.5.2.tar.gz
+-- Applying patch fix-pkgconfig-version.patch
+-- Using source at C:/vcpkg/buildtrees/opus/src/v1.5.2-81ed242155.clean
+-- Configuring x64-windows-static
+-- Building x64-windows-static-dbg
+-- Building x64-windows-static-rel
+-- Fixing pkgconfig file: C:/vcpkg/packages/opus_x64-windows-static/lib/pkgconfig/opus.pc
+-- Using cached msys2-mingw-w64-x86_64-pkgconf-1~2.5.1-1-any.pkg.tar.zst
+-- Using cached msys2-msys2-runtime-3.6.5-1-x86_64.pkg.tar.zst
+-- Using msys root at C:/vcpkg/downloads/tools/msys2/3e71d1f8e22ab23f
+-- Fixing pkgconfig file: C:/vcpkg/packages/opus_x64-windows-static/debug/lib/pkgconfig/opus.pc
+-- Installing: C:/vcpkg/packages/opus_x64-windows-static/share/opus/copyright
+-- Performing post-build validation
+Elapsed time to handle opus:x64-windows-static: 15 s
+Total install time: 5.6 min
+Installed contents are licensed to you by owners. Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Some packages did not declare an SPDX license. Check the `copyright` file for each package for more information about their licensing.
+Packages installed in this vcpkg installation declare the following licenses:
+Apache-2.0
+BSD-2-Clause
+BSD-3-Clause
+MIT
+aom provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(AOM CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE AOM::aom)
+
+aom provides pkg-config modules:
+
+  # Alliance for Open Media AV1 codec library v3.13.3.
+  aom
+
+libjpeg-turbo is compatible with built-in implementation-agnostic CMake targets:
+
+    find_package(JPEG REQUIRED)
+    target_link_libraries(main PRIVATE JPEG::JPEG)
+
+libjpeg-turbo provides CMake targets for the TurboJPEG C API:
+
+    find_package(libjpeg-turbo CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE $<IF:$<TARGET_EXISTS:libjpeg-turbo::turbojpeg>,libjpeg-turbo::turbojpeg,libjpeg-turbo::turbojpeg-static>)
+
+libvpx provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(unofficial-libvpx CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE unofficial::libvpx::libvpx)
+
+libvpx provides pkg-config modules:
+
+  # WebM Project VPx codec implementation
+  vpx
+
+libyuv provides CMake targets:
+
+  # Unofficial config package and target from vcpkg
+  find_package(libyuv CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE yuv)
+
+Attention:
+You are using MSVC to compile libyuv. This build won't compile any
+of the acceleration codes, which results in a very slow library.
+See workarounds: https://github.com/microsoft/vcpkg/issues/28446
+
+opus provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(Opus CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE Opus::opus)
+
+opus provides pkg-config modules:
+
+  # Opus IETF audio codec ( build)
+  opus
+
+All requested installations completed successfully in: 5.6 min
