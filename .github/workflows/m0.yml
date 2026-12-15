@@ -1,0 +1,63 @@
+name: m0-verify
+
+on: push
+
+permissions:
+  contents: read
+
+env:
+  LIBCLANG_PATH: C:\Program Files\LLVM\bin
+  TRIPLET: x64-windows-static
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: checkout rustdesk
+        uses: actions/checkout@v4
+        with:
+          repository: rustdesk/rustdesk
+          ref: db75331268219adedc271704aab150f109ed751c
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgDirectory: C:/vcpkg
+          vcpkgGitCommitId: 9e593bb18ea69cc5095e012465dcd675a822ed0d
+
+      - name: c deps
+        run: |
+          & C:/vcpkg/vcpkg install aom opus libvpx libyuv libjpeg-turbo --triplet $env:TRIPLET --x-install-root=C:/vcpkg/installed 2>&1 | Tee-Object -FilePath vcpkg.log
+          if ($LASTEXITCODE -ne 0) { Get-Content vcpkg.log -Tail 80; exit 1 }
+
+      - name: build
+        env:
+          VCPKG_ROOT: C:/vcpkg
+        run: |
+          cargo build --release --locked 2>&1 | Tee-Object -FilePath build.log
+          if ($LASTEXITCODE -ne 0) { Get-Content build.log -Tail 100; exit 1 }
+
+      - name: verify
+        run: |
+          ./verify.ps1 2>&1 | Tee-Object -FilePath verify.log
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m0-logs
+          path: |
+            build.log
+            vcpkg.log
+            verify.log
+          if-no-files-found: ignore
