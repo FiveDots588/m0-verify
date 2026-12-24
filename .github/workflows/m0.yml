@@ -29,6 +29,13 @@ jobs:
           fetch-depth: 1
           path: src
 
+      - name: apply m1 patch
+        run: |
+          if (-not (Test-Path (Join-Path $env:GITHUB_WORKSPACE 'm1.patch'))) { Write-Host 'm1.patch missing'; exit 1 }
+          git -C src apply --whitespace=nowarn (Join-Path $env:GITHUB_WORKSPACE 'm1.patch')
+          if ($LASTEXITCODE -ne 0) { Write-Host 'patch failed to apply'; exit 1 }
+          git -C src diff --stat
+
       - name: rust
         uses: dtolnay/rust-toolchain@stable
 
@@ -64,7 +71,7 @@ jobs:
           VCPKG_ROOT: C:/vcpkg
         working-directory: src
         run: |
-          cargo build --release --locked 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/build.log
+          cargo build --release --locked --features headless 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/build.log
           if ($LASTEXITCODE -ne 0) { Get-Content $env:GITHUB_WORKSPACE/build.log -Tail 100; exit 1 }
 
       - name: verify
@@ -79,8 +86,13 @@ jobs:
           Copy-Item $env:GITHUB_WORKSPACE/verify.log verify.log -ErrorAction SilentlyContinue
           Copy-Item $env:GITHUB_WORKSPACE/vcpkg.log vcpkg.log -ErrorAction SilentlyContinue
           if (Test-Path $env:GITHUB_WORKSPACE/build.log) { Get-Content $env:GITHUB_WORKSPACE/build.log -Tail 300 | Set-Content build-tail.log }
+          if (Test-Path $env:GITHUB_WORKSPACE/build.log) {
+            $w = @(Select-String -Path $env:GITHUB_WORKSPACE/build.log -Pattern '^warning' -ErrorAction SilentlyContinue)
+            Write-Host ("warning count: " + $w.Count)
+            ($w | ForEach-Object { $_.Line } | Select-Object -First 60) | Set-Content warnings.txt
+          }
           Get-ChildItem src/target/release -File -ErrorAction SilentlyContinue | Select-Object Name,Length,LastWriteTime | Out-String | Set-Content release-files.txt
-          git add verify.log vcpkg.log build-tail.log release-files.txt 2>$null
+          git add verify.log vcpkg.log build-tail.log release-files.txt warnings.txt 2>$null
           git -c user.name=m0 -c user.email=m0@users.noreply.github.com commit -m "m0: logs [skip ci]" 2>&1 | Select-Object -Last 2
           git push 2>&1 | Select-Object -Last 2
 
