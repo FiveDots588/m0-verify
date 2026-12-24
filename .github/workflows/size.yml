@@ -59,14 +59,6 @@ jobs:
           Pop-Location
           if ($code -ne 0) { exit 1 }
 
-      - name: build stripped
-        env:
-          VCPKG_ROOT: C:/vcpkg
-        working-directory: src
-        run: |
-          cargo build --release --locked --features headless 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/build.log
-          if ($LASTEXITCODE -ne 0) { Get-Content $env:GITHUB_WORKSPACE/build.log -Tail 80; exit 1 }
-
       - name: cargo-bloat install
         run: |
           cargo install cargo-bloat --locked 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/bloat-install.log | Select-Object -Last 5
