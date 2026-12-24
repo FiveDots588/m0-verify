@@ -68,10 +68,24 @@ jobs:
 
       - name: download server binaries
         run: |
-          $url = 'https://ghfast.top/https://github.com/rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-windows-x86_64-unsigned.zip'
+          $name = 'rustdesk-server-windows-x86_64-unsigned.zip'
+          $base = "https://github.com/rustdesk/rustdesk-server/releases/download/1.1.16/$name"
+          $urls = @($base, "https://ghfast.top/$base", "https://gh-proxy.com/$base", "https://ghproxy.net/$base")
           New-Item -ItemType Directory -Force hb | Out-Null
-          Invoke-WebRequest -Uri $url -OutFile hb.zip -TimeoutSec 180
+          $ok = $false
+          foreach ($u in $urls) {
+            try {
+              Invoke-WebRequest -Uri $u -OutFile hb.zip -TimeoutSec 180 -UseBasicParsing
+              if ((Get-Item hb.zip).Length -gt 1MB) { Write-Host ("downloaded " + (Get-Item hb.zip).Length + " bytes from " + $u); $ok = $true; break }
+            } catch { Write-Host ("failed " + $u + " :: " + $_.Exception.Message) }
+          }
+          if (-not $ok) { exit 1 }
           Expand-Archive -Path hb.zip -DestinationPath hb -Force
+          Get-ChildItem hb -Recurse -File | Select-Object FullName,Length
+          foreach ($exe in @('hbbs.exe','hbbr.exe')) {
+            $found = Get-ChildItem hb -Recurse -Filter $exe | Select-Object -First 1
+            if ($found -and $found.DirectoryName -ne (Resolve-Path hb).Path) { Copy-Item $found.FullName (Join-Path hb $exe) -Force }
+          }
           Get-ChildItem hb | Select-Object Name,Length
 
       - name: rust
