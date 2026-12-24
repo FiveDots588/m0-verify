@@ -1,0 +1,1057 @@
+Warning: unused arguments left: ["--symbols"].
+warning: patch for the non root package will be ignored, specify patch at the workspace root:
+package:   D:\a\m0-verify\m0-verify\src\libs\hbb_common\Cargo.toml
+workspace: D:\a\m0-verify\m0-verify\src\Cargo.toml
+warning: `package.homepage` is redundant with `package.repository`
+  --> libs\enigo\Cargo.toml:10:12
+   |
+10 | homepage = "https://github.com/enigo-rs/enigo"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+11 | repository = "https://github.com/enigo-rs/enigo"
+   |              -----------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `enigo` (manifest) generated 1 warning
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+   --> libs\hbb_common\src\lib.rs:192:41
+    |
+192 |         let tm = (number >> 17) & (u32::max_value() as u128);
+    |                                         ^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> libs\hbb_common\src\lib.rs:365:22
+    |
+365 |                     .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |count| {
+    |                      ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+365 -                     .fetch_update(Ordering::SeqCst, Ordering::SeqCst, |count| {
+365 +                     .try_update(Ordering::SeqCst, Ordering::SeqCst, |count| {
+    |
+
+warning: `hbb_common` (lib) generated 2 warnings (run `cargo fix --lib -p hbb_common` to apply 1 suggestion)
+warning: direct cast of function item into an integer
+  --> libs\base\src\platform\mod.rs:80:62
+   |
+80 |         libc::signal(libc::SIGSEGV, breakdown_signal_handler as _);
+   |                                                              ^^^^
+   |
+   = note: `#[warn(function_casts_as_integer)]` on by default
+help: first cast to a pointer `as *const ()`
+   |
+80 |         libc::signal(libc::SIGSEGV, breakdown_signal_handler as *const () as _);
+   |                                                              ++++++++++++
+
+warning: `base` (lib) generated 1 warning (run `cargo fix --lib -p base` to apply 1 suggestion)
+warning: `hbb_common` (lib) generated 2 warnings (2 duplicates)
+warning: linker stdout: liblibsodium_sys-4571e8805076a50f.rlib(codecs.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(codecs.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(crypto_generichash.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(crypto_generichash.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(crypto_scalarmult.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(crypto_scalarmult.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(secretstream_xchacha20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(secretstream_xchacha20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(onetimeauth_poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(onetimeauth_poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(box_curve25519xsalsa20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(box_curve25519xsalsa20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(crypto_box_easy.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(crypto_box_easy.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(auth_hmacsha256.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(auth_hmacsha256.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(auth_hmacsha512.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(auth_hmacsha512.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(auth_hmacsha512256.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(auth_hmacsha512256.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(utils.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(utils.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(verify.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(verify.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(pwhash_argon2id.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(pwhash_argon2id.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(pwhash_scryptsalsa208sha256.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(pwhash_scryptsalsa208sha256.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(stream_salsa20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(stream_salsa20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(stream_chacha20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(stream_chacha20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(stream_xchacha20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(stream_xchacha20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(core.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(core.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(hash_sha256_cp.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(hash_sha256_cp.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(hash_sha512_cp.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(hash_sha512_cp.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(sign_ed25519.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(sign_ed25519.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(aead_aes256gcm_aesni.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(aead_aes256gcm_aesni.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(randombytes.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(randombytes.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(version.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(version.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(scalarmult_curve25519.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(scalarmult_curve25519.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(crypto_kx.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(crypto_kx.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(kdf_blake2b.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(kdf_blake2b.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(aead_chacha20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(aead_chacha20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(aead_xchacha20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(aead_xchacha20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(keypair.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(keypair.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(sign.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(sign.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(open.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(open.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(pwhash_argon2i.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(pwhash_argon2i.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(stream_xsalsa20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(stream_xsalsa20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(crypto_box_seal.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(crypto_box_seal.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(crypto_secretbox_easy.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(crypto_secretbox_easy.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(shorthash_siphash24_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(shorthash_siphash24_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(generichash_blake2b.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(generichash_blake2b.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(core_hchacha20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(core_hchacha20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(poly1305_donna.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(poly1305_donna.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(core_hsalsa20_ref2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(core_hsalsa20_ref2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(secretbox_xsalsa20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(secretbox_xsalsa20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(crypto_box.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(crypto_box.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(argon2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(argon2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(crypto_scrypt-common.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(crypto_scrypt-common.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(scrypt_platform.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(scrypt_platform.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(salsa20_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(salsa20_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(runtime.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(runtime.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(salsa20_xmm6int-sse2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(salsa20_xmm6int-sse2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(salsa20_xmm6int-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(salsa20_xmm6int-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(chacha20_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(chacha20_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(chacha20_dolbeau-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(chacha20_dolbeau-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(chacha20_dolbeau-ssse3.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(chacha20_dolbeau-ssse3.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(argon2-core.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(argon2-core.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(randombytes_sysrandom.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(randombytes_sysrandom.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(x25519_ref10.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(x25519_ref10.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(ed25519_ref10.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(ed25519_ref10.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(argon2-encoding.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(argon2-encoding.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(blake2b-ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(blake2b-ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(pwhash_scryptsalsa208sha256_nosse.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(pwhash_scryptsalsa208sha256_nosse.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(pwhash_scryptsalsa208sha256_sse.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(pwhash_scryptsalsa208sha256_sse.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(core_salsa_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(core_salsa_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(argon2-fill-block-ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(argon2-fill-block-ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(argon2-fill-block-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(argon2-fill-block-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(argon2-fill-block-ssse3.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(argon2-fill-block-ssse3.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(blake2b-long.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(blake2b-long.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(blake2b-compress-ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(blake2b-compress-ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(blake2b-compress-ssse3.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(blake2b-compress-ssse3.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(blake2b-compress-sse41.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(blake2b-compress-sse41.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(blake2b-compress-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(blake2b-compress-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-4571e8805076a50f.rlib(pbkdf2-sha256.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-4571e8805076a50f.rlib(pbkdf2-sha256.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\4fc3e24ff344eaf6\out\libsodium.pdb'; linking object as if no debug info
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `rustdesk` (build script) generated 1 warning
+warning: unused import: `hbb_common::config::Config2`
+  --> src\server.rs:12:5
+   |
+12 | use hbb_common::config::Config2;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `current_update_artifact_query`, `verified_update_artifact_for_download_url`, and `verified_update_artifact_for_release_page_url`
+ --> src\updater.rs:8:5
+  |
+8 |     current_update_artifact_query, get_update_download_file_from_url,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9 |     verified_update_artifact_for_download_url, verified_update_artifact_for_release_page_url,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `bail`
+  --> src\ui_cm_interface.rs:23:16
+   |
+23 |     allow_err, bail,
+   |                ^^^^
+
+warning: unused import: `uuid::Uuid`
+  --> src\ui_session_interface.rs:42:5
+   |
+42 | use uuid::Uuid;
+   |     ^^^^^^^^^^
+
+warning: use of deprecated function `hbb_common::base64::encode`: Use Engine::encode
+   --> src\hbbs_http\sync.rs:199:52
+    |
+199 |                         hash = hbb_common::base64::encode(&res[..]);
+    |                                                    ^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src\rendezvous_mediator.rs:115:14
+    |
+115 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| {
+    |              ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+115 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| {
+115 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |n| {
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src\rendezvous_mediator.rs:163:14
+    |
+163 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| {
+    |              ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+163 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| {
+163 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |n| {
+    |
+
+warning: variable does not need to be mutable
+   --> src\server\terminal_helper.rs:846:9
+    |
+846 |     let mut input_pipe = open_pipe(input_pipe_name, true)?;
+    |         ----^^^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src\server\terminal_helper.rs:847:9
+    |
+847 |     let mut output_pipe = open_pipe(output_pipe_name, false)?;
+    |         ----^^^^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+  --> src\tray.rs:64:9
+   |
+64 |     let mut event_loop = EventLoopBuilder::new().build();
+   |         ----^^^^^^^^^^
+   |         |
+   |         help: remove this `mut`
+
+warning: constant `LOCAL_CONFIG_KEY` is never used
+ --> src\keyboard\shortcuts.rs:8:7
+  |
+8 | const LOCAL_CONFIG_KEY: &str = "keyboard-shortcuts";
+  |       ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: enum `Modifier` is never used
+  --> src\keyboard\shortcuts.rs:79:10
+   |
+79 | pub enum Modifier {
+   |          ^^^^^^^^
+
+warning: struct `Binding` is never constructed
+  --> src\keyboard\shortcuts.rs:87:12
+   |
+87 | pub struct Binding {
+   |            ^^^^^^^
+
+warning: struct `Bindings` is never constructed
+  --> src\keyboard\shortcuts.rs:94:12
+   |
+94 | pub struct Bindings {
+   |            ^^^^^^^^
+
+warning: function `default_bindings` is never used
+   --> src\keyboard\shortcuts.rs:107:8
+    |
+107 | pub fn default_bindings() -> Vec<Binding> {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `match_normalized` is never used
+   --> src\keyboard\shortcuts.rs:135:8
+    |
+135 | pub fn match_normalized<'a>(key: &str, mods: &[Modifier], b: &'a Bindings) -> Option<&'a str> {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `normalize_modifiers` is never used
+   --> src\keyboard\shortcuts.rs:150:8
+    |
+150 | pub fn normalize_modifiers(alt: bool, ctrl: bool, shift: bool, command: bool) -> Vec<Modifier> {
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: function `event_to_key_name` is never used
+   --> src\keyboard\shortcuts.rs:167:8
+    |
+167 | pub fn event_to_key_name(event: &rdev::Event) -> Option<String> {
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: function `reload_from_config` is never used
+   --> src\keyboard\shortcuts.rs:249:8
+    |
+249 | pub fn reload_from_config() {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: function `reload_from_raw` is never used
+   --> src\keyboard\shortcuts.rs:258:4
+    |
+258 | fn reload_from_raw(raw: &str, platform: &str, is_wayland: bool) {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `action_available_on_platform` is never used
+   --> src\keyboard\shortcuts.rs:284:4
+    |
+284 | fn action_available_on_platform(action: &str, platform: &str, is_wayland: bool) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `current` is never used
+   --> src\keyboard\shortcuts.rs:302:8
+    |
+302 | pub fn current() -> Arc<Bindings> {
+    |        ^^^^^^^
+
+warning: function `match_event` is never used
+   --> src\keyboard\shortcuts.rs:320:8
+    |
+320 | pub fn match_event(event: &rdev::Event) -> Option<String> {
+    |        ^^^^^^^^^^^
+
+warning: constant `RELEASE_ACTION_IDS` is never used
+   --> src\keyboard\shortcuts.rs:388:7
+    |
+388 | const RELEASE_ACTION_IDS: &[&str] = &[
+    |       ^^^^^^^^^^^^^^^^^^
+
+warning: function `runs_on_release` is never used
+   --> src\keyboard\shortcuts.rs:397:8
+    |
+397 | pub fn runs_on_release(action_id: &str) -> bool {
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `mods_bits` is never used
+   --> src\keyboard\shortcuts.rs:705:4
+    |
+705 | fn mods_bits(m: &[Modifier]) -> u8 {
+    |    ^^^^^^^^^
+
+warning: function `mods_equal` is never used
+   --> src\keyboard\shortcuts.rs:723:4
+    |
+723 | fn mods_equal(a: &[Modifier], b: &[Modifier]) -> bool {
+    |    ^^^^^^^^^^
+
+warning: constant `MOUSE_MOVE_PROTECTION_TIMEOUT` is never used
+   --> src\server\input_service.rs:635:7
+    |
+635 | const MOUSE_MOVE_PROTECTION_TIMEOUT: Duration = Duration::from_millis(1_000);
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MOUSE_ACTIVE_DISTANCE` is never used
+   --> src\server\input_service.rs:637:7
+    |
+637 | const MOUSE_ACTIVE_DISTANCE: i32 = 5;
+    |       ^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `rx_to_cm` and `tx_from_cm` are never read
+   --> src\server\connection.rs:310:5
+    |
+309 | struct StartCmIpcPara {
+    |        -------------- fields in this struct
+310 |     rx_to_cm: mpsc::UnboundedReceiver<ipc::Data>,
+    |     ^^^^^^^^
+311 |     tx_from_cm: mpsc::UnboundedSender<ipc::Data>,
+    |     ^^^^^^^^^^
+
+warning: variant `SwitchSides` is never constructed
+   --> src\server\connection.rs:342:5
+    |
+337 | enum ConnAuditPrimaryAuth {
+    |      -------------------- variant in this enum
+...
+342 |     SwitchSides = 4,
+    |     ^^^^^^^^^^^
+    |
+    = note: `ConnAuditPrimaryAuth` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Nvenc`, `Qsv`, `Amf`, `Vaapi`, `VideoToolbox`, and `MediaCodec` are never constructed
+  --> src\server\video_service\static_refresh.rs:22:5
+   |
+21 | enum HardwareBackend {
+   |      --------------- variants in this enum
+22 |     Nvenc,
+   |     ^^^^^
+23 |     Qsv,
+   |     ^^^
+24 |     Amf,
+   |     ^^^
+25 |     Vaapi,
+   |     ^^^^^
+26 |     VideoToolbox,
+   |     ^^^^^^^^^^^^
+27 |     MediaCodec,
+   |     ^^^^^^^^^^
+   |
+   = note: `HardwareBackend` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: function `send_switch_login_request` is never used
+    --> src\client.rs:4915:10
+     |
+4915 | async fn send_switch_login_request(
+     |          ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `get_login_method` is never used
+  --> src\client\login_method.rs:23:19
+   |
+10 | impl LoginConfigHandler {
+   | ----------------------- method in this implementation
+...
+23 |     pub(crate) fn get_login_method(&self) -> &'static str {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: methods `read_empty_dirs`, `set_confirm_override_file`, and `rename_file` are never used
+   --> src\client\file_trait.rs:55:8
+    |
+  6 | pub trait FileManager: Interface {
+    |           ----------- methods in this trait
+...
+ 55 |     fn read_empty_dirs(&self, path: String, include_hidden: bool) {
+    |        ^^^^^^^^^^^^^^^
+...
+163 |     fn set_confirm_override_file(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+185 |     fn rename_file(&self, act_id: i32, path: String, new_name: String, is_remote: bool) {
+    |        ^^^^^^^^^^^
+
+warning: function `query_online_states` is never used
+    --> src\client.rs:5356:18
+     |
+5356 |     pub async fn query_online_states<F: FnOnce(Vec<String>, Vec<String>)>(ids: Vec<String>, f: F) {
+     |                  ^^^^^^^^^^^^^^^^^^^
+
+warning: function `create_online_stream` is never used
+    --> src\client.rs:5376:14
+     |
+5376 |     async fn create_online_stream() -> ResultType<Stream> {
+     |              ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `query_online_states_` is never used
+    --> src\client.rs:5391:14
+     |
+5391 |     async fn query_online_states_(
+     |              ^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `http_request` and `get_http_status` are never used
+   --> src\ui.rs:614:8
+    |
+198 | impl UI {
+    | ------- methods in this implementation
+...
+614 |     fn http_request(&self, url: String, method: String, body: Option<String>, header: String) {
+    |        ^^^^^^^^^^^^
+...
+630 |     fn get_http_status(&self, url: String) -> Option<String> {
+    |        ^^^^^^^^^^^^^^^
+
+warning: methods `into_string` and `save` are never used
+   --> src\auth_2fa.rs:134:8
+    |
+133 | impl TelegramBot {
+    | ---------------- methods in this implementation
+134 |     fn into_string(&self) -> ResultType<String> {
+    |        ^^^^^^^^^^^
+...
+144 |     fn save(&self) -> ResultType<()> {
+    |        ^^^^
+
+warning: function `get_chatid_telegram` is never used
+   --> src\auth_2fa.rs:192:8
+    |
+192 | pub fn get_chatid_telegram(bot_token: &str) -> ResultType<Option<String>> {
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: constant `OPTION_ALLOW_SYNC_CLIPBOARD_BETWEEN_SESSIONS` is never used
+  --> src\clipboard.rs:17:11
+   |
+17 | pub const OPTION_ALLOW_SYNC_CLIPBOARD_BETWEEN_SESSIONS: &str =
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: static `CONTROLLING_SESSION_COUNT` is never used
+  --> src\updater.rs:82:8
+   |
+82 | static CONTROLLING_SESSION_COUNT: AtomicUsize = AtomicUsize::new(0);
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `update_controlling_session_count` is never used
+  --> src\updater.rs:96:8
+   |
+96 | pub fn update_controlling_session_count(count: usize) {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `current_update_artifact_query` is never used
+  --> src\updater\artifact.rs:74:8
+   |
+74 | pub fn current_update_artifact_query(update_msi: bool) -> UpdateArtifactQuery<'static> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `verified_update_artifact_for_release_page_url` is never used
+  --> src\updater\artifact.rs:82:8
+   |
+82 | pub fn verified_update_artifact_for_release_page_url(
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `verified_update_artifact_for_download_url` is never used
+  --> src\updater\artifact.rs:91:8
+   |
+91 | pub fn verified_update_artifact_for_download_url(
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `http_request` is never used
+   --> src\ui_interface.rs:915:8
+    |
+915 | pub fn http_request(url: String, method: String, body: Option<String>, header: String) {
+    |        ^^^^^^^^^^^^
+
+warning: function `get_async_http_status` is never used
+   --> src\ui_interface.rs:935:8
+    |
+935 | pub fn get_async_http_status(url: String) -> Option<String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `message` is never used
+    --> src\ui_interface.rs:1123:12
+     |
+1122 | impl DeployResult {
+     | ----------------- method in this implementation
+1123 |     pub fn message(&self) -> String {
+     |            ^^^^^^^
+
+warning: function `has_valid_bot` is never used
+    --> src\ui_interface.rs:1712:8
+     |
+1712 | pub fn has_valid_bot() -> bool {
+     |        ^^^^^^^^^^^^^
+
+warning: function `verify_bot` is never used
+    --> src\ui_interface.rs:1716:8
+     |
+1716 | pub fn verify_bot(token: String) -> String {
+     |        ^^^^^^^^^^
+
+warning: enum `HbbHttpResponse` is never used
+  --> src\hbbs_http.rs:17:10
+   |
+17 | pub enum HbbHttpResponse<T> {
+   |          ^^^^^^^^^^^^^^^
+
+warning: associated function `parse` is never used
+  --> src\hbbs_http.rs:25:12
+   |
+24 | impl<T: DeserializeOwned> HbbHttpResponse<T> {
+   | -------------------------------------------- associated function in this implementation
+25 |     pub fn parse(body: &str) -> ResultType<Self> {
+   |            ^^^^^
+
+warning: struct `DownloadData` is never constructed
+  --> src\hbbs_http\downloader.rs:26:12
+   |
+26 | pub struct DownloadData {
+   |            ^^^^^^^^^^^^
+
+warning: struct `Downloader` is never constructed
+  --> src\hbbs_http\downloader.rs:39:8
+   |
+39 | struct Downloader {
+   |        ^^^^^^^^^^
+
+warning: method `matches_request` is never used
+  --> src\hbbs_http\downloader.rs:51:8
+   |
+50 | impl Downloader {
+   | --------------- method in this implementation
+51 |     fn matches_request(&self, path: &Option<PathBuf>, options: &DownloadOptions) -> bool {
+   |        ^^^^^^^^^^^^^^^
+
+warning: struct `DownloadOptions` is never constructed
+  --> src\hbbs_http\downloader.rs:58:12
+   |
+58 | pub struct DownloadOptions {
+   |            ^^^^^^^^^^^^^^^
+
+warning: struct `DownloadRequest` is never constructed
+  --> src\hbbs_http\downloader.rs:63:8
+   |
+63 | struct DownloadRequest {
+   |        ^^^^^^^^^^^^^^^
+
+warning: function `download_file` is never used
+  --> src\hbbs_http\downloader.rs:71:8
+   |
+71 | pub fn download_file(
+   |        ^^^^^^^^^^^^^
+
+warning: function `prepare_download_path` is never used
+   --> src\hbbs_http\downloader.rs:183:4
+    |
+183 | fn prepare_download_path(path: &PathBuf) -> ResultType<()> {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `do_download` is never used
+   --> src\hbbs_http\downloader.rs:196:10
+    |
+196 | async fn do_download(
+    |          ^^^^^^^^^^^
+
+warning: function `get_download_data` is never used
+   --> src\hbbs_http\downloader.rs:297:8
+    |
+297 | pub fn get_download_data(id: &str) -> ResultType<DownloadData> {
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: function `cancel` is never used
+   --> src\hbbs_http\downloader.rs:319:8
+    |
+319 | pub fn cancel(id: &str) {
+    |        ^^^^^^
+
+warning: function `remove` is never used
+   --> src\hbbs_http\downloader.rs:326:8
+    |
+326 | pub fn remove(id: &str) {
+    |        ^^^^^^
+
+warning: function `create_http_client_async_with_url` is never used
+   --> src\hbbs_http\http_client.rs:260:14
+    |
+260 | pub async fn create_http_client_async_with_url(url: &str) -> AsyncClient {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `create_http_client_async_with_url_strict` is never used
+   --> src\hbbs_http\http_client.rs:278:14
+    |
+278 | pub async fn create_http_client_async_with_url_strict(url: &str) -> ResultType<AsyncClient> {
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `create_http_client_async_with_url_` is never used
+   --> src\hbbs_http\http_client.rs:306:10
+    |
+306 | async fn create_http_client_async_with_url_(
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: module `pt_BR` should have a snake case name
+  --> src\lang.rs:36:5
+   |
+36 | mod pt_BR;
+   |     ^^^^^ help: convert the identifier to snake case: `pt_br`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: module `pt_PT` should have a snake case name
+  --> src\lang.rs:37:5
+   |
+37 | mod pt_PT;
+   |     ^^^^^ help: convert the identifier to snake case: `pt_pt`
+
+warning: linker stdout: liblibsodium_sys-eb8f5630cce1f49a.rlib(codecs.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(codecs.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(core.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(core.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_generichash.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_generichash.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_scalarmult.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_scalarmult.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(hash_sha256_cp.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(hash_sha256_cp.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(hash_sha512_cp.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(hash_sha512_cp.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(sign_ed25519.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(sign_ed25519.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(aead_aes256gcm_aesni.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(aead_aes256gcm_aesni.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(randombytes.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(randombytes.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(secretstream_xchacha20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(secretstream_xchacha20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(utils.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(utils.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(auth_hmacsha256.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(auth_hmacsha256.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(auth_hmacsha512.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(auth_hmacsha512.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(auth_hmacsha512256.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(auth_hmacsha512256.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(version.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(version.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(verify.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(verify.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(scalarmult_curve25519.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(scalarmult_curve25519.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(onetimeauth_poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(onetimeauth_poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_kx.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_kx.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(kdf_blake2b.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(kdf_blake2b.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(aead_chacha20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(aead_chacha20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(aead_xchacha20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(aead_xchacha20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(box_curve25519xsalsa20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(box_curve25519xsalsa20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box_easy.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box_easy.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(keypair.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(keypair.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(sign.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(sign.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(open.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(open.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_argon2id.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_argon2id.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_scryptsalsa208sha256.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_scryptsalsa208sha256.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_argon2i.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_argon2i.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_salsa20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_salsa20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_chacha20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_chacha20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_xsalsa20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_xsalsa20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_xchacha20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_xchacha20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box_seal.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box_seal.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_secretbox_easy.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_secretbox_easy.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(shorthash_siphash24_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(shorthash_siphash24_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(runtime.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(runtime.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(generichash_blake2b.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(generichash_blake2b.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-core.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-core.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(randombytes_sysrandom.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(randombytes_sysrandom.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(core_hchacha20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(core_hchacha20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(x25519_ref10.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(x25519_ref10.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(poly1305_donna.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(poly1305_donna.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(core_hsalsa20_ref2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(core_hsalsa20_ref2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(secretbox_xsalsa20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(secretbox_xsalsa20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(ed25519_ref10.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(ed25519_ref10.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_scrypt-common.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_scrypt-common.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(scrypt_platform.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(scrypt_platform.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-encoding.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-encoding.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_xmm6int-sse2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_xmm6int-sse2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_xmm6int-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_xmm6int-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_dolbeau-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_dolbeau-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_dolbeau-ssse3.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_dolbeau-ssse3.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-ssse3.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-ssse3.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-long.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-long.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_scryptsalsa208sha256_nosse.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_scryptsalsa208sha256_nosse.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_scryptsalsa208sha256_sse.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(pwhash_scryptsalsa208sha256_sse.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(core_salsa_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(core_salsa_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-ssse3.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-ssse3.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-sse41.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-sse41.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(pbkdf2-sha256.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(pbkdf2-sha256.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\d070153850f42832\out\libsodium.pdb'; linking object as if no debug info
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `rustdesk` (lib) generated 71 warnings (run `cargo fix --lib -p rustdesk` to apply 9 suggestions)
+warning: linker stdout: liblibsodium_sys-eb8f5630cce1f49a.rlib(codecs.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(codecs.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(randombytes.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(randombytes.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_secretbox_easy.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_secretbox_easy.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(utils.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(utils.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(keypair.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(keypair.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_generichash.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_generichash.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box_easy.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box_easy.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(open.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(open.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(hash_sha256_cp.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(hash_sha256_cp.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(core.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(core.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(box_curve25519xsalsa20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(box_curve25519xsalsa20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(sign.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(sign.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_chacha20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_chacha20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(randombytes_sysrandom.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(randombytes_sysrandom.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(core_hsalsa20_ref2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(core_hsalsa20_ref2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(onetimeauth_poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(onetimeauth_poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_salsa20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_salsa20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(hash_sha512_cp.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(hash_sha512_cp.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(ed25519_ref10.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(ed25519_ref10.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(generichash_blake2b.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(generichash_blake2b.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(crypto_box.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(verify.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(verify.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(runtime.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(runtime.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-core.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-core.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(scalarmult_curve25519.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(scalarmult_curve25519.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(secretbox_xsalsa20poly1305.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(secretbox_xsalsa20poly1305.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_dolbeau-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_dolbeau-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_dolbeau-ssse3.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(chacha20_dolbeau-ssse3.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(poly1305_donna.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(poly1305_donna.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_xmm6int-sse2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_xmm6int-sse2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_xmm6int-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(salsa20_xmm6int-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-ssse3.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(argon2-fill-block-ssse3.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-long.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-long.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(x25519_ref10.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(x25519_ref10.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_xsalsa20.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(stream_xsalsa20.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(core_salsa_ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(core_salsa_ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-ref.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-ref.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-ssse3.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-ssse3.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-sse41.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-sse41.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info␍
+         liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-avx2.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-eb8f5630cce1f49a.rlib(blake2b-compress-avx2.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c3bbcac52bac2360\out\libsodium.pdb'; linking object as if no debug info
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `rustdesk` (bin "rustdesk") generated 1 warning
+    Finished `release` profile [optimized + debuginfo] target(s) in 1.17s
+    Analyzing target\release\rustdesk.exe
+
+ File  .text    Size          Crate Name
+ 0.2%   0.3% 79.5KiB regex_automata regex_automata::meta::strategy::new
+ 0.2%   0.3% 76.1KiB           base base::protos::message::file_descriptor::closure$0::closure$0
+ 0.2%   0.3% 75.2KiB     hbb_common hbb_common::config::_::impl$0::deserialize::impl$2::visit_map<toml::de::MapVisitor>
+ 0.2%   0.3% 64.8KiB          image image::io::free_functions::load_decoder<alloc::io::buffered::bufreader::BufReader<std::fs::File>,image::io::free_functions::load_inner::LoadVisitor>
+ 0.2%   0.2% 53.6KiB      bytecodec bytecodec::decode::DecodeExt::decode_from_bytes<stun_codec::message::MessageDecoder<enum2$<stun_codec::rfc5389::Attribute> > >
+ 0.2%   0.2% 53.6KiB    librustdesk librustdesk::server::connection::impl$8::_start::async_fn$0
+ 0.1%   0.2% 46.8KiB    librustdesk librustdesk::client::impl$2::_start_inner::async_fn$0<librustdesk::ui_session_interface::Session<librustdesk::ui::remote::SciterHandler> >
+ 0.1%   0.2% 46.2KiB         webrtc webrtc::peer_connection::impl$2::set_remote_description::async_fn$0
+ 0.1%   0.2% 44.7KiB    librustdesk librustdesk::ipc::_::impl$0::deserialize::impl$2::deserialize<serde::private::de::content::ContentDeserializer<serde_json::error::Error> >
+ 0.1%   0.2% 43.5KiB     hbb_common hbb_common::webrtc::impl$3::new_inner::async_fn$0
+ 0.1%   0.2% 43.1KiB   jpeg_decoder jpeg_decoder::decoder::Decoder<alloc::boxed::Box<dyn$<alloc::io::read::Read>,alloc::alloc::Global> >::decode_internal<alloc::boxed::Box<dyn$<alloc::io::read::Read>,alloc::alloc::Global> >
+ 0.1%   0.2% 42.9KiB         webrtc webrtc::peer_connection::impl$2::close::async_fn$0
+ 0.1%   0.2% 42.2KiB   jpeg_decoder jpeg_decoder::decoder::Decoder<alloc::io::buffered::bufreader::BufReader<std::fs::File> >::decode_internal<alloc::io::buffered::bufreader::BufReader<std::fs::File> >
+ 0.1%   0.2% 40.6KiB    librustdesk librustdesk::ipc::_::impl$0::deserialize::impl$2::deserialize<ref_mut$<serde_json::de::Deserializer<serde_json::read::StrRead> > >
+ 0.1%   0.2% 39.8KiB    librustdesk librustdesk::server::video_service::run
+ 0.1%   0.2% 37.5KiB          image image::codecs::webp::vp8::Vp8Decoder<core::io::cursor::Cursor<alloc::vec::Vec<u8,alloc::alloc::Global> > >::decode_frame<core::io::cursor::Cursor<alloc::vec::Vec<u8,alloc::alloc::Global> > >
+ 0.1%   0.2% 36.6KiB    librustdesk librustdesk::hbbs_http::sync::start_hbbs_sync_async::async_block$0
+ 0.1%   0.2% 36.5KiB    librustdesk librustdesk::client::io_loop::impl$1::handle_msg_from_peer::async_fn$0<librustdesk::ui::remote::SciterHandler>
+ 0.1%   0.2% 36.0KiB    librustdesk librustdesk::server::connection::impl$8::on_message::async_fn$0
+ 0.1%   0.1% 34.6KiB          hyper hyper::client::conn::http1::upgrades::impl$0::poll<reqwest::connect::sealed::Conn,reqwest::async_impl::body::Body>
+ 0.1%   0.1% 33.3KiB    librustdesk librustdesk::whiteboard::windows::create_event_loop
+ 0.1%   0.1% 32.7KiB         webrtc webrtc::peer_connection::peer_connection_internal::impl$0::start_rtp::async_fn$0
+ 0.1%   0.1% 31.7KiB    webrtc_sctp webrtc_sctp::association::association_internal::impl$0::handle_chunk::async_fn$0
+ 0.1%   0.1% 30.6KiB    librustdesk librustdesk::ui::remote::impl$4::dispatch_script_call
+ 0.1%   0.1% 30.3KiB     hbb_common hbb_common::protos::rendezvous::impl$176::merge_from
+ 0.1%   0.1% 29.0KiB    librustdesk librustdesk::rendezvous_mediator::impl$5::start_udp::async_fn$0
+ 0.1%   0.1% 29.0KiB    librustdesk librustdesk::client::io_loop::impl$1::io_loop::async_fn$0<librustdesk::ui::remote::SciterHandler>
+ 0.1%   0.1% 28.8KiB      toml_edit toml_edit::parser::value::value::closure$0
+ 0.1%   0.1% 28.7KiB    webrtc_dtls webrtc_dtls::conn::impl$0::new::async_fn$0
+ 0.1%   0.1% 28.4KiB    librustdesk librustdesk::server::audio_service::cpal_impl::play
+ 0.1%   0.1% 28.4KiB    librustdesk librustdesk::rendezvous_mediator::impl$5::handle_punch_hole::async_fn$0
+ 0.1%   0.1% 28.3KiB    librustdesk librustdesk::server::connection::impl$8::send_logon_response_and_keep_alive::async_fn$0
+ 0.1%   0.1% 28.3KiB          rcgen rcgen::certificate::impl$3::serialize_der_with_signer::closure$0::closure$4::closure$0<rcgen::key_pair::KeyPair>
+ 0.1%   0.1% 27.9KiB     hbb_common hbb_common::websocket::impl$2::try_connect::async_block$0::async_block$4
+ 0.1%   0.1% 26.7KiB    librustdesk librustdesk::update_metadata::verify_update_metadata_with_options
+ 0.1%   0.1% 26.6KiB          scrap vpx_fdct32x32_sse2
+ 0.1%   0.1% 26.4KiB     hbb_common hbb_common::config::_::impl$0::deserialize::impl$2::visit_map<toml::de::MapVisitor>
+ 0.1%   0.1% 25.1KiB    librustdesk librustdesk::core_main::core_main
+ 0.1%   0.1% 24.4KiB     webrtc_ice webrtc_ice::agent::agent_gather::impl$0::gather_candidates_relay::async_fn$0::async_block$0
+ 0.1%   0.1% 24.2KiB          scrap vp9_find_best_sub_pixel_tree_pruned
+ 0.1%   0.1% 24.1KiB      bytecodec bytecodec::combinator::impl$15::encode<stun_codec::attribute::LosslessAttributeEncoder<enum2$<stun_codec::rfc5389::Attribute> >,alloc::vec::into_iter::IntoIter<enum2$<stun_codec::attribute::LosslessAttribute<enum2$<stun_codec::rfc5389::Attribute> > >,alloc::alloc::Global> >
+ 0.1%   0.1% 23.9KiB    librustdesk librustdesk::client::impl$2::_start::async_fn$0<librustdesk::ui_session_interface::Session<librustdesk::ui::remote::SciterHandler> >
+ 0.1%   0.1% 23.9KiB    librustdesk librustdesk::ui::impl$1::dispatch_script_call
+ 0.1%   0.1% 23.7KiB    librustdesk librustdesk::ui_cm_interface::impl$3::run::async_fn$0<librustdesk::ui::cm::SciterHandler>
+ 0.1%   0.1% 23.6KiB    librustdesk librustdesk::trusted_devices::storage::GrantsStorage::read
+ 0.1%   0.1% 23.3KiB     hbb_common hbb_common::websocket::impl$2::try_connect::async_block$0
+ 0.1%   0.1% 23.1KiB                setup_rtcd_internal
+ 0.1%   0.1% 23.1KiB            std std::sys::process::windows::Command::spawn_with_attributes
+ 0.1%   0.1% 23.0KiB           rtcp rtcp::packet::unmarshal<ref$<slice2$<u8> > >
+ 0.1%   0.1% 23.0KiB           rtcp rtcp::packet::unmarshal<ref$<slice2$<u8> > >
+ 0.1%   0.1% 23.0KiB           rtcp rtcp::packet::unmarshal<ref$<slice2$<u8> > >
+ 0.1%   0.1% 22.9KiB          scrap vpx_fdct32x32_avx2
+ 0.1%   0.1% 22.7KiB    webrtc_sctp webrtc_sctp::association::impl$5::read_loop::async_fn$0
+ 0.1%   0.1% 22.6KiB    librustdesk librustdesk::ui_cm_interface::cm_inner_send
+ 0.1%   0.1% 22.5KiB     hbb_common hbb_common::config::_::impl$0::deserialize::impl$2::visit_map<toml::de::MapVisitor>
+ 0.1%   0.1% 22.5KiB    librustdesk librustdesk::server::start_server::async_block$0
+ 0.1%   0.1% 22.4KiB    librustdesk librustdesk::client::impl$7::start_audio::closure$2
+ 0.1%   0.1% 22.3KiB            std std::sync::once::impl$2::call_once::closure$0<hbb_common::init_log::closure_env$0>
+ 0.1%   0.1% 22.0KiB    librustdesk librustdesk::ui_session_interface::impl$13::handle_hash::async_block$0<librustdesk::ui::remote::SciterHandler>
+ 0.1%   0.1% 21.9KiB          scrap av1_fdct8x64_new_sse2
+ 0.1%   0.1% 21.1KiB      clipboard clipboard::_::impl$0::deserialize::impl$2::deserialize<serde::private::de::content::ContentDeserializer<serde_json::error::Error> >
+ 0.1%   0.1% 21.0KiB    librustdesk librustdesk::port_forward::listen::async_fn$0<librustdesk::ui_session_interface::Session<librustdesk::ui::remote::SciterHandler> >
+ 0.1%   0.1% 20.9KiB          scrap vp9_find_best_sub_pixel_tree_pruned_evenmore
+ 0.1%   0.1% 20.8KiB          scrap av1_idct64
+ 0.1%   0.1% 20.8KiB            exr exr::meta::header::Header::read<exr::io::Tracking<alloc::io::buffered::bufreader::BufReader<std::fs::File> > >
+ 0.1%   0.1% 20.5KiB          scrap vp9_find_best_sub_pixel_tree_pruned_more
+ 0.1%   0.1% 20.5KiB    librustdesk librustdesk::server::portable_service::server::run_ipc_client::async_block$0
+ 0.1%   0.1% 19.9KiB    librustdesk librustdesk::ui_cm_interface::handle_fs::async_fn$0
+ 0.1%   0.1% 19.7KiB     hyper_util hyper_util::client::legacy::client::impl$1::send_request::async_fn$0<enum2$<reqwest::connect::Connector>,reqwest::async_impl::body::Body>
+ 0.1%   0.1% 19.7KiB     hbb_common hbb_common::websocket::impl$2::next::async_fn$0
+ 0.1%   0.1% 19.6KiB     serde_core serde_core::de::impls::impl$186::deserialize::impl$0::visit_seq<hbb_common::config::Config,hbb_common::config::Config2,ref_mut$<serde::private::de::content::SeqDeserializer<serde_json::error::Error> > >
+ 0.1%   0.1% 19.5KiB regex_automata regex_automata::nfa::thompson::compiler::Compiler::c
+ 0.1%   0.1% 19.4KiB      clipboard clipboard::_::impl$0::deserialize::impl$2::deserialize<ref_mut$<serde_json::de::Deserializer<serde_json::read::StrRead> > >
+ 0.1%   0.1% 19.4KiB    webrtc_mdns webrtc_mdns::conn::impl$0::server::async_block$1
+ 0.1%   0.1% 19.2KiB    librustdesk librustdesk::ipc::handle::async_fn$0
+ 0.1%   0.1% 19.0KiB         webrtc webrtc::peer_connection::impl$2::close::async_fn$0
+ 0.1%   0.1% 18.9KiB        reqwest reqwest::async_impl::client::ClientBuilder::build
+ 0.1%   0.1% 18.8KiB         webrtc webrtc::peer_connection::sdp::add_transceiver_sdp::async_fn$0
+ 0.1%   0.1% 18.6KiB    librustdesk librustdesk::port_forward::establish_tunnel::async_fn$0<librustdesk::ui_session_interface::Session<librustdesk::ui::remote::SciterHandler> >
+ 0.1%   0.1% 18.6KiB        reqwest reqwest::connect::impl$3::connect_via_proxy::async_fn$0
+ 0.1%   0.1% 18.4KiB                fdct16x64_new_avx2
+ 0.1%   0.1% 18.3KiB         webrtc webrtc::peer_connection::peer_connection_internal::impl$0::start_sctp::async_fn$0
+ 0.1%   0.1% 18.2KiB          scrap av1_fdct64_sse4_1
+ 0.1%   0.1% 18.1KiB      tiny_skia tiny_skia::pixmap::PixmapMut::stroke_path
+ 0.1%   0.1% 18.1KiB    tungstenite tungstenite::handshake::MidHandshake<tungstenite::handshake::client::ClientHandshake<tokio_tungstenite::compat::AllowStd<enum2$<tokio_tungstenite::stream::MaybeTlsStream<hbb_common::tcp::DynTcpStream> > > > >::handshake<tungstenite::handshake::client::ClientHandshake<tokio_tungstenite::compat::AllowStd<enum2$<tokio_tungstenite::stream::MaybeTlsStream<hbb_common::tcp::DynTcpStream> > > > >
+ 0.1%   0.1% 18.1KiB         webrtc webrtc::peer_connection::peer_connection_internal::impl$0::handle_undeclared_ssrc::async_fn$0
+ 0.1%   0.1% 18.1KiB    librustdesk librustdesk::client::io_loop::impl$1::handle_msg_from_ui::async_fn$0<librustdesk::ui::remote::SciterHandler>
+ 0.1%   0.1% 17.9KiB         rustls rustls::client::hs::emit_client_hello_for_retry
+ 0.1%   0.1% 17.7KiB           toml toml::de::impl$3::deserialize_any<hbb_common::config::_::impl$0::deserialize::__Visitor>
+ 0.1%   0.1% 17.7KiB    librustdesk librustdesk::server::clipboard_service::Handler::read_clipboard_from_cm_ipc
+ 0.0%   0.1% 17.3KiB          scrap scrap::common::aom::impl$3::new
+ 0.0%   0.1% 17.2KiB      tiny_skia tiny_skia::scan::path::fill_path_impl
+ 0.0%   0.1% 17.1KiB    webrtc_sctp webrtc_sctp::association::impl$5::write_loop::async_fn$0
+ 0.0%   0.1% 16.9KiB    librustdesk librustdesk::server::terminal_service::TerminalServiceProxy::handle_open
+ 0.0%   0.1% 16.6KiB           base base::protos::message::impl$1253::clone
+ 0.0%   0.1% 16.2KiB     webrtc_ice webrtc_ice::agent::agent_internal::impl$0::start_candidate::async_fn$0::async_block$0
+ 0.0%   0.1% 16.0KiB           idna idna::uts46::Idna::to_ascii_inner
+ 0.0%   0.1% 15.9KiB           base base::protos::message::impl$668::merge_from
+ 0.0%   0.1% 15.9KiB                idct64x64_sse4_1
+ 0.0%   0.1% 15.7KiB         webrtc webrtc::dtls_transport::impl$0::start::async_fn$0
+ 0.0%   0.1% 15.7KiB    librustdesk librustdesk::privacy_mode::win_virtual_display::restore_reg_connectivity
+ 0.0%   0.1% 15.5KiB regex_automata regex_automata::meta::regex::Builder::build
+ 0.0%   0.1% 15.4KiB    librustdesk librustdesk::port_forward_mux::tunnel::tunnel_loop::async_fn$0<librustdesk::ui_session_interface::Session<librustdesk::ui::remote::SciterHandler> >
+ 0.0%   0.1% 15.4KiB     enum2$<exr enum2$<exr::compression::Compression>::decompress_image_section
+ 0.0%   0.1% 15.3KiB       protobuf protobuf::reflect::file::index::FileDescriptorCommon::new
+ 0.0%   0.1% 15.1KiB           sha2 sha2::sha512::compress512
+ 0.0%   0.1% 15.1KiB           toml toml::de::from_str<hbb_common::config::Config>
+ 0.0%   0.1% 15.1KiB           toml toml::de::from_str<hbb_common::config::Config>
+ 0.0%   0.1% 15.0KiB     hbb_common hbb_common::config::LanPeers::load
+ 0.0%   0.1% 14.9KiB    librustdesk librustdesk::client::LoginConfigHandler::initialize
+ 0.0%   0.1% 14.6KiB                idct64_avx2
+ 0.0%   0.1% 14.5KiB          scrap scrap::common::record::RecorderContext2::set_filename
+ 0.0%   0.1% 14.5KiB            tao tao::platform_impl::platform::event_loop::impl$3::run_return::closure$0<tuple$<>,librustdesk::tray::make_tray::closure_env$3>
+ 0.0%   0.1% 14.4KiB    webrtc_srtp webrtc_srtp::session::impl$0::new::async_fn$0::async_block$0
+ 0.0%   0.1% 14.3KiB    tungstenite tungstenite::handshake::MidHandshake<tungstenite::handshake::client::ClientHandshake<tokio_tungstenite::compat::AllowStd<enum2$<tokio_tungstenite::stream::MaybeTlsStream<tokio::net::tcp::stream::TcpStream> > > > >::handshake<tungstenite::handshake::client::ClientHandshake<tokio_tungstenite::compat::AllowStd<enum2$<tokio_tungstenite::stream::MaybeTlsStream<tokio::net::tcp::stream::TcpStream> > > > >
+ 0.0%   0.1% 14.3KiB           base base::fs::TransferJob::download_digest
+ 0.0%   0.1% 14.3KiB    librustdesk librustdesk::server::portable_service::client::start_portable_service
+ 0.0%   0.1% 14.2KiB            std core::future::future::impl$1::poll<alloc::boxed::Box<enum2$<librustdesk::ui_session_interface::io_loop::async_block_env$0<librustdesk::ui::remote::SciterHandler> >,alloc::alloc::Global> >
+ 0.0%   0.1% 14.1KiB        arboard arboard::Set::formats
+ 0.0%   0.1% 14.0KiB           turn turn::client::relay_conn::impl$2::send_to::async_block$0<turn::client::ClientInternal>
+ 0.0%   0.1% 14.0KiB           base base::fs::download::impl$0::write_download::async_fn$0
+ 0.0%   0.1% 13.8KiB          scrap av1_fdct64
+ 0.0%   0.1% 13.8KiB         webrtc webrtc::peer_connection::peer_connection_internal::impl$0::undeclared_media_processor::async_block$0::async_block$0
+ 0.0%   0.1% 13.7KiB            std std::sys::backtrace::__rust_begin_short_backtrace<librustdesk::server::service::impl$6::run::closure_env$0<librustdesk::server::connection::ConnInner,librustdesk::server::terminal_service::new::closure_env$0,librustdesk::server::terminal_service::TerminalService>,tuple$<> >
+ 0.0%   0.1% 13.7KiB    webrtc_dtls webrtc_dtls::conn::impl$0::new::async_fn$0::async_block$2
+ 0.0%   0.1% 13.7KiB            exr exr::image::read::layers::impl$4::read_block<exr::image::read::specific_channels::SpecificChannelsReader<alloc::vec::Vec<f32,alloc::alloc::Global>,ref$<image::codecs::openexr::impl$1::read_image_with_progress::closure_env$3<alloc::io::buffered::bufreader::BufReader<std::fs::File>,image::image::ImageDecoder::read_image::closure_env$0<image::codecs::openexr::OpenExrDecoder<alloc::io::buffered::bufreader::BufReader<std::fs::File> > > > >,exr::image::recursive::Recursive<exr::image::recursive::Recursive<exr::image::recursive::Recursive<exr::image::recursive::Recursive<exr::image::recursive::NoneMore,exr::image::read::specific_channels::SampleReader<f32> >,exr::image::read::specific_channels::SampleReader<f32> >,exr::image::read::specific_channels::SampleReader<f32> >,exr::image::read::specific_channels::OptionalSampleReader<f32> >,tuple$<f32,f32,f32,f32> > >
+ 0.0%   0.1% 13.7KiB     serde_json serde_json::de::impl$9::next_element_seed<serde_json::read::StrRead,core::marker::PhantomData<hbb_common::config::Config2> >
+ 0.0%   0.1% 13.7KiB     serde_json serde_json::de::impl$7::deserialize_seq<serde_json::read::StrRead,serde_core::de::impls::impl$19::deserialize::VecVisitor<hbb_common::config::AbPeer> >
+ 0.0%   0.1% 13.7KiB                fdct64_new_avx2
+ 0.0%   0.1% 13.6KiB      toml_edit toml_edit::de::impl$7::from_str
+ 0.0%   0.1% 13.5KiB    librustdesk librustdesk::rendezvous_mediator::impl$5::handle_intranet::async_fn$0
+ 0.0%   0.1% 13.5KiB    librustdesk librustdesk::rendezvous_mediator::impl$5::start_all::async_fn$0::async_block$2
+ 0.0%   0.1% 13.4KiB        arboard arboard::Clipboard::get_formats
+ 0.0%   0.1% 13.4KiB    webrtc_dtls webrtc_dtls::conn::impl$0::new::async_fn$0::async_block$3
+ 0.0%   0.1% 13.3KiB          scrap av1_nonrd_pick_inter_mode_sb
+ 0.0%   0.1% 13.3KiB          image image::codecs::webp::lossless::LosslessDecoder<core::io::cursor::Cursor<alloc::vec::Vec<u8,alloc::alloc::Global> > >::decode_image_stream<core::io::cursor::Cursor<alloc::vec::Vec<u8,alloc::alloc::Global> > >
+ 0.0%   0.1% 13.2KiB     hbb_common hbb_common::socket_client::connect_tcp_local::async_fn$0<alloc::string::String>
+ 0.0%   0.1% 13.1KiB     serde_json serde_json::de::impl$7::deserialize_seq<serde_json::read::StrRead,serde_core::de::impls::impl$186::deserialize::TupleVisitor<hbb_common::config::Config,hbb_common::config::Config2> >
+ 0.0%   0.1% 13.0KiB            tao tao::platform_impl::platform::event_loop::impl$3::run_return::closure$0<tuple$<alloc::string::String,enum2$<librustdesk::whiteboard::CustomEvent> >,librustdesk::whiteboard::windows::create_event_loop::closure_env$3>
+ 0.0%   0.1% 13.0KiB    librustdesk librustdesk::ui_session_interface::impl$13::handle_peer_info<librustdesk::ui::remote::SciterHandler>
+ 0.0%   0.1% 13.0KiB    magnum_opus tonality_analysis_init
+ 0.0%   0.1% 12.8KiB     webrtc_ice webrtc_ice::agent::agent_gather::impl$0::gather_candidates_internal::async_fn$0::async_block$0
+ 0.0%   0.1% 12.7KiB    librustdesk librustdesk::server::create_tcp_connection::async_fn$0
+ 0.0%   0.1% 12.7KiB    librustdesk librustdesk::server::portable_service::client::start_ipc_server_async::async_block$0
+ 0.0%   0.1% 12.7KiB    librustdesk librustdesk::client::send_login::async_fn$0
+ 0.0%   0.1% 12.5KiB    webrtc_dtls webrtc_dtls::conn::impl$0::handle_incoming_packet::async_fn$0
+ 0.0%   0.1% 12.4KiB            std std::sys::backtrace::__rust_begin_short_backtrace<librustdesk::server::service::impl$6::run::closure_env$0<librustdesk::server::connection::ConnInner,enum2$<core::result::Result<tuple$<>,anyhow::Error> > (*)(librustdesk::server::service::EmptyExtraFieldService),librustdesk::server::service::EmptyExtraFieldService>,tuple$<> >
+ 0.0%   0.1% 12.3KiB    librustdesk librustdesk::core_main::import_config
+ 0.0%   0.1% 12.3KiB           turn turn::client::impl$0::listen::async_fn$0::async_block$0
+ 0.0%   0.1% 12.2KiB    webrtc_dtls webrtc_dtls::flight::flight5::impl$4::generate::async_block$0
+ 0.0%   0.1% 12.2KiB    librustdesk librustdesk::platform::windows::elevate_or_run_as_system
+ 0.0%   0.1% 12.1KiB        kcp_sys kcp_sys::endpoint::impl$10::run::async_fn$0::async_block$0
+ 0.0%   0.1% 12.1KiB       protobuf protobuf::descriptor::impl$8::merge_from
+ 0.0%   0.1% 12.0KiB    librustdesk librustdesk::ui::remote::impl$1::set_peer_info
+ 0.0%   0.1% 12.0KiB                highbd_set_var_fns
+ 0.0%   0.1% 12.0KiB regex_automata regex_automata::nfa::thompson::compiler::Compiler::build_many_from_hir<ref$<regex_syntax::hir::Hir> >
+ 0.0%   0.1% 11.9KiB     hbb_common hbb_common::socket_client::connect_tcp_local::async_fn$0<ref$<str$> >
+ 0.0%   0.1% 11.9KiB        reqwest reqwest::blocking::request::RequestBuilder::send
+ 0.0%   0.1% 11.8KiB           sha2 sha2::sha256::compress256
+ 0.0%   0.1% 11.8KiB    magnum_opus celt_encoder_get_size
+ 0.0%   0.1% 11.8KiB    librustdesk librustdesk::tray::start_tray
+ 0.0%   0.1% 11.7KiB            tao tao::platform_impl::platform::event_loop::public_window_callback_inner::closure$6<tuple$<alloc::string::String,enum2$<librustdesk::whiteboard::CustomEvent> > >
+ 0.0%   0.1% 11.7KiB                compute_stats_win7_avx2
+ 0.0%   0.1% 11.7KiB           muda muda::menu::Menu::append_items
+ 0.0%   0.0% 11.5KiB        reqwest reqwest::async_impl::client::Client::execute_request
+ 0.0%   0.0% 11.4KiB         webrtc webrtc::sctp_transport::impl$0::start::async_fn$0::async_block$0
+ 0.0%   0.0% 11.2KiB     hbb_common hbb_common::config::LocalConfig::load
+ 0.0%   0.0% 11.2KiB         rustls rustls::msgs::handshake::impl$50::encode
+ 0.0%   0.0% 11.2KiB    librustdesk librustdesk::common::do_check_software_update::async_block$0
+ 0.0%   0.0% 11.1KiB    webrtc_dtls webrtc_dtls::prf::elliptic_curve_pre_master_secret
+ 0.0%   0.0% 11.1KiB    librustdesk librustdesk::updater::update_new_version
+ 0.0%   0.0% 11.1KiB     hyper_util hyper_util::client::legacy::connect::proxy::socks::v5::impl$2::call::async_block$0<ref_mut$<hyper_util::client::legacy::connect::http::HttpConnector<reqwest::dns::resolve::DynResolver> > >
+ 0.0%   0.0% 11.0KiB     primeorder primeorder::point_arithmetic::impl$1::add<p384::NistP384>
+ 0.0%   0.0% 10.9KiB     hbb_common hbb_common::proxy::impl$8::https_connect_nativetls_wrap_danger::async_fn$0
+ 0.0%   0.0% 10.9KiB          scrap av1_idct32
+ 0.0%   0.0% 10.9KiB    librustdesk librustdesk::platform::windows::install_me
+ 0.0%   0.0% 10.8KiB     serde_json serde_json::de::impl$7::deserialize_seq<serde_json::read::StrRead,serde_core::de::impls::impl$19::deserialize::VecVisitor<hbb_common::config::AbEntry> >
+ 0.0%   0.0% 10.7KiB       protobuf protobuf::message::Message::write_to_bytes<hbb_common::protos::rendezvous::RendezvousMessage>
+ 0.0%   0.0% 10.7KiB         chrono chrono::format::formatting::impl$1::fmt<chrono::format::strftime::StrftimeItems,enum2$<chrono::format::Item> >
+ 0.0%   0.0% 10.7KiB          scrap vp9_pick_inter_mode
+ 0.0%   0.0% 10.6KiB       rustdesk rustdesk::main
+ 0.0%   0.0% 10.6KiB           http http::header::name::StandardHeader::from_bytes
+ 0.0%   0.0% 10.4KiB    librustdesk librustdesk::privacy_mode::win_virtual_display::impl$4::turn_on_privacy
+ 0.0%   0.0% 10.4KiB       fdeflate fdeflate::decompress::Decompressor::read
+ 0.0%   0.0% 10.4KiB           tiff tiff::decoder::Decoder<alloc::io::buffered::bufreader::BufReader<std::fs::File> >::next_image<alloc::io::buffered::bufreader::BufReader<std::fs::File> >
+ 0.0%   0.0% 10.3KiB     serde_json serde_json::de::from_str<enum2$<librustdesk::ipc::Data> >
+ 0.0%   0.0% 10.3KiB          scrap av1_optimize_txb
+ 0.0%   0.0% 10.3KiB    librustdesk librustdesk::lang::translate
+ 0.0%   0.0% 10.2KiB     webrtc_ice webrtc_ice::agent::agent_gather::impl$0::gather_candidates_srflx::async_fn$0::async_block$0
+ 0.0%   0.0% 10.2KiB    librustdesk librustdesk::keyboard::client::process_event
+ 0.0%   0.0% 10.1KiB            std std::sys::backtrace::__rust_begin_short_backtrace<librustdesk::client::start_video_thread::closure_env$0<librustdesk::client::io_loop::impl$1::new_video_thread::closure_env$0<librustdesk::ui::remote::SciterHandler>,librustdesk::ui::remote::SciterHandler>,tuple$<> >
+ 0.0%   0.0% 10.1KiB          image image::image::decoder_to_vec<f32,image::codecs::openexr::OpenExrDecoder<alloc::io::buffered::bufreader::BufReader<std::fs::File> > >
+ 0.0%   0.0% 10.1KiB    webrtc_dtls webrtc_dtls::curve::named_curve::elliptic_curve_keypair
+ 0.0%   0.0% 10.0KiB            std std::sys::backtrace::__rust_begin_short_backtrace<librustdesk::server::service::impl$6::repeat::closure_env$0<librustdesk::server::input_service::MouseCursorSub,librustdesk::server::input_service::StateCursor,enum2$<core::result::Result<tuple$<>,anyhow::Error> > (*)(librustdesk::server::input_service::MouseCursorService,ref_mut$<librustdesk::server::input_service::StateCursor>),librustdesk::server::input_service::MouseCursorService>,tuple$<> >
+ 0.0%   0.0% 10.0KiB         webrtc webrtc::peer_connection::peer_connection_internal::impl$0::start_receiver::async_fn$0::async_block$0
+ 0.0%   0.0%  9.9KiB   regex_syntax regex_syntax::hir::translate::impl$4::visit_post
+ 0.0%   0.0%  9.8KiB          scrap cdef_filter_16_0_sse4_1
+ 0.0%   0.0%  9.8KiB    librustdesk librustdesk::whiteboard::client::start_whiteboard_::async_block$0
+ 0.0%   0.0%  9.8KiB         webrtc webrtc::peer_connection::impl$2::start_rtp_senders::async_fn$0
+ 0.0%   0.0%  9.8KiB        reqwest reqwest::async_impl::client::impl$16::poll
+ 0.0%   0.0%  9.7KiB           turn turn::client::impl$2::perform_transaction::async_block$0
+ 0.0%   0.0%  9.7KiB    librustdesk librustdesk::ipc::_::impl$0::serialize<ref_mut$<serde_json::ser::Serializer<ref_mut$<alloc::vec::Vec<u8,alloc::alloc::Global> >,serde_json::ser::CompactFormatter> > >
+ 0.0%   0.0%  9.7KiB            std std::sys::backtrace::__rust_begin_short_backtrace<librustdesk::common::test_nat_type::closure_env$0,tuple$<> >
+ 0.0%   0.0%  9.7KiB         webrtc webrtc::ice_transport::ice_gatherer::impl$0::create_agent::async_fn$0
+ 0.0%   0.0%  9.7KiB    librustdesk librustdesk::server::connection::impl$8::update_options::async_fn$0
+ 0.0%   0.0%  9.6KiB    librustdesk librustdesk::ui_interface::check_connect_status_::async_block$0
+ 0.0%   0.0%  9.6KiB           base base::protos::message::impl$548::merge_from
+ 0.0%   0.0%  9.6KiB    webrtc_dtls webrtc_dtls::crypto::verify_signature
+ 0.0%   0.0%  9.6KiB regex_automata regex_automata::hybrid::search::find_fwd
+ 0.0%   0.0%  9.6KiB      bytecodec bytecodec::encode::EncodeExt::encode_into_bytes<stun_codec::message::MessageEncoder<enum2$<stun_codec::rfc5389::Attribute> > >
+ 0.0%   0.0%  9.5KiB            tao tao::platform_impl::platform::event_loop::thread_event_target_callback<tuple$<> >
+ 0.0%   0.0%  9.5KiB          scrap aom_fast9_detect
+ 0.0%   0.0%  9.5KiB          scrap cdef_filter_8_0_sse4_1
+ 0.0%   0.0%  9.5KiB regex_automata regex_automata::nfa::thompson::pikevm::PikeVM::search_imp
+ 0.0%   0.0%  9.4KiB    librustdesk librustdesk::server::input_service::handle_key_
+ 0.0%   0.0%  9.4KiB http_body_util http_body_util::combinators::map_err::impl$1::poll_frame<tower_http::decompression::body::DecompressionBody<hyper::body::incoming::Incoming>,alloc::boxed::Box<dyn$<core::error::Error,core::marker::Send,core::marker::Sync>,alloc::alloc::Global> (*)(alloc::boxed::Box<dyn$<core::error::Error,core::marker::Send,core::marker::Sync>,alloc::alloc::Global>),alloc::boxed::Box<dyn$<core::error::Error,core::marker::Send,core::marker::Sync>,alloc::alloc::Global> >
+ 0.0%   0.0%  9.4KiB         webrtc webrtc::peer_connection::peer_connection_internal::impl$0::start_receiver::async_fn$0::async_block$0
+ 0.0%   0.0%  9.3KiB     hbb_common hbb_common::webrtc::impl$3::add_remote_ice_candidate::async_fn$0
+ 0.0%   0.0%  9.3KiB    librustdesk librustdesk::common::stun_ipv6_test::async_fn$0
+ 0.0%   0.0%  9.2KiB     webrtc_ice webrtc_ice::util::local_interfaces::async_fn$0
+ 0.0%   0.0%  9.2KiB                idct32x32_sse4_1
+ 0.0%   0.0%  9.2KiB    librustdesk librustdesk::rendezvous_mediator::udp_nat_listen::async_fn$0
+ 0.0%   0.0%  9.1KiB       protobuf protobuf::reflect::dynamic::impl$4::merge_from_dyn
+ 0.0%   0.0%  9.1KiB      qrcodegen qrcodegen::QrCode::encode_codewords
+ 0.0%   0.0%  9.1KiB     serde_core serde_core::de::impl$5::deserialize<alloc::vec::Vec<librustdesk::update_metadata::UpdateArtifact,alloc::alloc::Global>,ref_mut$<serde_json::de::Deserializer<serde_json::read::SliceRead> > >
+ 0.0%   0.0%  9.1KiB    webrtc_dtls webrtc_dtls::handshake::Handshake::unmarshal<alloc::io::buffered::bufreader::BufReader<ref$<slice2$<u8> > > >
+ 0.0%   0.0%  9.1KiB    librustdesk librustdesk::ui::remote::impl$1::load_last_job
+ 0.0%   0.0%  9.1KiB    webrtc_dtls webrtc_dtls::handshake::Handshake::unmarshal<alloc::io::buffered::bufreader::BufReader<ref$<slice2$<u8> > > >
+ 0.0%   0.0%  8.9KiB    librustdesk librustdesk::ui::UI::generate_2fa_img_src
+ 0.0%   0.0%  8.9KiB regex_automata regex_automata::nfa::thompson::pikevm::PikeVM::which_overlapping_imp
+ 0.0%   0.0%  8.8KiB     hbb_common hbb_common::socket_client::connect_tcp_local::async_fn$0<enum2$<core::net::socket_addr::SocketAddr> >
+ 0.0%   0.0%  8.8KiB    librustdesk librustdesk::common::load_custom_client
+ 0.0%   0.0%  8.8KiB       protobuf protobuf::reflect::dynamic::impl$4::write_to_with_cached_sizes_dyn
+ 0.0%   0.0%  8.8KiB          scrap vpx_fdct32x32_rd_sse2
+ 0.0%   0.0%  8.8KiB    webrtc_dtls webrtc_dtls::flight::flight4::impl$4::parse::async_block$0
+ 0.0%   0.0%  8.7KiB     hbb_common hbb_common::config::PeerConfig::store_
+ 0.0%   0.0%  8.7KiB          scrap scrap::common::camera::impl$2::frame
+ 0.0%   0.0%  8.7KiB                dynalloc_analysis
+ 0.0%   0.0%  8.7KiB     serde_json serde_json::de::impl$7::deserialize_option<serde_json::read::StrRead,serde_core::de::impls::OptionVisitor<tuple$<alloc::string::String,alloc::vec::Vec<librustdesk::ipc::ClipboardNonFile,alloc::alloc::Global> > > >
+ 0.0%   0.0%  8.6KiB        kcp_sys kcp_sys::endpoint::KcpEndpoint::add_conn
+ 0.0%   0.0%  8.5KiB    miniz_oxide miniz_oxide::inflate::core::decompress
+ 0.0%   0.0%  8.5KiB    librustdesk librustdesk::updater::check_update
+ 0.0%   0.0%  8.5KiB          scrap av1_lowbd_fwd_txfm2d_32x32_sse2
+ 0.0%   0.0%  8.5KiB         webrtc webrtc::peer_connection::sdp::populate_sdp::async_fn$0
+ 0.0%   0.0%  8.5KiB            std std::sys::backtrace::__rust_begin_short_backtrace<librustdesk::hbbs_http::record_upload::run::closure_env$0,tuple$<> >
+ 0.0%   0.0%  8.5KiB          rcgen rcgen::certificate::CertificateParams::self_signed
+ 0.0%   0.0%  8.5KiB    miniz_oxide miniz_oxide::deflate::core::compress_inner
+ 0.0%   0.0%  8.4KiB          scrap av1_fdct8x32_new_sse2
+ 0.0%   0.0%  8.4KiB   portable_pty portable_pty::cmdbuilder::get_base_env
+ 0.0%   0.0%  8.4KiB   flexi_logger flexi_logger::writers::file_log_writer::state::timestamps::latest_timestamp_file::closure$1
+ 0.0%   0.0%  8.4KiB          tokio tokio::runtime::task::raw::poll<tokio::runtime::blocking::task::BlockingTask<librustdesk::trusted_devices::authority::request::async_fn$0::closure_env$0>,tokio::runtime::blocking::schedule::BlockingSchedule>
+ 0.0%   0.0%  8.3KiB    librustdesk librustdesk::server::connection::Connection::handle_port_forward_channel
+ 0.0%   0.0%  8.3KiB    interceptor interceptor::stats::interceptor::impl$8::read::async_block$0<interceptor::stats::interceptor::impl$7::bind_rtcp_reader::async_block$0::closure_env$0>
+ 0.0%   0.0%  8.3KiB     primeorder primeorder::affine::impl$6::decompress<p384::NistP384>
+ 0.0%   0.0%  8.3KiB    librustdesk librustdesk::privacy_mode::win_topmost_window::impl$2::turn_on_privacy
+ 0.0%   0.0%  8.3KiB                vp9_pattern_search_sad
+ 0.0%   0.0%  8.3KiB           tiff tiff::decoder::ifd::Entry::val<alloc::io::buffered::bufreader::BufReader<std::fs::File> >
+ 0.0%   0.0%  8.3KiB          scrap vp9_rd_pick_inter_mode_sb
+ 0.0%   0.0%  8.2KiB          image image::codecs::tiff::impl$3::read_image<alloc::io::buffered::bufreader::BufReader<std::fs::File> >
+ 0.0%   0.0%  8.2KiB     hbb_common hbb_common::proxy::impl$8::https_connect_rustls_wrap_danger::async_block$0
+ 0.0%   0.0%  8.2KiB    librustdesk librustdesk::server::connection::impl$8::prepare_terminal_login_for_authorization::async_fn$0
+ 0.0%   0.0%  8.2KiB       protobuf protobuf::coded_input_stream::CodedInputStream::read_message<protobuf::descriptor::DescriptorProto>
+ 0.0%   0.0%  8.2KiB            std std::sys::backtrace::__rust_begin_short_backtrace<jpeg_decoder::worker::multithreaded::create_worker::closure_env$0,tuple$<> >
+ 0.0%   0.0%  8.1KiB     serde_json serde_json::de::from_trait<serde_json::read::SliceRead,librustdesk::custom_server::CustomServer>
+ 0.0%   0.0%  8.1KiB            std std::sys::backtrace::__rust_begin_short_backtrace<librustdesk::server::terminal_service::ensure_cleanup_task::closure_env$0,tuple$<> >
+ 0.0%   0.0%  8.1KiB    librustdesk librustdesk::client::start_audio_thread::closure$0
+ 0.0%   0.0%  8.1KiB          rayon rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::vec::DrainProducer<sysinfo::windows::system::Wrap<ptr_const$<ntapi::ntexapi::SYSTEM_PROCESS_INFORMATION> > >,rayon::iter::filter_map::FilterMapConsumer<rayon::iter::extend::ListVecConsumer,sysinfo::windows::system::impl$3::refresh_processes_specifics::closure_env$0> >
+ 0.0%   0.0%  8.1KiB          scrap vp8_decode_frame
+ 0.0%   0.0%  8.1KiB         rustls rustls::client::ech::EchState::encode_inner_hello
+ 0.0%   0.0%  8.1KiB                choose_partitioning
+ 0.0%   0.0%  8.1KiB          scrap vpx_fdct32x32_rd_avx2
+ 0.0%   0.0%  8.0KiB    librustdesk librustdesk::common::read_custom_client_advanced_settings
+ 0.0%   0.0%  8.0KiB                fdct32_avx2
+ 0.0%   0.0%  8.0KiB                idct32_avx2
+ 0.0%   0.0%  7.9KiB    librustdesk librustdesk::platform::windows::run_service::async_block$0
+ 0.0%   0.0%  7.9KiB    librustdesk librustdesk::ui::remote::make_fd
+ 0.0%   0.0%  7.9KiB    librustdesk librustdesk::server::new
+ 0.0%   0.0%  7.9KiB    librustdesk librustdesk::server::connection::impl$8::turn_on_privacy::async_fn$0
+ 0.0%   0.0%  7.9KiB                fast9_corner_score
+ 0.0%   0.0%  7.8KiB         webrtc webrtc::peer_connection::impl$2::set_remote_description::async_fn$0::closure$3::async_block$0
+ 0.0%   0.0%  7.8KiB    tokio_socks tokio_socks::tcp::impl$2::execute_command::async_fn$0<ref$<str$>,enum2$<core::net::socket_addr::SocketAddr> >
+ 0.0%   0.0%  7.8KiB    librustdesk librustdesk::platform::windows::update_me
+ 0.0%   0.0%  7.8KiB         rustls rustls::msgs::handshake::impl$50::read
+ 0.0%   0.0%  7.7KiB           ring ring::rsa::keypair::KeyPair::from_components<ref$<slice2$<u8> >,ref$<slice2$<u8> > >
+ 0.0%   0.0%  7.7KiB          scrap vp9_rd_pick_inter_mode_sub8x8
+ 0.0%   0.0%  7.7KiB    tungstenite tungstenite::handshake::client::generate_request
+ 0.0%   0.0%  7.7KiB         webrtc webrtc::peer_connection::impl$2::do_negotiation_needed::async_fn$0::closure$0::async_block$0
+ 0.0%   0.0%  7.7KiB        kcp_sys kcp_sys::endpoint::impl$10::run::async_fn$0::async_block$1
+ 0.0%   0.0%  7.7KiB         webrtc webrtc::data_channel::impl$0::open::async_fn$0
+ 0.0%   0.0%  7.7KiB                pattern_search
+ 0.0%   0.0%  7.7KiB         rustls rustls::client::tls13::impl$9::handle
+ 0.0%   0.0%  7.7KiB        reqwest reqwest::connect::socks::connect::async_fn$0
+ 0.0%   0.0%  7.6KiB         webrtc webrtc::peer_connection::sdp::get_rids
+ 0.0%   0.0%  7.6KiB          scrap av1_inv_txfm2d_add_8x8_sse4_1
+ 0.0%   0.0%  7.6KiB     hyper_util hyper_util::client::legacy::connect::http::impl$4::call::async_block$0<reqwest::dns::resolve::DynResolver>
+ 0.0%   0.0%  7.6KiB    librustdesk librustdesk::trusted_devices::client::Credentials::load
+ 0.0%   0.0%  7.6KiB          tokio tokio::runtime::task::raw::poll<tokio::runtime::blocking::task::BlockingTask<tokio::runtime::scheduler::multi_thread::worker::impl$0::launch::closure_env$0>,tokio::runtime::blocking::schedule::BlockingSchedule>
+ 0.0%   0.0%  7.6KiB    enum2$<core enum2$<core::option::Option<ref$<totp_rs::TOTP> > >::map<ref$<totp_rs::TOTP>,tuple$<>,librustdesk::server::connection::impl$8::send_logon_response_and_keep_alive::async_fn$0::closure_env$0>
+ 0.0%   0.0%  7.6KiB     serde_core serde_core::de::impl$5::deserialize<alloc::vec::Vec<librustdesk::trusted_devices::Record,alloc::alloc::Global>,ref_mut$<serde_json::de::Deserializer<serde_json::read::SliceRead> > >
+ 0.0%   0.0%  7.6KiB    librustdesk librustdesk::client::udp_nat_connect::async_fn$0
+49.1%  74.6% 16.9MiB                And 31743 smaller methods. Use -n N to show more.
+65.8% 100.0% 22.6MiB                .text section size, the file size is 34.4MiB

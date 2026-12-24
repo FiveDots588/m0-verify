@@ -1,0 +1,225 @@
+===== vcpkg static libs (upper bound; linker only pulls referenced objects) =====
+aom.lib                            64712336 bytes    61.71 MB
+vpx.lib                            16020258 bytes    15.28 MB
+turbojpeg.lib                       7789998 bytes     7.43 MB
+jpeg.lib                            5446442 bytes     5.19 MB
+opus.lib                            3865978 bytes     3.69 MB
+yuv.lib                             2939178 bytes      2.8 MB
+
+===== build (symbols kept for bloat; strip has almost no effect, see M0 run) =====
+rustdesk.exe bytes: 36062720
+rustdesk.exe MB: 34.39
+
+===== PE sections =====
+.text        23721984 bytes    22.62 MB
+.rdata       11599360 bytes    11.06 MB
+.pdata         398336 bytes     0.38 MB
+.reloc         278016 bytes     0.27 MB
+.data           60416 bytes     0.06 MB
+.rodata          2560 bytes        0 MB
+_RDATA            512 bytes        0 MB
+.fptable          512 bytes        0 MB
+
+===== cargo bloat --crates (bin rustdesk) =====
+
+===== cargo bloat --symbols (bin rustdesk) =====
+ 8.4%  12.8%   2.9MiB librustdesk
+ 8.3%  12.7%   2.9MiB std
+ 8.2%  12.4%   2.8MiB 
+ 8.0%  12.2%   2.8MiB scrap
+ 2.4%   3.7% 851.5KiB tokio
+ 1.9%   2.8% 659.5KiB hbb_common
+ 1.6%   2.4% 561.4KiB webrtc
+ 1.6%   2.4% 555.5KiB protobuf
+ 1.1%   1.7% 405.0KiB base
+ 1.1%   1.6% 374.1KiB rustls
+ 0.9%   1.3% 310.7KiB serde_json
+ 0.8%   1.3% 297.7KiB regex_automata
+ 0.8%   1.3% 293.7KiB image
+ 0.7%   1.1% 260.2KiB webrtc_dtls
+ 0.7%   1.0% 233.6KiB webrtc_ice
+ 0.6%   0.9% 220.1KiB serde_core
+ 0.6%   0.9% 208.9KiB hashbrown
+ 0.6%   0.9% 199.8KiB [Unknown]
+ 0.6%   0.8% 196.4KiB webrtc_sctp
+ 0.6%   0.8% 195.7KiB magnum_opus
+ 0.5%   0.8% 189.7KiB toml
+ 0.5%   0.8% 178.2KiB reqwest
+ 0.5%   0.7% 170.4KiB tiny_skia
+ 0.4%   0.7% 153.7KiB zstd_sys
+ 0.4%   0.6% 137.3KiB regex_syntax
+ 0.4%   0.6% 136.5KiB jpeg_decoder
+ 0.4%   0.6% 131.0KiB aho_corasick
+ 0.4%   0.5% 127.0KiB rtcp
+ 0.3%   0.5% 118.8KiB ring
+ 0.3%   0.5% 112.5KiB tao
+ 0.3%   0.4%  97.7KiB bytecodec
+ 0.3%   0.4%  96.9KiB fon
+ 0.3%   0.4%  96.4KiB hyper_util
+ 0.2%   0.4%  87.9KiB turn
+ 0.2%   0.4%  83.1KiB tungstenite
+ 0.2%   0.3%  78.5KiB toml_edit
+ 0.2%   0.3%  78.4KiB exr
+ 0.2%   0.3%  78.4KiB webrtc_util
+ 0.2%   0.3%  74.1KiB clipboard
+ 0.2%   0.3%  70.3KiB hyper
+ 0.2%   0.3%  67.6KiB serde
+ 0.2%   0.3%  65.4KiB ttf_parser
+ 0.2%   0.3%  65.1KiB kcp_sys
+ 0.2%   0.3%  61.1KiB rcgen
+ 0.2%   0.3%  60.2KiB webrtc_srtp
+ 0.2%   0.3%  58.3KiB webpki
+ 0.2%   0.2%  53.9KiB x509_parser
+ 0.1%   0.2%  50.1KiB http
+ 0.1%   0.2%  48.0KiB png
+ 0.1%   0.2%  46.4KiB anyhow
+ 0.1%   0.2%  45.6KiB tiff
+ 0.1%   0.2%  45.2KiB primeorder
+ 0.1%   0.2%  44.5KiB flexi_logger
+ 0.1%   0.2%  44.0KiB url
+ 0.1%   0.2%  42.2KiB chrono
+ 0.1%   0.2%  42.1KiB mozjpeg_sys
+ 0.1%   0.2%  41.5KiB schannel
+ 0.1%   0.2%  40.5KiB interceptor
+ 0.1%   0.2%  37.9KiB sdp
+ 0.1%   0.2%  35.4KiB crossbeam_channel
+ 0.1%   0.2%  34.9KiB webrtc_mdns
+ 0.1%   0.1%  34.0KiB miniz_oxide
+ 0.1%   0.1%  33.4KiB webm_sys
+ 0.1%   0.1%  31.2KiB rtp
+ 0.1%   0.1%  31.1KiB sha2
+ 0.1%   0.1%  30.8KiB arboard
+ 0.1%   0.1%  30.8KiB tiny_skia_path
+ 0.1%   0.1%  28.9KiB cpal
+ 0.1%   0.1%  26.8KiB muda
+ 0.1%   0.1%  26.5KiB rayon_core
+ 3.1%   4.7%   1.1MiB And 249 more crates. Use -n N to show more.
+65.8% 100.0%  22.6MiB .text section size, the file size is 34.4MiB
+
+===== top symbols =====
+ 0.2%   0.3% 79.5KiB regex_automata regex_automata::meta::strategy::new
+ 0.2%   0.3% 76.1KiB           base base::protos::message::file_descriptor::closure$0::closure$0
+ 0.2%   0.3% 75.2KiB     hbb_common hbb_common::config::_::impl$0::deserialize::impl$2::visit_map<toml::de::MapVisitor>
+ 0.2%   0.3% 64.8KiB          image image::io::free_functions::load_decoder<alloc::io::buffered::bufreader::BufReader<std::fs::File>,image::io::free_functions::load_inner::LoadVisitor>
+ 0.2%   0.2% 53.6KiB      bytecodec bytecodec::decode::DecodeExt::decode_from_bytes<stun_codec::message::MessageDecoder<enum2$<stun_codec::rfc5389::Attribute> > >
+ 0.2%   0.2% 53.6KiB    librustdesk librustdesk::server::connection::impl$8::_start::async_fn$0
+ 0.1%   0.2% 46.8KiB    librustdesk librustdesk::client::impl$2::_start_inner::async_fn$0<librustdesk::ui_session_interface::Session<librustdesk::ui::remote::SciterHandler> >
+ 0.1%   0.2% 46.2KiB         webrtc webrtc::peer_connection::impl$2::set_remote_description::async_fn$0
+ 0.1%   0.2% 44.7KiB    librustdesk librustdesk::ipc::_::impl$0::deserialize::impl$2::deserialize<serde::private::de::content::ContentDeserializer<serde_json::error::Error> >
+ 0.1%   0.2% 43.5KiB     hbb_common hbb_common::webrtc::impl$3::new_inner::async_fn$0
+ 0.1%   0.2% 43.1KiB   jpeg_decoder jpeg_decoder::decoder::Decoder<alloc::boxed::Box<dyn$<alloc::io::read::Read>,alloc::alloc::Global> >::decode_internal<alloc::boxed::Box<dyn$<alloc::io::read::Read>,alloc::alloc::Global> >
+ 0.1%   0.2% 42.9KiB         webrtc webrtc::peer_connection::impl$2::close::async_fn$0
+ 0.1%   0.2% 42.2KiB   jpeg_decoder jpeg_decoder::decoder::Decoder<alloc::io::buffered::bufreader::BufReader<std::fs::File> >::decode_internal<alloc::io::buffered::bufreader::BufReader<std::fs::File> >
+ 0.1%   0.2% 40.6KiB    librustdesk librustdesk::ipc::_::impl$0::deserialize::impl$2::deserialize<ref_mut$<serde_json::de::Deserializer<serde_json::read::StrRead> > >
+ 0.1%   0.2% 39.8KiB    librustdesk librustdesk::server::video_service::run
+ 0.1%   0.2% 37.5KiB          image image::codecs::webp::vp8::Vp8Decoder<core::io::cursor::Cursor<alloc::vec::Vec<u8,alloc::alloc::Global> > >::decode_frame<core::io::cursor::Cursor<alloc::vec::Vec<u8,alloc::alloc::Global> > >
+ 0.1%   0.2% 36.6KiB    librustdesk librustdesk::hbbs_http::sync::start_hbbs_sync_async::async_block$0
+ 0.1%   0.2% 36.5KiB    librustdesk librustdesk::client::io_loop::impl$1::handle_msg_from_peer::async_fn$0<librustdesk::ui::remote::SciterHandler>
+ 0.1%   0.2% 36.0KiB    librustdesk librustdesk::server::connection::impl$8::on_message::async_fn$0
+ 0.1%   0.1% 34.6KiB          hyper hyper::client::conn::http1::upgrades::impl$0::poll<reqwest::connect::sealed::Conn,reqwest::async_impl::body::Body>
+ 0.1%   0.1% 33.3KiB    librustdesk librustdesk::whiteboard::windows::create_event_loop
+ 0.1%   0.1% 32.7KiB         webrtc webrtc::peer_connection::peer_connection_internal::impl$0::start_rtp::async_fn$0
+ 0.1%   0.1% 31.7KiB    webrtc_sctp webrtc_sctp::association::association_internal::impl$0::handle_chunk::async_fn$0
+ 0.1%   0.1% 30.6KiB    librustdesk librustdesk::ui::remote::impl$4::dispatch_script_call
+ 0.1%   0.1% 30.3KiB     hbb_common hbb_common::protos::rendezvous::impl$176::merge_from
+ 0.1%   0.1% 29.0KiB    librustdesk librustdesk::rendezvous_mediator::impl$5::start_udp::async_fn$0
+ 0.1%   0.1% 29.0KiB    librustdesk librustdesk::client::io_loop::impl$1::io_loop::async_fn$0<librustdesk::ui::remote::SciterHandler>
+ 0.1%   0.1% 28.8KiB      toml_edit toml_edit::parser::value::value::closure$0
+ 0.1%   0.1% 28.7KiB    webrtc_dtls webrtc_dtls::conn::impl$0::new::async_fn$0
+ 0.1%   0.1% 28.4KiB    librustdesk librustdesk::server::audio_service::cpal_impl::play
+ 0.1%   0.1% 28.4KiB    librustdesk librustdesk::rendezvous_mediator::impl$5::handle_punch_hole::async_fn$0
+ 0.1%   0.1% 28.3KiB    librustdesk librustdesk::server::connection::impl$8::send_logon_response_and_keep_alive::async_fn$0
+ 0.1%   0.1% 28.3KiB          rcgen rcgen::certificate::impl$3::serialize_der_with_signer::closure$0::closure$4::closure$0<rcgen::key_pair::KeyPair>
+ 0.1%   0.1% 27.9KiB     hbb_common hbb_common::websocket::impl$2::try_connect::async_block$0::async_block$4
+ 0.1%   0.1% 26.7KiB    librustdesk librustdesk::update_metadata::verify_update_metadata_with_options
+ 0.1%   0.1% 26.6KiB          scrap vpx_fdct32x32_sse2
+ 0.1%   0.1% 26.4KiB     hbb_common hbb_common::config::_::impl$0::deserialize::impl$2::visit_map<toml::de::MapVisitor>
+ 0.1%   0.1% 25.1KiB    librustdesk librustdesk::core_main::core_main
+ 0.1%   0.1% 24.4KiB     webrtc_ice webrtc_ice::agent::agent_gather::impl$0::gather_candidates_relay::async_fn$0::async_block$0
+ 0.1%   0.1% 24.2KiB          scrap vp9_find_best_sub_pixel_tree_pruned
+ 0.1%   0.1% 24.1KiB      bytecodec bytecodec::combinator::impl$15::encode<stun_codec::attribute::LosslessAttributeEncoder<enum2$<stun_codec::rfc5389::Attribute> >,alloc::vec::into_iter::IntoIter<enum2$<stun_codec::attribute::LosslessAttribute<enum2$<stun_codec::rfc5389::Attribute> > >,alloc::alloc::Global> >
+ 0.1%   0.1% 23.9KiB    librustdesk librustdesk::client::impl$2::_start::async_fn$0<librustdesk::ui_session_interface::Session<librustdesk::ui::remote::SciterHandler> >
+ 0.1%   0.1% 23.9KiB    librustdesk librustdesk::ui::impl$1::dispatch_script_call
+ 0.1%   0.1% 23.7KiB    librustdesk librustdesk::ui_cm_interface::impl$3::run::async_fn$0<librustdesk::ui::cm::SciterHandler>
+ 0.1%   0.1% 23.6KiB    librustdesk librustdesk::trusted_devices::storage::GrantsStorage::read
+ 0.1%   0.1% 23.3KiB     hbb_common hbb_common::websocket::impl$2::try_connect::async_block$0
+ 0.1%   0.1% 23.1KiB                setup_rtcd_internal
+ 0.1%   0.1% 23.1KiB            std std::sys::process::windows::Command::spawn_with_attributes
+ 0.1%   0.1% 23.0KiB           rtcp rtcp::packet::unmarshal<ref$<slice2$<u8> > >
+ 0.1%   0.1% 23.0KiB           rtcp rtcp::packet::unmarshal<ref$<slice2$<u8> > >
+ 0.1%   0.1% 23.0KiB           rtcp rtcp::packet::unmarshal<ref$<slice2$<u8> > >
+ 0.1%   0.1% 22.9KiB          scrap vpx_fdct32x32_avx2
+ 0.1%   0.1% 22.7KiB    webrtc_sctp webrtc_sctp::association::impl$5::read_loop::async_fn$0
+ 0.1%   0.1% 22.6KiB    librustdesk librustdesk::ui_cm_interface::cm_inner_send
+ 0.1%   0.1% 22.5KiB     hbb_common hbb_common::config::_::impl$0::deserialize::impl$2::visit_map<toml::de::MapVisitor>
+ 0.1%   0.1% 22.5KiB    librustdesk librustdesk::server::start_server::async_block$0
+ 0.1%   0.1% 22.4KiB    librustdesk librustdesk::client::impl$7::start_audio::closure$2
+ 0.1%   0.1% 22.3KiB            std std::sync::once::impl$2::call_once::closure$0<hbb_common::init_log::closure_env$0>
+ 0.1%   0.1% 22.0KiB    librustdesk librustdesk::ui_session_interface::impl$13::handle_hash::async_block$0<librustdesk::ui::remote::SciterHandler>
+ 0.1%   0.1% 21.9KiB          scrap av1_fdct8x64_new_sse2
+ 0.1%   0.1% 21.1KiB      clipboard clipboard::_::impl$0::deserialize::impl$2::deserialize<serde::private::de::content::ContentDeserializer<serde_json::error::Error> >
+ 0.1%   0.1% 21.0KiB    librustdesk librustdesk::port_forward::listen::async_fn$0<librustdesk::ui_session_interface::Session<librustdesk::ui::remote::SciterHandler> >
+ 0.1%   0.1% 20.9KiB          scrap vp9_find_best_sub_pixel_tree_pruned_evenmore
+ 0.1%   0.1% 20.8KiB          scrap av1_idct64
+ 0.1%   0.1% 20.8KiB            exr exr::meta::header::Header::read<exr::io::Tracking<alloc::io::buffered::bufreader::BufReader<std::fs::File> > >
+ 0.1%   0.1% 20.5KiB          scrap vp9_find_best_sub_pixel_tree_pruned_more
+ 0.1%   0.1% 20.5KiB    librustdesk librustdesk::server::portable_service::server::run_ipc_client::async_block$0
+ 0.1%   0.1% 19.9KiB    librustdesk librustdesk::ui_cm_interface::handle_fs::async_fn$0
+ 0.1%   0.1% 19.7KiB     hyper_util hyper_util::client::legacy::client::impl$1::send_request::async_fn$0<enum2$<reqwest::connect::Connector>,reqwest::async_impl::body::Body>
+ 0.1%   0.1% 19.7KiB     hbb_common hbb_common::websocket::impl$2::next::async_fn$0
+ 0.1%   0.1% 19.6KiB     serde_core serde_core::de::impls::impl$186::deserialize::impl$0::visit_seq<hbb_common::config::Config,hbb_common::config::Config2,ref_mut$<serde::private::de::content::SeqDeserializer<serde_json::error::Error> > >
+ 0.1%   0.1% 19.5KiB regex_automata regex_automata::nfa::thompson::compiler::Compiler::c
+ 0.1%   0.1% 19.4KiB      clipboard clipboard::_::impl$0::deserialize::impl$2::deserialize<ref_mut$<serde_json::de::Deserializer<serde_json::read::StrRead> > >
+ 0.1%   0.1% 19.4KiB    webrtc_mdns webrtc_mdns::conn::impl$0::server::async_block$1
+ 0.1%   0.1% 19.2KiB    librustdesk librustdesk::ipc::handle::async_fn$0
+ 0.1%   0.1% 19.0KiB         webrtc webrtc::peer_connection::impl$2::close::async_fn$0
+ 0.1%   0.1% 18.9KiB        reqwest reqwest::async_impl::client::ClientBuilder::build
+ 0.1%   0.1% 18.8KiB         webrtc webrtc::peer_connection::sdp::add_transceiver_sdp::async_fn$0
+ 0.1%   0.1% 18.6KiB    librustdesk librustdesk::port_forward::establish_tunnel::async_fn$0<librustdesk::ui_session_interface::Session<librustdesk::ui::remote::SciterHandler> >
+ 0.1%   0.1% 18.6KiB        reqwest reqwest::connect::impl$3::connect_via_proxy::async_fn$0
+
+===== symbol size by group (top 300 symbols) =====
+aom (AV1)                symbols= 11  sum=    146637 bytes     0.14 MB
+libvpx (VP8/VP9)         symbols= 12  sum=    179302 bytes     0.17 MB
+libyuv                   symbols=  0  sum=         0 bytes        0 MB
+opus                     symbols=  1  sum=     12083 bytes     0.01 MB
+libsodium                symbols=  0  sum=         0 bytes        0 MB
+C++ (libwebm/tfc)        symbols=  0  sum=         0 bytes        0 MB
+
+===== per-crate sum (from top 300 symbols) =====
+.text                        symbols=  1     22.6 MB
+And                          symbols=  1     16.9 MB
+librustdesk                  symbols= 76     1.35 MB
+scrap                        symbols= 27     0.36 MB
+hbb_common                   symbols= 17     0.36 MB
+webrtc                       symbols= 19     0.31 MB
+                             symbols= 15     0.17 MB
+regex_automata               symbols=  7     0.15 MB
+base                         symbols=  6     0.14 MB
+std                          symbols= 11     0.14 MB
+webrtc_dtls                  symbols= 11     0.14 MB
+image                        symbols=  5     0.13 MB
+bytecodec                    symbols=  3     0.09 MB
+jpeg_decoder                 symbols=  2     0.08 MB
+reqwest                      symbols=  6     0.08 MB
+serde_json                   symbols=  7     0.08 MB
+webrtc_ice                   symbols=  5     0.07 MB
+webrtc_sctp                  symbols=  3     0.07 MB
+rtcp                         symbols=  3     0.07 MB
+protobuf                     symbols=  6     0.06 MB
+rustls                       symbols=  5     0.05 MB
+tao                          symbols=  4     0.05 MB
+toml                         symbols=  3     0.05 MB
+toml_edit                    symbols=  2     0.04 MB
+clipboard                    symbols=  2     0.04 MB
+
+===== rustdesk own-crate module split (from top 300 symbols) =====
+client (control side)              symbols=  0        0 MB
+server                             symbols=  0        0 MB
+ui / ui_session / ui_interface     symbols=  0        0 MB
+tray                               symbols=  0        0 MB
+flutter                            symbols=  0        0 MB
+common                             symbols=  0        0 MB
+rendezvous                         symbols=  0        0 MB
+
+===== SUMMARY =====
