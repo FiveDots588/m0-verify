@@ -43,7 +43,7 @@ $lines += ''
 $lines += '===== build (symbols kept for bloat; strip has almost no effect, see M0 run) ====='
 $env:CARGO_PROFILE_RELEASE_STRIP = 'false'
 Push-Location $SrcRoot
-cargo build --release --locked --features headless --bin rustdesk 2>&1 | Tee-Object -FilePath (Join-Path $out 'build.log') | Select-Object -Last 3
+cargo build --release --locked --features headless --bin rustdesk 2>&1 | Tee-Object -FilePath (Join-Path $out 'build-unstripped.log') | Select-Object -Last 3
 $code = $LASTEXITCODE
 Pop-Location
 if ($code -ne 0) {
