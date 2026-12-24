@@ -34,6 +34,8 @@ $instDir = 'C:\Program Files\RustDesk'
 $instExe = Join-Path $instDir 'rustdesk.exe'
 New-Item -ItemType Directory -Force -Path $instDir | Out-Null
 Copy-Item (Join-Path $rel 'rustdesk.exe') $instExe -Force
+# hbbs and the client share %APPDATA%\RustDesk, so wipe it before anything starts
+Remove-Item (Join-Path $env:APPDATA 'RustDesk') -Recurse -Force -ErrorAction SilentlyContinue
 Log ("client exe: " + (Get-Item $instExe).Length + " bytes")
 
 # ---------- 2. api server ----------
@@ -98,7 +100,6 @@ Check 'hbbr-21117-listening' ([bool](Get-NetTCPConnection -LocalPort 21117 -Stat
 
 # ---------- 4. client config ----------
 $cfgDir = Join-Path $env:APPDATA 'RustDesk\config'
-Remove-Item (Join-Path $env:APPDATA 'RustDesk') -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $cfgDir | Out-Null
 $cfg2 = Join-Path $cfgDir 'RustDesk2.toml'
 $pubKey = ''
