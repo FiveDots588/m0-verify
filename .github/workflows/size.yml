@@ -1,0 +1,89 @@
+name: size
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+env:
+  LIBCLANG_PATH: C:\Program Files\LLVM\bin
+  TRIPLET: x64-windows-static
+
+jobs:
+  size:
+    runs-on: windows-2022
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: checkout self
+        uses: actions/checkout@v4
+
+      - name: checkout rustdesk
+        uses: actions/checkout@v4
+        with:
+          repository: rustdesk/rustdesk
+          ref: db75331268219adedc271704aab150f109ed751c
+          submodules: recursive
+          fetch-depth: 1
+          path: src
+
+      - name: apply m1 patch
+        run: |
+          git -C src apply --whitespace=nowarn (Join-Path $env:GITHUB_WORKSPACE 'm1.patch')
+          if ($LASTEXITCODE -ne 0) { Write-Host 'patch failed'; exit 1 }
+
+      - name: rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgDirectory: C:/vcpkg
+          vcpkgGitCommitId: 9e593bb18ea69cc5095e012465dcd675a822ed0d
+
+      - name: cache c deps
+        uses: actions/cache@v4
+        with:
+          path: C:/vcpkg/installed
+          key: vcpkg-${{ env.TRIPLET }}-9e593bb-aom-opus-libvpx-libyuv-libjpeg
+
+      - name: c deps
+        run: |
+          if (Test-Path "C:/vcpkg/installed/$env:TRIPLET/lib/vpx.lib") { Write-Host 'cache hit'; exit 0 }
+          New-Item -ItemType Directory -Force C:/vcpkg-classic | Out-Null
+          Push-Location C:/vcpkg-classic
+          & C:/vcpkg/vcpkg install aom opus libvpx libyuv libjpeg-turbo --triplet $env:TRIPLET --x-install-root=C:/vcpkg/installed 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/vcpkg.log
+          $code = $LASTEXITCODE
+          Pop-Location
+          if ($code -ne 0) { exit 1 }
+
+      - name: build stripped
+        env:
+          VCPKG_ROOT: C:/vcpkg
+        working-directory: src
+        run: |
+          cargo build --release --locked --features headless 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/build.log
+          if ($LASTEXITCODE -ne 0) { Get-Content $env:GITHUB_WORKSPACE/build.log -Tail 80; exit 1 }
+
+      - name: cargo-bloat install
+        run: |
+          cargo install cargo-bloat --locked 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/bloat-install.log | Select-Object -Last 5
+
+      - name: size analysis
+        continue-on-error: true
+        env:
+          VCPKG_ROOT: C:/vcpkg
+        run: |
+          ./size.ps1 -SrcRoot src *>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/size-run.log
+
+      - name: publish
+        if: always()
+        run: |
+          foreach ($f in 'size-report.txt','bloat-crates.txt','bloat-symbols.txt','size-run.log','bloat-install.log') {
+            Copy-Item (Join-Path $env:GITHUB_WORKSPACE $f) $f -ErrorAction SilentlyContinue
+          }
+          git add size-report.txt bloat-crates.txt bloat-symbols.txt size-run.log bloat-install.log 2>$null
+          git -c user.name=m0 -c user.email=m0@users.noreply.github.com commit -m "size: report [skip ci]" 2>&1 | Select-Object -Last 2
+          git push 2>&1 | Select-Object -Last 2
