@@ -98,23 +98,36 @@ Check 'hbbr-21117-listening' ([bool](Get-NetTCPConnection -LocalPort 21117 -Stat
 
 # ---------- 4. client config ----------
 $cfgDir = Join-Path $env:APPDATA 'RustDesk\config'
+Remove-Item (Join-Path $env:APPDATA 'RustDesk') -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $cfgDir | Out-Null
 $cfg2 = Join-Path $cfgDir 'RustDesk2.toml'
+$pubKey = ''
+$pubFile = Join-Path $hbRoot 'id_ed25519.pub'
+if (Test-Path $pubFile) { $pubKey = (Get-Content $pubFile -Raw).Trim() }
+Log ("hbbs public key: [" + $pubKey + "]")
 @"
 id = '$ClientId'
+
+[options]
 custom-rendezvous-server = '127.0.0.1'
 relay-server = '127.0.0.1'
 api-server = '$ApiBase'
+key = '$pubKey'
 api-idle-heartbeat-interval-seconds = '15'
 "@ | Set-Content -Path $cfg2 -Encoding utf8
 Log ("client config: " + $cfg2)
-Log ((Get-Content $cfg2) -join ' | ')
 
 $client = Start-Process -FilePath $instExe -ArgumentList '--server' -PassThru
 Start-Sleep -Seconds 10
 $procs = @(Get-CimInstance Win32_Process -Filter "Name='rustdesk.exe'" -ErrorAction SilentlyContinue)
 Log ("client processes: " + (($procs | ForEach-Object { "$($_.ProcessId):$($_.CommandLine)" }) -join ' ; '))
 Check 'client-running' ($procs.Count -ge 1) "$($procs.Count) process(es)"
+Start-Sleep -Seconds 10
+Log ("client config after start: " + ((Get-Content $cfg2) -join ' | '))
+$hbbsTail = (Get-Content (Join-Path $out 'hbbs.log') -Tail 40) -join "`n"
+$registered = $hbbsTail -match [regex]::Escape($ClientId)
+Log ("hbbs saw client id: " + $registered)
+Log ("hbbs log tail: " + ($hbbsTail -replace "`n", ' | '))
 
 # ---------- 5. wait for the peer row created by /api/sysinfo ----------
 $rowId = 0
