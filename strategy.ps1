@@ -107,8 +107,6 @@ $pubFile = Join-Path $hbRoot 'id_ed25519.pub'
 if (Test-Path $pubFile) { $pubKey = (Get-Content $pubFile -Raw).Trim() }
 Log ("hbbs public key: [" + $pubKey + "]")
 @"
-id = '$ClientId'
-
 [options]
 custom-rendezvous-server = '127.0.0.1'
 relay-server = '127.0.0.1'
@@ -125,9 +123,13 @@ Log ("client processes: " + (($procs | ForEach-Object { "$($_.ProcessId):$($_.Co
 Check 'client-running' ($procs.Count -ge 1) "$($procs.Count) process(es)"
 Start-Sleep -Seconds 10
 Log ("client config after start: " + ((Get-Content $cfg2) -join ' | '))
-$hbbsTail = (Get-Content (Join-Path $out 'hbbs.log') -Tail 40) -join "`n"
-$registered = $hbbsTail -match [regex]::Escape($ClientId)
-Log ("hbbs saw client id: " + $registered)
+$actualId = (& $instExe --get-id 2>&1 | Out-String).Trim()
+Log ("client actual id (--get-id): [" + $actualId + "]")
+Check 'client-id-available' ($actualId -match '^\d{6,}$') $actualId
+if ($actualId -match '^\d{6,}$') { $ClientId = $actualId }
+$hbbsTail = (Get-Content (Join-Path $out 'hbbs.log') -Tail 60) -join "`n"
+$registered = $hbbsTail -match 'update_pk'
+Log ("hbbs registered client (update_pk): " + $registered)
 Log ("hbbs log tail: " + ($hbbsTail -replace "`n", ' | '))
 
 # ---------- 5. wait for the peer row created by /api/sysinfo ----------
