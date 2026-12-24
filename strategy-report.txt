@@ -1,0 +1,77 @@
+client exe: 36063232 bytes
+PASS  api-started :: /api/version reachable=True
+api version response: {"code":0,"message":"success","data":"v1.0.0"}
+reset-admin-pwd exit=0 out=[2026-12-24 09:42:07] [INFO] reset password success!  (D:/a/m0-verify/m0-verify/api/cmd/apimain.go:68 main.init.func3) 
+PASS  admin-login :: code=0
+PASS  hbbs-running :: pid=3064
+PASS  hbbr-running :: pid=6300
+PASS  hbbs-21116-listening :: tcp 21116
+PASS  hbbr-21117-listening :: tcp 21117
+hbbs public key: [PyFWFKJ2XM7DiQkWleMeUmfXevggnZvNW0KKaLx7tB0=]
+client config: C:\Users\runneradmin\AppData\Roaming\RustDesk\config\RustDesk2.toml
+client processes: 1824:"C:\Program Files\RustDesk\rustdesk.exe" --server
+PASS  client-running :: 1 process(es)
+client config after start: rendezvous_server = '127.0.0.1:21116' | nat_type = 0 | serial = 0 | unlock_pin = '' |  | [options] | api-idle-heartbeat-interval-seconds = '15' | custom-rendezvous-server = '127.0.0.1' | local-ip-addr = '127.0.0.1' | relay-server = '127.0.0.1' | api-server = 'http://127.0.0.1:21114' | av1-test = 'Y' | key = 'PyFWFKJ2XM7DiQkWleMeUmfXevggnZvNW0KKaLx7tB0='
+client actual id (--get-id): [446986266]
+PASS  client-id-available :: 446986266
+hbbs registered client (update_pk): True
+hbbs log tail: [2026-12-24 09:42:08.356865 +00:00] INFO [src\common.rs:147] Private/public key written to id_ed25519/id_ed25519.pub | [2026-12-24 09:42:08.357142 +00:00] INFO [src\rendezvous_server.rs:1243] Key: PyFWFKJ2XM7DiQkWleMeUmfXevggnZvNW0KKaLx7tB0= | [2026-12-24 09:42:08.361394 +00:00] INFO [src\peer.rs:84] DB_URL=C:\Users\runneradmin\AppData\Roaming\RustDesk\config\db_v2.sqlite3 | [2026-12-24 09:42:08.407462 +00:00] INFO [src\rendezvous_server.rs:107] serial=0 | [2026-12-24 09:42:08.407494 +00:00] INFO [src\common.rs:45] rendezvous-servers=[] | [2026-12-24 09:42:08.407510 +00:00] INFO [src\rendezvous_server.rs:109] Listening on tcp/udp :21116 | [2026-12-24 09:42:08.407522 +00:00] INFO [src\rendezvous_server.rs:110] Listening on tcp :21115, extra port for NAT test | [2026-12-24 09:42:08.407526 +00:00] INFO [src\rendezvous_server.rs:111] Listening on websocket :21118 | [2026-12-24 09:42:08.409538 +00:00] INFO [src\rendezvous_server.rs:146] mask: None | [2026-12-24 09:42:08.409542 +00:00] INFO [src\rendezvous_server.rs:147] local-ip: "" | [2026-12-24 09:42:08.409676 +00:00] INFO [src\common.rs:45] relay-servers=["127.0.0.1"] | [2026-12-24 09:42:08.410119 +00:00] INFO [src\rendezvous_server.rs:161] ALWAYS_USE_RELAY=N | [2026-12-24 09:42:08.410181 +00:00] INFO [src\rendezvous_server.rs:193] Start | [2026-12-24 09:42:14.308955 +00:00] INFO [src\peer.rs:102] update_pk 446986266 [::ffff:127.0.0.1]:56803 b"e7a535df-6833-464b-a39b-a6d0f73ce5bc" b"Rqt'H\xa9\xe7\xecBP\x1a\x1df\rp\x8d\xd7\x98\x17\x18\xde\x8c\t\r\xcf^\xce\xderu\xd3\x84"
+PASS  peer-registered-via-sysinfo :: id=446986266 row_id=1
+PASS  strategy-created :: id=1 modified_at=1798105357
+PASS  strategy-assigned :: code=0
+PASS  option-applied-v1 :: --option enable-file-transfer => [N]
+PASS  modified-at-changed :: v1=1798105357 v2=1798105372
+PASS  option-reapplied-v2 :: --option enable-file-transfer => [Y]
+RustDesk_local.toml: strategy_timestamp = '1798105372'
+PASS  local-strategy-timestamp-matches :: local=1798105372 server=1798105372
+---- api-out.log (tail) ----
+[2026-12-24 09:42:06] [INFO] Migrating....266 (D:/a/m0-verify/m0-verify/api/cmd/apimain.go:290 main.Migrate)
+[2026-12-24 09:42:06] [INFO] Admin Password Is: Gh3LvLUh (D:/a/m0-verify/m0-verify/api/cmd/apimain.go:349 main.Migrate)
+[2026-12-24 09:42:06] [INFO] API SERVER START (D:/a/m0-verify/m0-verify/api/cmd/apimain.go:46 main.init.func2)
+---- api-out2.log (tail) ----
+[2026-12-24 09:42:07] [INFO] API SERVER START (D:/a/m0-verify/m0-verify/api/cmd/apimain.go:46 main.init.func2)
+---- hbbs.log (tail) ----
+[2026-12-24 09:42:08.356865 +00:00] INFO [src\common.rs:147] Private/public key written to id_ed25519/id_ed25519.pub
+[2026-12-24 09:42:08.357142 +00:00] INFO [src\rendezvous_server.rs:1243] Key: PyFWFKJ2XM7DiQkWleMeUmfXevggnZvNW0KKaLx7tB0=
+[2026-12-24 09:42:08.361394 +00:00] INFO [src\peer.rs:84] DB_URL=C:\Users\runneradmin\AppData\Roaming\RustDesk\config\db_v2.sqlite3
+[2026-12-24 09:42:08.407462 +00:00] INFO [src\rendezvous_server.rs:107] serial=0
+[2026-12-24 09:42:08.407494 +00:00] INFO [src\common.rs:45] rendezvous-servers=[]
+[2026-12-24 09:42:08.407510 +00:00] INFO [src\rendezvous_server.rs:109] Listening on tcp/udp :21116
+[2026-12-24 09:42:08.407522 +00:00] INFO [src\rendezvous_server.rs:110] Listening on tcp :21115, extra port for NAT test
+[2026-12-24 09:42:08.407526 +00:00] INFO [src\rendezvous_server.rs:111] Listening on websocket :21118
+[2026-12-24 09:42:08.409538 +00:00] INFO [src\rendezvous_server.rs:146] mask: None
+[2026-12-24 09:42:08.409542 +00:00] INFO [src\rendezvous_server.rs:147] local-ip: ""
+[2026-12-24 09:42:08.409676 +00:00] INFO [src\common.rs:45] relay-servers=["127.0.0.1"]
+[2026-12-24 09:42:08.410119 +00:00] INFO [src\rendezvous_server.rs:161] ALWAYS_USE_RELAY=N
+[2026-12-24 09:42:08.410181 +00:00] INFO [src\rendezvous_server.rs:193] Start
+[2026-12-24 09:42:14.308955 +00:00] INFO [src\peer.rs:102] update_pk 446986266 [::ffff:127.0.0.1]:56803 b"e7a535df-6833-464b-a39b-a6d0f73ce5bc" b"Rqt'H\xa9\xe7\xecBP\x1a\x1df\rp\x8d\xd7\x98\x17\x18\xde\x8c\t\r\xcf^\xce\xderu\xd3\x84"
+---- client log dir C:\Users\runneradmin\AppData\Roaming\RustDesk\log ----
+---- final client config ----
+rendezvous_server = '127.0.0.1:21116'
+nat_type = 0
+serial = 0
+unlock_pin = ''
+
+[options]
+av1-test = 'Y'
+custom-rendezvous-server = '127.0.0.1'
+api-idle-heartbeat-interval-seconds = '15'
+local-ip-addr = '127.0.0.1'
+relay-server = '127.0.0.1'
+api-server = 'http://127.0.0.1:21114'
+enable-file-transfer = 'Y'
+key = 'PyFWFKJ2XM7DiQkWleMeUmfXevggnZvNW0KKaLx7tB0='
+remote_id = ''
+kb_layout_type = ''
+size = [
+    0,
+    0,
+    0,
+    0,
+]
+fav = []
+
+[options]
+strategy_timestamp = '1798105372'
+
+[ui_flutter]

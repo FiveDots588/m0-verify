@@ -1,0 +1,141 @@
+name: strategy
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+env:
+  LIBCLANG_PATH: C:\Program Files\LLVM\bin
+  TRIPLET: x64-windows-static
+
+jobs:
+  strategy:
+    runs-on: windows-2022
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: checkout self
+        uses: actions/checkout@v4
+
+      - name: checkout rustdesk
+        uses: actions/checkout@v4
+        with:
+          repository: rustdesk/rustdesk
+          ref: db75331268219adedc271704aab150f109ed751c
+          submodules: recursive
+          fetch-depth: 1
+          path: src
+
+      - name: checkout rustdesk-api
+        uses: actions/checkout@v4
+        with:
+          repository: lejianwen/rustdesk-api
+          ref: c5687e150615bfb00d9d105f0883a2802750a8ad
+          fetch-depth: 1
+          path: api
+
+      - name: apply patches
+        run: |
+          git -C src apply --whitespace=nowarn (Join-Path $env:GITHUB_WORKSPACE 'm1.patch')
+          if ($LASTEXITCODE -ne 0) { Write-Host 'm1.patch failed'; exit 1 }
+          git -C api apply --whitespace=nowarn (Join-Path $env:GITHUB_WORKSPACE 'api.patch')
+          if ($LASTEXITCODE -ne 0) { Write-Host 'api.patch failed'; exit 1 }
+          git -C api status --short | Select-Object -First 20
+
+      - name: toolchain probe
+        run: |
+          go version
+          $g = Get-Command gcc -ErrorAction SilentlyContinue
+          if (-not $g) { $g = Get-Command 'C:/msys64/mingw64/bin/gcc.exe' -ErrorAction SilentlyContinue }
+          if ($g) { Write-Host ("gcc: " + $g.Source); & $g.Source --version | Select-Object -First 1 } else { Write-Host 'NO GCC'; exit 1 }
+
+      - name: build api
+        run: |
+          Push-Location api
+          go env -w CGO_ENABLED=1
+          if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH = "C:/msys64/mingw64/bin;" + $env:PATH }
+          "== go.sum present: " + (Test-Path go.sum)
+          go env -w GOFLAGS=-mod=mod
+          go mod download 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/go-build.log
+          go build -o rustdesk-api.exe ./cmd 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/go-build.log -Append
+          $code = $LASTEXITCODE
+          Pop-Location
+          if ($code -ne 0) { Get-Content $env:GITHUB_WORKSPACE/go-build.log -Tail 40; exit 1 }
+          Get-Item api/rustdesk-api.exe | Select-Object Name,Length
+
+      - name: download server binaries
+        run: |
+          $name = 'rustdesk-server-windows-x86_64-unsigned.zip'
+          $base = "https://github.com/rustdesk/rustdesk-server/releases/download/1.1.16/$name"
+          $urls = @($base, "https://ghfast.top/$base", "https://gh-proxy.com/$base", "https://ghproxy.net/$base")
+          New-Item -ItemType Directory -Force hb | Out-Null
+          $ok = $false
+          foreach ($u in $urls) {
+            try {
+              Invoke-WebRequest -Uri $u -OutFile hb.zip -TimeoutSec 180 -UseBasicParsing
+              if ((Get-Item hb.zip).Length -gt 1MB) { Write-Host ("downloaded " + (Get-Item hb.zip).Length + " bytes from " + $u); $ok = $true; break }
+            } catch { Write-Host ("failed " + $u + " :: " + $_.Exception.Message) }
+          }
+          if (-not $ok) { exit 1 }
+          Expand-Archive -Path hb.zip -DestinationPath hb -Force
+          Get-ChildItem hb -Recurse -File | Select-Object FullName,Length
+          foreach ($exe in @('hbbs.exe','hbbr.exe')) {
+            $found = Get-ChildItem hb -Recurse -Filter $exe | Select-Object -First 1
+            if ($found -and $found.DirectoryName -ne (Resolve-Path hb).Path) { Copy-Item $found.FullName (Join-Path hb $exe) -Force }
+          }
+          Get-ChildItem hb | Select-Object Name,Length
+
+      - name: rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgDirectory: C:/vcpkg
+          vcpkgGitCommitId: 9e593bb18ea69cc5095e012465dcd675a822ed0d
+
+      - name: cache c deps
+        uses: actions/cache@v4
+        with:
+          path: C:/vcpkg/installed
+          key: vcpkg-${{ env.TRIPLET }}-9e593bb-aom-opus-libvpx-libyuv-libjpeg
+
+      - name: c deps
+        run: |
+          if (Test-Path "C:/vcpkg/installed/$env:TRIPLET/lib/vpx.lib") { Write-Host 'cache hit'; exit 0 }
+          New-Item -ItemType Directory -Force C:/vcpkg-classic | Out-Null
+          Push-Location C:/vcpkg-classic
+          & C:/vcpkg/vcpkg install aom opus libvpx libyuv libjpeg-turbo --triplet $env:TRIPLET --x-install-root=C:/vcpkg/installed 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/vcpkg.log
+          $code = $LASTEXITCODE
+          Pop-Location
+          if ($code -ne 0) { exit 1 }
+
+      - name: build client (headless)
+        env:
+          VCPKG_ROOT: C:/vcpkg
+        working-directory: src
+        run: |
+          cargo build --release --locked --features headless --bin rustdesk 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/build.log
+          if ($LASTEXITCODE -ne 0) { Get-Content $env:GITHUB_WORKSPACE/build.log -Tail 80; exit 1 }
+
+      - name: strategy sync test
+        continue-on-error: true
+        run: |
+          ./strategy.ps1 -SrcRoot src -ApiRoot api *>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/strategy-run.log
+
+      - name: publish
+        if: always()
+        run: |
+          foreach ($f in @('strategy-report.txt','strategy-run.log','api-out.log','api-out2.log','api-err.log','api-err2.log','hbbs.log','hbbr.log','go-build.log','build.log')) {
+            Copy-Item (Join-Path $env:GITHUB_WORKSPACE $f) . -ErrorAction SilentlyContinue
+            if (-not (Test-Path $f)) { '' | Set-Content $f }
+          }
+          git config user.name m0
+          git config user.email m0@users.noreply.github.com
+          git checkout --orphan strategy-out
+          git add -f strategy-report.txt strategy-run.log api-out.log api-out2.log api-err.log api-err2.log hbbs.log hbbr.log go-build.log build.log
+          git commit -m "strategy: report [skip ci]"
+          git push -f origin strategy-out

@@ -1,0 +1,60 @@
+warning: patch for the non root package will be ignored, specify patch at the workspace root:
+warning: `package.homepage` is redundant with `package.repository`
+warning: `enigo` (manifest) generated 1 warning
+warning: use of deprecated associated function `core::num::<impl u32>::max_value`: replaced by the `MAX` associated constant on this type
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+warning: direct cast of function item into an integer
+warning: `hbb_common` (lib) generated 2 warnings (run `cargo fix --lib -p hbb_common` to apply 1 suggestion)
+warning: `base` (lib) generated 1 warning (run `cargo fix --lib -p base` to apply 1 suggestion)
+warning: `hbb_common` (lib) generated 2 warnings (2 duplicates)
+warning: linker stdout: liblibsodium_sys-661eb5674f981fa5.rlib(codecs.obj) : warning LNK4099: PDB 'libsodium.pdb' was not found with 'liblibsodium_sys-661eb5674f981fa5.rlib(codecs.obj)' or at 'D:\a\m0-verify\m0-verify\src\target\release\build\rustdesk\c7d92d2a48e97aa8\out\libsodium.pdb'; linking object as if no debug info␍
+warning: `rustdesk` (build script) generated 1 warning
+warning: unused import: `hbb_common::config::Config2`
+warning: unused imports: `current_update_artifact_query`, `verified_update_artifact_for_download_url`, and `verified_update_artifact_for_release_page_url`
+warning: unused import: `bail`
+warning: unused import: `uuid::Uuid`
+warning: use of deprecated function `hbb_common::base64::encode`: Use Engine::encode
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+warning: variable does not need to be mutable
+warning: variable does not need to be mutable
+warning: variable does not need to be mutable
+warning: constant `LOCAL_CONFIG_KEY` is never used
+warning: enum `Modifier` is never used
+warning: struct `Binding` is never constructed
+warning: struct `Bindings` is never constructed
+warning: function `default_bindings` is never used
+warning: function `match_normalized` is never used
+warning: function `normalize_modifiers` is never used
+warning: function `event_to_key_name` is never used
+warning: function `reload_from_config` is never used
+warning: function `reload_from_raw` is never used
+warning: function `action_available_on_platform` is never used
+warning: function `current` is never used
+warning: function `match_event` is never used
+warning: constant `RELEASE_ACTION_IDS` is never used
+warning: function `runs_on_release` is never used
+warning: function `mods_bits` is never used
+warning: function `mods_equal` is never used
+warning: constant `MOUSE_MOVE_PROTECTION_TIMEOUT` is never used
+warning: constant `MOUSE_ACTIVE_DISTANCE` is never used
+warning: fields `rx_to_cm` and `tx_from_cm` are never read
+warning: variant `SwitchSides` is never constructed
+warning: variants `Nvenc`, `Qsv`, `Amf`, `Vaapi`, `VideoToolbox`, and `MediaCodec` are never constructed
+warning: function `send_switch_login_request` is never used
+warning: method `get_login_method` is never used
+warning: methods `read_empty_dirs`, `set_confirm_override_file`, and `rename_file` are never used
+warning: function `query_online_states` is never used
+warning: function `create_online_stream` is never used
+warning: function `query_online_states_` is never used
+warning: methods `http_request` and `get_http_status` are never used
+warning: methods `into_string` and `save` are never used
+warning: function `get_chatid_telegram` is never used
+warning: constant `OPTION_ALLOW_SYNC_CLIPBOARD_BETWEEN_SESSIONS` is never used
+warning: static `CONTROLLING_SESSION_COUNT` is never used
+warning: function `update_controlling_session_count` is never used
+warning: function `current_update_artifact_query` is never used
+warning: function `verified_update_artifact_for_release_page_url` is never used
+warning: function `verified_update_artifact_for_download_url` is never used
+warning: function `http_request` is never used
+warning: function `get_async_http_status` is never used

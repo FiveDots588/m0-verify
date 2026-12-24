@@ -1,0 +1,3 @@
+[2026-12-24 09:42:06] [INFO] Migrating....266 (D:/a/m0-verify/m0-verify/api/cmd/apimain.go:290 main.Migrate)
+[2026-12-24 09:42:06] [INFO] Admin Password Is: Gh3LvLUh (D:/a/m0-verify/m0-verify/api/cmd/apimain.go:349 main.Migrate)
+[2026-12-24 09:42:06] [INFO] API SERVER START (D:/a/m0-verify/m0-verify/api/cmd/apimain.go:46 main.init.func2)
