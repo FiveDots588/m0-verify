@@ -81,9 +81,31 @@ jobs:
       - name: publish
         if: always()
         run: |
-          foreach ($f in 'size-report.txt','bloat-crates.txt','bloat-symbols.txt','size-run.log','bloat-install.log') {
-            Copy-Item (Join-Path $env:GITHUB_WORKSPACE $f) $f -ErrorAction SilentlyContinue
+          foreach ($f in 'size-report.txt','bloat-crates.txt','bloat-symbols.txt','size-run.log','bloat-install.log','build-unstripped.log') {
+            Write-Host ("$f exists: " + (Test-Path (Join-Path $env:GITHUB_WORKSPACE $f)))
           }
-          git add size-report.txt bloat-crates.txt bloat-symbols.txt size-run.log bloat-install.log 2>$null
-          git -c user.name=m0 -c user.email=m0@users.noreply.github.com commit -m "size: report [skip ci]" 2>&1 | Select-Object -Last 2
-          git push 2>&1 | Select-Object -Last 2
+          git config user.name m0
+          git config user.email m0@users.noreply.github.com
+          git checkout --orphan size-out
+          git rm -r --cached . -q 2>$null
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'size-report.txt') . -ErrorAction SilentlyContinue
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'bloat-crates.txt') . -ErrorAction SilentlyContinue
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'bloat-symbols.txt') . -ErrorAction SilentlyContinue
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'size-run.log') . -ErrorAction SilentlyContinue
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'bloat-install.log') . -ErrorAction SilentlyContinue
+          Copy-Item (Join-Path $env:GITHUB_WORKSPACE 'build-unstripped.log') . -ErrorAction SilentlyContinue
+          git add size-report.txt bloat-crates.txt bloat-symbols.txt size-run.log bloat-install.log build-unstripped.log
+          git commit -m "size: report [skip ci]"
+          git push -f origin size-out
+
+      - name: upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: size-report
+          path: |
+            size-report.txt
+            bloat-crates.txt
+            bloat-symbols.txt
+            size-run.log
+          if-no-files-found: warn
