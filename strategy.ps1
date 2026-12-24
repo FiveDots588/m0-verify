@@ -52,9 +52,11 @@ if ($ok) { Log ("api version response: " + ($v | ConvertTo-Json -Compress)) }
 if (-not $ok) { Log ((Get-Content $apiLog -Tail 30) -join "`n"); exit 1 }
 
 # deterministic admin password (initial one is random and only printed to the api log)
-$api.Stop(); $api.WaitForExit(10000) | Out-Null
-$reset = & $apiExe reset-admin-pwd $AdminPwd 2>&1 | Out-String
-Log ("reset-admin-pwd output: " + $reset.Trim())
+$api.Kill()
+$api.WaitForExit(10000) | Out-Null
+$resetLog = Join-Path $out 'reset-pwd.log'
+$r = Start-Process -FilePath $apiExe -ArgumentList 'reset-admin-pwd', $AdminPwd -WorkingDirectory $apiDir -Wait -PassThru -NoNewWindow -RedirectStandardOutput $resetLog -RedirectStandardError (Join-Path $out 'reset-pwd-err.log')
+Log ("reset-admin-pwd exit=" + $r.ExitCode + " out=" + ((Get-Content $resetLog -Raw -ErrorAction SilentlyContinue) -replace "`r?`n", ' '))
 $api = Start-Process -FilePath $apiExe -WorkingDirectory $apiDir -RedirectStandardOutput (Join-Path $out 'api-out2.log') -RedirectStandardError (Join-Path $out 'api-err2.log') -PassThru
 for ($i = 0; $i -lt 60; $i++) {
     Start-Sleep -Seconds 1
@@ -65,8 +67,22 @@ $login = PostJson '/api/admin/login' @{ username = 'admin'; password = $AdminPwd
 $token = $null
 if ($login.data -is [string]) { $token = $login.data }
 elseif ($login.data.token) { $token = $login.data.token }
+if (-not $token) {
+    # fall back to the random password printed on first init
+    $m = Select-String -Path (Join-Path $out 'api-out.log') -Pattern 'Admin Password Is:\s*(\S+)' -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($m) {
+        $pwd2 = $m.Matches[0].Groups[1].Value.Trim()
+        Log ("fallback to first-init password from api log: " + $pwd2)
+        $login = PostJson '/api/admin/login' @{ username = 'admin'; password = $pwd2 }
+        if ($login.data -is [string]) { $token = $login.data } elseif ($login.data.token) { $token = $login.data.token }
+    }
+}
 Check 'admin-login' ([bool]$token) ("code=" + $login.code)
-if (-not $token) { Log ("login response: " + ($login | ConvertTo-Json -Depth 4 -Compress)); exit 1 }
+if (-not $token) {
+    Log ("login response: " + ($login | ConvertTo-Json -Depth 4 -Compress))
+    $evidence | Set-Content (Join-Path $out 'strategy-report.txt')
+    exit 1
+}
 
 # ---------- 3. hbbs / hbbr ----------
 $hbRoot = Join-Path $out 'hb'
