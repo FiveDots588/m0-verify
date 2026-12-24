@@ -57,7 +57,8 @@ jobs:
           Push-Location api
           go env -w CGO_ENABLED=1
           if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH = "C:/msys64/mingw64/bin;" + $env:PATH }
-          go build -o rustdesk-api.exe ./cmd/apimain.go 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/go-build.log
+          "== go.sum lines: " + (Get-Content go.sum | Measure-Object).Count
+          go build -o rustdesk-api.exe ./cmd 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/go-build.log
           $code = $LASTEXITCODE
           Pop-Location
           if ($code -ne 0) { Get-Content $env:GITHUB_WORKSPACE/go-build.log -Tail 40; exit 1 }
