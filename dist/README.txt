@@ -28,7 +28,7 @@ RustAgent 被控端交付包（Windows x64）
   Get-Service RustAgent
   Get-Process RustAgent | Select-Object Id, SessionId, MainWindowHandle   # MainWindowHandle 应全为 0
   & 'C:\Program Files\RustAgent\RustAgent.exe' --get-id
-  & 'C:\Program Files\RustAgent\RustAgent.exe' --option enable-file-transfer
+  Get-Content "$env:APPDATA\RustAgent\config\RustAgent2.toml"              # 里面应有 [options] 与服务器地址
 
 卸载
   管理员 PowerShell：.\uninstall.ps1
