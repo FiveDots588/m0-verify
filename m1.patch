@@ -10,11 +10,57 @@ index 81a3513b7..187856892 100644
  
  # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
  
+diff --git a/src/common.rs b/src/common.rs
+index b017dd118..4e86d41f7 100644
+--- a/src/common.rs
++++ b/src/common.rs
+@@ -2537,6 +2537,32 @@ pub fn load_custom_client() {
+     }
+ }
+ 
++/// Headless builds ship a plain-text `custom.txt`, which `read_custom_client` cannot use: it
++/// expects the signed custom-client blob. Only the app name is read from it, and this runs
++/// before anything reads Config, since the config directory is named after the app name.
++#[cfg(feature = "headless")]
++pub fn load_plain_app_name() {
++    let Some(dir) = std::env::current_exe()
++        .ok()
++        .and_then(|x| x.parent().map(|x| x.to_path_buf()))
++    else {
++        return;
++    };
++    let Ok(data) = std::fs::read_to_string(dir.join("custom.txt")) else {
++        return;
++    };
++    for line in data.lines() {
++        let Some((key, value)) = line.split_once('=') else {
++            continue;
++        };
++        let value = value.trim();
++        if key.trim() == "app-name" && !value.is_empty() {
++            *config::APP_NAME.write().unwrap() = value.to_owned();
++            return;
++        }
++    }
++}
++
+ fn read_custom_client_advanced_settings(
+     settings: serde_json::Value,
+     map_display_settings: &HashMap<String, &&str>,
 diff --git a/src/core_main.rs b/src/core_main.rs
-index b919b52a4..122a86542 100644
+index b919b52a4..5740e6651 100644
 --- a/src/core_main.rs
 +++ b/src/core_main.rs
-@@ -733,9 +733,19 @@ pub fn core_main() -> Option<CoreMainAction> {
+@@ -43,6 +43,8 @@ fn finish_macos_update(result: hbb_common::ResultType<()>) -> Option<CoreMainAct
+ /// If it returns [`Some`], the action determines whether to start the UI or report failure.
+ #[cfg(not(any(target_os = "android", target_os = "ios")))]
+ pub fn core_main() -> Option<CoreMainAction> {
++    #[cfg(feature = "headless")]
++    crate::common::load_plain_app_name();
+     // Before global_init: with drm its is_x11() can read Config (allow-drm-capture), and Config
+     // loads from a path named after the custom client's app name. global_init's first two steps
+     // run first, for the custom client: its signature check uses libsodium, and the probe child
+@@ -733,9 +735,19 @@ pub fn core_main() -> Option<CoreMainAction> {
          }
      }
      //_async_logger_holder.map(|x| x.flush());
