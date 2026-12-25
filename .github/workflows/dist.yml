@@ -144,8 +144,10 @@ jobs:
           Check 'no-visible-window' ($gui.Count -eq 0) "windowed procs=$($gui.Count)"
           $id = (& $exe --get-id 2>&1 | Out-String).Trim()
           Check 'get-id' ($id -match '^\d{6,}$') "[$id]"
-          $opt = (& $exe --option enable-file-transfer 2>&1 | Out-String).Trim()
-          Check 'option-readable' ($opt.Length -gt 0) "[$opt]"
+          $opt = (& $exe --option custom-rendezvous-server 2>&1 | Out-String).Trim()
+          Check 'config-read-by-client' ($opt -eq '127.0.0.1') "[$opt]"
+          $ft = (& $exe --option enable-file-transfer 2>&1 | Out-String).Trim()
+          "INFO  enable-file-transfer = [$ft]" | Add-Content $log
           "==== uninstall ====" | Add-Content $log
           & (Join-Path $env:GITHUB_WORKSPACE 'pkg\uninstall.ps1') *>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath $log -Append
           Start-Sleep -Seconds 5
