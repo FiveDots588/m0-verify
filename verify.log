@@ -1,0 +1,56 @@
+===== 1. build output shape =====
+top-level files: .cargo-artifact-lock, .cargo-build-lock, .cargo-lock, liblibrustdesk.d, liblibrustdesk.rlib, librustdesk.d, librustdesk.dll, librustdesk.dll.exp, librustdesk.dll.lib, librustdesk.lib, librustdesk.pdb, naming.d, naming.exe, naming.pdb, rustdesk.d, rustdesk.exe, rustdesk.pdb, service.d, service.exe, service.pdb
+top-level dirs : build, examples, incremental
+PASS  exe-present :: src\target\release\rustdesk.exe
+PASS  no-data-dir-in-build :: data/ absent
+PASS  no-sciter-dll-in-build :: sciter.dll absent
+INFO  librustdesk.dll : present (cargo cdylib byproduct; exe proven independent in section 4)
+PASS  exe-size :: 34.4 MB
+===== 2. exe runs from build dir =====
+version output: 1.5.5 (exit=0)
+PASS  version-runs :: exit=0
+get-id output: 507967296 (exit=0)
+PASS  get-id-runs :: exit=0
+===== 3. registry footprint before install =====
+PASS  no-arp-entry-before-install :: none
+===== 4. deploy single exe under Program Files (no registry write) =====
+install dir files: rustdesk.exe
+install dir dirs : 
+PASS  install-dir-only-exe :: rustdesk.exe
+installed exe version: 1.5.5 (exit=0)
+PASS  exe-runs-without-siblings :: exit=0
+===== 5. system service: running, no window, no --tray =====
+SERVICE_NAME: RustDesk 
+        TYPE               : 10  WIN32_OWN_PROCESS  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+PASS  service-running :: Running
+rustdesk.exe process count: 2
+  pid=2740 sid=0 cmd="C:\Program Files\RustDesk\rustdesk.exe" --service
+  pid=6156 sid=2 cmd="C:\Program Files\RustDesk\rustdesk.exe" --server
+PASS  service-process-exists :: 2 process(es)
+PASS  service-process-session0 :: service procs=1
+PASS  user-session-server-process :: server procs=1
+PASS  no-tray-process :: tray procs=0
+PASS  no-visible-window :: all MainWindowHandle=0
+loaded module count (sum): 105
+PASS  no-sciter-module-loaded :: no sciter module
+===== 6. permanent password via IPC (also proves is_installed()) =====
+password cmd output: [Done!]
+PASS  is-installed-and-root-proven :: Done!
+PASS  password-cmd-not-refused :: Done!
+rustdesk dirs found: 0
+toml files found: 0
+INFO  password-persisted :: no toml contains a password key (informational)
+===== 7. registry footprint after install =====
+PASS  no-arp-entry-after-install :: none
+PASS  no-arp-subkey :: 
+PASS  no-arp-subkey-wow64 :: 
+===== 8. cleanup =====
+===== SUMMARY =====
+ALL CHECKS PASSED
+verify exit=0

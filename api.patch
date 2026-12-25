@@ -1,0 +1,792 @@
+diff --git a/cmd/apimain.go b/cmd/apimain.go
+index eddefb2..c36c58e 100644
+--- a/cmd/apimain.go
++++ b/cmd/apimain.go
+@@ -23,7 +23,7 @@ import (
+ 	"github.com/spf13/cobra"
+ )
+ 
+-const DatabaseVersion = 265
++const DatabaseVersion = 266
+ 
+ // @title 管理系统API
+ // @version 1.0
+@@ -306,6 +306,7 @@ func Migrate(version uint) {
+ 		&model.AddressBookCollectionRule{},
+ 		&model.ServerCmd{},
+ 		&model.DeviceGroup{},
++		&model.Strategy{},
+ 	)
+ 	if err != nil {
+ 		global.Logger.Error("migrate err :=>", err)
+diff --git a/http/controller/admin/strategy.go b/http/controller/admin/strategy.go
+new file mode 100644
+index 0000000..4f1f977
+--- /dev/null
++++ b/http/controller/admin/strategy.go
+@@ -0,0 +1,195 @@
++package admin
++
++import (
++	"github.com/gin-gonic/gin"
++	"github.com/lejianwen/rustdesk-api/v2/global"
++	"github.com/lejianwen/rustdesk-api/v2/http/request/admin"
++	"github.com/lejianwen/rustdesk-api/v2/http/response"
++	"github.com/lejianwen/rustdesk-api/v2/service"
++	"gorm.io/gorm"
++	"strconv"
++)
++
++type Strategy struct {
++}
++
++// Detail 策略详情
++// @Tags 策略
++// @Summary 策略详情
++// @Description 策略详情
++// @Accept  json
++// @Produce  json
++// @Param id path int true "ID"
++// @Success 200 {object} response.Response{data=model.Strategy}
++// @Failure 500 {object} response.Response
++// @Router /admin/strategy/detail/{id} [get]
++// @Security token
++func (ct *Strategy) Detail(c *gin.Context) {
++	id := c.Param("id")
++	iid, _ := strconv.Atoi(id)
++	s := service.AllService.StrategyService.InfoById(uint(iid))
++	if s.Id > 0 {
++		response.Success(c, s)
++		return
++	}
++	response.Fail(c, 101, response.TranslateMsg(c, "ItemNotFound"))
++}
++
++// List 策略列表
++// @Tags 策略
++// @Summary 策略列表
++// @Description 策略列表
++// @Accept  json
++// @Produce  json
++// @Param page query int false "页码"
++// @Param page_size query int false "页大小"
++// @Param name query string false "名称"
++// @Success 200 {object} response.Response{data=model.StrategyList}
++// @Failure 500 {object} response.Response
++// @Router /admin/strategy/list [get]
++// @Security token
++func (ct *Strategy) List(c *gin.Context) {
++	query := &admin.PageQuery{}
++	if err := c.ShouldBindQuery(query); err != nil {
++		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError")+err.Error())
++		return
++	}
++	name := c.Query("name")
++	res := service.AllService.StrategyService.List(query.Page, query.PageSize, func(tx *gorm.DB) {
++		if name != "" {
++			tx.Where("name like ?", "%"+name+"%")
++		}
++	})
++	response.Success(c, res)
++}
++
++// Create 创建策略
++// @Tags 策略
++// @Summary 创建策略
++// @Description 创建策略
++// @Accept  json
++// @Produce  json
++// @Param body body admin.StrategyForm true "策略信息"
++// @Success 200 {object} response.Response{data=model.Strategy}
++// @Failure 500 {object} response.Response
++// @Router /admin/strategy/create [post]
++// @Security token
++func (ct *Strategy) Create(c *gin.Context) {
++	f := &admin.StrategyForm{}
++	if err := c.ShouldBindJSON(f); err != nil {
++		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError")+err.Error())
++		return
++	}
++	errList := global.Validator.ValidStruct(c, f)
++	if len(errList) > 0 {
++		response.Fail(c, 101, errList[0])
++		return
++	}
++	s := f.ToStrategy()
++	err := service.AllService.StrategyService.Create(s)
++	if err != nil {
++		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())
++		return
++	}
++	response.Success(c, s)
++}
++
++// Update 编辑策略
++// @Tags 策略
++// @Summary 编辑策略
++// @Description 编辑策略
++// @Accept  json
++// @Produce  json
++// @Param body body admin.StrategyForm true "策略信息"
++// @Success 200 {object} response.Response{data=model.Strategy}
++// @Failure 500 {object} response.Response
++// @Router /admin/strategy/update [post]
++// @Security token
++func (ct *Strategy) Update(c *gin.Context) {
++	f := &admin.StrategyForm{}
++	if err := c.ShouldBindJSON(f); err != nil {
++		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError")+err.Error())
++		return
++	}
++	if f.Id == 0 {
++		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
++		return
++	}
++	errList := global.Validator.ValidStruct(c, f)
++	if len(errList) > 0 {
++		response.Fail(c, 101, errList[0])
++		return
++	}
++	s := f.ToStrategy()
++	err := service.AllService.StrategyService.Update(s)
++	if err != nil {
++		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())
++		return
++	}
++	response.Success(c, s)
++}
++
++// Delete 删除策略
++// @Tags 策略
++// @Summary 删除策略
++// @Description 删除策略
++// @Accept  json
++// @Produce  json
++// @Param body body admin.StrategyForm true "策略信息"
++// @Success 200 {object} response.Response
++// @Failure 500 {object} response.Response
++// @Router /admin/strategy/delete [post]
++// @Security token
++func (ct *Strategy) Delete(c *gin.Context) {
++	f := &admin.StrategyForm{}
++	if err := c.ShouldBindJSON(f); err != nil {
++		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError")+err.Error())
++		return
++	}
++	id := f.Id
++	errList := global.Validator.ValidVar(c, id, "required,gt=0")
++	if len(errList) > 0 {
++		response.Fail(c, 101, errList[0])
++		return
++	}
++	s := service.AllService.StrategyService.InfoById(f.Id)
++	if s.Id > 0 {
++		err := service.AllService.StrategyService.Delete(s.Id)
++		if err == nil {
++			response.Success(c, nil)
++			return
++		}
++		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())
++		return
++	}
++	response.Fail(c, 101, response.TranslateMsg(c, "ItemNotFound"))
++}
++
++// Assign 分配策略
++// @Tags 策略
++// @Summary 分配策略
++// @Description 按设备或设备组分配策略, strategy_id 为 0 表示取消分配
++// @Accept  json
++// @Produce  json
++// @Param body body admin.StrategyAssignForm true "分配信息"
++// @Success 200 {object} response.Response
++// @Failure 500 {object} response.Response
++// @Router /admin/strategy/assign [post]
++// @Security token
++func (ct *Strategy) Assign(c *gin.Context) {
++	f := &admin.StrategyAssignForm{}
++	if err := c.ShouldBindJSON(f); err != nil {
++		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError")+err.Error())
++		return
++	}
++	if len(f.PeerRowIds) == 0 && len(f.DeviceGroupIds) == 0 {
++		response.Fail(c, 101, response.TranslateMsg(c, "ParamsError"))
++		return
++	}
++	err := service.AllService.StrategyService.Assign(f.StrategyId, f.PeerRowIds, f.DeviceGroupIds)
++	if err != nil {
++		response.Fail(c, 101, response.TranslateMsg(c, "OperationFailed")+err.Error())
++		return
++	}
++	response.Success(c, nil)
++}
+diff --git a/http/controller/api/index.go b/http/controller/api/index.go
+index 270b6b7..0e58fae 100644
+--- a/http/controller/api/index.go
++++ b/http/controller/api/index.go
+@@ -59,6 +59,12 @@ func (i *Index) Heartbeat(c *gin.Context) {
+ 		upp := &model.Peer{RowId: peer.RowId, LastOnlineTime: time.Now().Unix(), LastOnlineIp: c.ClientIP()}
+ 		service.AllService.PeerService.Update(upp)
+ 	}
++	//仅在版本号不一致时下发策略, 否则会覆盖用户在客户端上的修改
++	if strategy, modifiedAt := service.AllService.StrategyService.PeerStrategy(peer); strategy != nil &&
++		modifiedAt != info.ModifiedAt {
++		c.JSON(http.StatusOK, gin.H{"strategy": strategy, "modified_at": modifiedAt})
++		return
++	}
+ 	c.JSON(http.StatusOK, gin.H{})
+ }
+ 
+diff --git a/http/request/admin/strategy.go b/http/request/admin/strategy.go
+new file mode 100644
+index 0000000..e89e2a8
+--- /dev/null
++++ b/http/request/admin/strategy.go
+@@ -0,0 +1,29 @@
++package admin
++
++import (
++	"github.com/lejianwen/rustdesk-api/v2/model"
++	"github.com/lejianwen/rustdesk-api/v2/model/custom_types"
++)
++
++type StrategyForm struct {
++	Id            uint              `json:"id"`
++	Name          string            `json:"name" validate:"required"`
++	ConfigOptions map[string]string `json:"config_options"`
++	Extra         map[string]string `json:"extra"`
++}
++
++func (sf *StrategyForm) ToStrategy() *model.Strategy {
++	s := &model.Strategy{}
++	s.Id = sf.Id
++	s.Name = sf.Name
++	s.ConfigOptions = custom_types.AutoStringMap(sf.ConfigOptions)
++	s.Extra = custom_types.AutoStringMap(sf.Extra)
++	return s
++}
++
++// StrategyAssignForm 策略分配, strategy_id 为 0 表示取消分配
++type StrategyAssignForm struct {
++	StrategyId     uint   `json:"strategy_id"`
++	PeerRowIds     []uint `json:"peer_row_ids"`
++	DeviceGroupIds []uint `json:"device_group_ids"`
++}
+diff --git a/http/request/api/peer.go b/http/request/api/peer.go
+index 0b51181..e137b00 100644
+--- a/http/request/api/peer.go
++++ b/http/request/api/peer.go
+@@ -76,4 +76,6 @@ type PeerInfoInHeartbeat struct {
+ 	Id   string `json:"id"`
+ 	Uuid string `json:"uuid"`
+ 	Ver  int    `json:"ver"`
++	// ModifiedAt 客户端保存的策略版本号, 与服务端一致时不下发策略
++	ModifiedAt int64 `json:"modified_at"`
+ }
+diff --git a/http/router/admin.go b/http/router/admin.go
+index 2cd01de..bc1621b 100644
+--- a/http/router/admin.go
++++ b/http/router/admin.go
+@@ -50,6 +50,7 @@ func Init(g *gin.Engine) {
+ 
+ 	RustdeskCmdBind(adg)
+ 	DeviceGroupBind(adg)
++	StrategyBind(adg)
+ 	//访问静态文件
+ 	//g.StaticFS("/upload", http.Dir(global.Config.Gin.ResourcesPath+"/upload"))
+ }
+@@ -118,6 +119,19 @@ func DeviceGroupBind(rg *gin.RouterGroup) {
+ 	}
+ }
+ 
++func StrategyBind(rg *gin.RouterGroup) {
++	aR := rg.Group("/strategy").Use(middleware.AdminPrivilege())
++	{
++		cont := &admin.Strategy{}
++		aR.GET("/list", cont.List)
++		aR.GET("/detail/:id", cont.Detail)
++		aR.POST("/create", cont.Create)
++		aR.POST("/update", cont.Update)
++		aR.POST("/delete", cont.Delete)
++		aR.POST("/assign", cont.Assign)
++	}
++}
++
+ func TagBind(rg *gin.RouterGroup) {
+ 	aR := rg.Group("/tag").Use(middleware.AdminPrivilege())
+ 	{
+diff --git a/model/custom_types/auto_string_map.go b/model/custom_types/auto_string_map.go
+new file mode 100644
+index 0000000..e1c98c5
+--- /dev/null
++++ b/model/custom_types/auto_string_map.go
+@@ -0,0 +1,67 @@
++package custom_types
++
++import (
++	"database/sql/driver"
++	"encoding/json"
++	"fmt"
++)
++
++// AutoStringMap 数据类型, 用于保存 json 对象形式的多组键值
++type AutoStringMap map[string]string
++
++func (m *AutoStringMap) Scan(value interface{}) error {
++	var strValue string
++	switch v := value.(type) {
++	case []byte:
++		strValue = string(v)
++	case string:
++		strValue = v
++	case nil:
++		*m = AutoStringMap{}
++		return nil
++	default:
++		return fmt.Errorf("failed Scan AutoStringMap value: %v", value)
++	}
++	result := map[string]string{}
++	if strValue != "" {
++		// 解析json错误 返回空
++		if err := json.Unmarshal([]byte(strValue), &result); err != nil {
++			result = map[string]string{}
++		}
++	}
++	*m = result
++	return nil
++}
++
++func (m AutoStringMap) Value() (driver.Value, error) {
++	if m == nil {
++		return "{}", nil
++	}
++	bytes, err := json.Marshal(map[string]string(m))
++	return string(bytes), err
++}
++
++func (m AutoStringMap) MarshalJSON() ([]byte, error) {
++	if m == nil {
++		return []byte("{}"), nil
++	}
++	return json.Marshal(map[string]string(m))
++}
++
++func (m *AutoStringMap) UnmarshalJSON(b []byte) error {
++	result := map[string]string{}
++	if err := json.Unmarshal(b, &result); err != nil {
++		if string(b) == "null" {
++			*m = AutoStringMap{}
++			return nil
++		}
++		return err
++	}
++	*m = result
++	return nil
++}
++
++func (m AutoStringMap) String() string {
++	s, _ := m.MarshalJSON()
++	return string(s)
++}
+diff --git a/model/group.go b/model/group.go
+index e49e794..5e5e1f7 100644
+--- a/model/group.go
++++ b/model/group.go
+@@ -19,7 +19,8 @@ type GroupList struct {
+ 
+ type DeviceGroup struct {
+ 	IdModel
+-	Name string `json:"name" gorm:"default:'';not null;"`
++	Name       string `json:"name" gorm:"default:'';not null;"`
++	StrategyId uint   `json:"strategy_id" gorm:"default:0;not null;index"`
+ 	TimeModel
+ }
+ 
+diff --git a/model/peer.go b/model/peer.go
+index 19f20d0..d97365d 100644
+--- a/model/peer.go
++++ b/model/peer.go
+@@ -16,6 +16,7 @@ type Peer struct {
+ 	LastOnlineIp   string `json:"last_online_ip"  gorm:"default:'';not null;"`
+ 	GroupId        uint   `json:"group_id"  gorm:"default:0;not null;index"`
+ 	Alias          string `json:"alias" gorm:"default:'';not null;index"`
++	StrategyId     uint   `json:"strategy_id" gorm:"default:0;not null;index"`
+ 	TimeModel
+ }
+ 
+diff --git a/model/strategy.go b/model/strategy.go
+new file mode 100644
+index 0000000..761d16e
+--- /dev/null
++++ b/model/strategy.go
+@@ -0,0 +1,26 @@
++package model
++
++import "github.com/lejianwen/rustdesk-api/v2/model/custom_types"
++
++// Strategy 策略, 被控端心跳时下发, 字段含义见 rustdesk src/hbbs_http/sync.rs
++type Strategy struct {
++	IdModel
++	Name string `json:"name" gorm:"default:'';not null;index"`
++	// ConfigOptions 下发的客户端配置项, 空字符串表示清除该项
++	ConfigOptions custom_types.AutoStringMap `json:"config_options" gorm:"not null;" swaggertype:"object"`
++	Extra         custom_types.AutoStringMap `json:"extra" gorm:"not null;" swaggertype:"object"`
++	// ModifiedAt 策略版本号, 客户端只比较它是否与自己保存的值相等, 见 service.StrategyService.strategyModifiedAt
++	ModifiedAt int64 `json:"modified_at" gorm:"default:0;not null;"`
++	TimeModel
++}
++
++type StrategyList struct {
++	Strategies []*Strategy `json:"list"`
++	Pagination
++}
++
++// StrategyPayload 下发给客户端的策略快照
++type StrategyPayload struct {
++	ConfigOptions map[string]string `json:"config_options"`
++	Extra         map[string]string `json:"extra"`
++}
+diff --git a/service/service.go b/service/service.go
+index b5fb1bf..0836f26 100644
+--- a/service/service.go
++++ b/service/service.go
+@@ -22,6 +22,7 @@ type Service struct {
+ 	*AuditService
+ 	*ShareRecordService
+ 	*ServerCmdService
++	*StrategyService
+ 	*LdapService
+ 	*AppService
+ }
+diff --git a/service/strategy.go b/service/strategy.go
+new file mode 100644
+index 0000000..7b44cbe
+--- /dev/null
++++ b/service/strategy.go
+@@ -0,0 +1,229 @@
++package service
++
++import (
++	"errors"
++	"fmt"
++	"time"
++
++	"github.com/lejianwen/rustdesk-api/v2/model"
++	"gorm.io/gorm"
++)
++
++type StrategyService struct {
++}
++
++// blockedConfigOptions 不允许通过策略下发的配置项, 与客户端 src/hbbs_http/sync.rs 中的
++// BLOCKED_CONFIG_OPTIONS 保持一致: 服务器地址、密钥、认证与预置信息只能由部署时的
++// custom.txt 决定, 客户端收到后也会自行丢弃。
++var blockedConfigOptions = []string{
++	// 服务器地址与信任
++	"custom-rendezvous-server",
++	"rendezvous-servers",
++	"api-server",
++	"relay-server",
++	"key",
++	"ice-servers",
++	// 传输安全
++	"allow-insecure-tls-fallback",
++	"allow-websocket",
++	"websocket-port",
++	// 认证与凭据
++	"2fa",
++	"bot",
++	"preset-address-book-password",
++	"enable-trusted-devices",
++	"trusted-device-expiration-days",
++	// 部署与地址簿信息
++	"preset-address-book-name",
++	"preset-address-book-tag",
++	"preset-address-book-alias",
++	"preset-address-book-note",
++	"preset-device-name",
++	"preset-device-username",
++	"preset-note",
++	// 录像位置与服务状态
++	"windows-service-video-save-directory",
++	"stop-service",
++	"reg_recovery",
++}
++
++// InfoById 根据id取策略
++func (ss *StrategyService) InfoById(id uint) *model.Strategy {
++	s := &model.Strategy{}
++	if id == 0 {
++		return s
++	}
++	DB.Where("id = ?", id).First(s)
++	return s
++}
++
++func (ss *StrategyService) List(page, pageSize uint, where func(tx *gorm.DB)) (res *model.StrategyList) {
++	res = &model.StrategyList{}
++	res.Page = int64(page)
++	res.PageSize = int64(pageSize)
++	tx := DB.Model(&model.Strategy{})
++	if where != nil {
++		where(tx)
++	}
++	tx.Count(&res.Total)
++	tx.Scopes(Paginate(page, pageSize))
++	tx.Find(&res.Strategies)
++	return
++}
++
++// Create 创建策略
++func (ss *StrategyService) Create(s *model.Strategy) error {
++	if err := checkStrategyOptions(s.ConfigOptions); err != nil {
++		return err
++	}
++	s.ModifiedAt = ss.nextModifiedAt()
++	return DB.Create(s).Error
++}
++
++// Update 更新策略。内容没有变化时不改变版本号, 否则客户端会把同样的策略再应用一次,
++// 覆盖掉用户在客户端上的修改。
++func (ss *StrategyService) Update(s *model.Strategy) error {
++	old := ss.InfoById(s.Id)
++	if old.Id == 0 {
++		return errors.New("strategy not found")
++	}
++	if err := checkStrategyOptions(s.ConfigOptions); err != nil {
++		return err
++	}
++	s.ModifiedAt = old.ModifiedAt
++	if old.Name != s.Name || !sameStrategyOptions(old.ConfigOptions, s.ConfigOptions) ||
++		!sameStrategyOptions(old.Extra, s.Extra) {
++		s.ModifiedAt = ss.nextModifiedAt()
++	}
++	return DB.Model(&model.Strategy{}).Where("id = ?", s.Id).Updates(map[string]interface{}{
++		"name":           s.Name,
++		"config_options": s.ConfigOptions,
++		"extra":          s.Extra,
++		"modified_at":    s.ModifiedAt,
++	}).Error
++}
++
++// Delete 删除策略, 同时解除设备与设备组上的分配
++func (ss *StrategyService) Delete(id uint) error {
++	if err := DB.Delete(&model.Strategy{}, id).Error; err != nil {
++		return err
++	}
++	if err := DB.Model(&model.Peer{}).Where("strategy_id = ?", id).
++		Update("strategy_id", 0).Error; err != nil {
++		return err
++	}
++	return DB.Model(&model.DeviceGroup{}).Where("strategy_id = ?", id).
++		Update("strategy_id", 0).Error
++}
++
++// Assign 把策略分配给设备(peerRowIds)或设备组(deviceGroupIds), strategyId 为 0 表示取消分配
++func (ss *StrategyService) Assign(strategyId uint, peerRowIds []uint, deviceGroupIds []uint) error {
++	if strategyId > 0 && ss.InfoById(strategyId).Id == 0 {
++		return errors.New("strategy not found")
++	}
++	if len(peerRowIds) > 0 {
++		if err := DB.Model(&model.Peer{}).Where("row_id in (?)", peerRowIds).
++			Update("strategy_id", strategyId).Error; err != nil {
++			return err
++		}
++	}
++	if len(deviceGroupIds) > 0 {
++		if err := DB.Model(&model.DeviceGroup{}).Where("id in (?)", deviceGroupIds).
++			Update("strategy_id", strategyId).Error; err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++// PeerStrategy 取设备最终生效的策略: 设备组上的策略为底, 设备自身的策略逐项覆盖,
++// 两者都没有分配时返回 nil, 心跳不下发任何内容。
++func (ss *StrategyService) PeerStrategy(peer *model.Peer) (*model.StrategyPayload, int64) {
++	var groupStrategy, peerStrategy *model.Strategy
++	if peer.GroupId > 0 {
++		deviceGroup := AllService.GroupService.DeviceGroupInfoById(peer.GroupId)
++		if deviceGroup.StrategyId > 0 {
++			if s := ss.InfoById(deviceGroup.StrategyId); s.Id > 0 {
++				groupStrategy = s
++			}
++		}
++	}
++	if peer.StrategyId > 0 {
++		if s := ss.InfoById(peer.StrategyId); s.Id > 0 {
++			peerStrategy = s
++		}
++	}
++	return mergeStrategies(groupStrategy, peerStrategy)
++}
++
++// mergeStrategies 合并设备组与设备上的策略, 返回下发给客户端的快照与版本号
++func mergeStrategies(group, peer *model.Strategy) (*model.StrategyPayload, int64) {
++	if group == nil && peer == nil {
++		return nil, 0
++	}
++	payload := &model.StrategyPayload{
++		ConfigOptions: map[string]string{},
++		Extra:         map[string]string{},
++	}
++	modifiedAt := int64(0)
++	for _, s := range []*model.Strategy{group, peer} {
++		if s == nil {
++			continue
++		}
++		for k, v := range s.ConfigOptions {
++			payload.ConfigOptions[k] = v
++		}
++		for k, v := range s.Extra {
++			payload.Extra[k] = v
++		}
++		if s.ModifiedAt > modifiedAt {
++			modifiedAt = s.ModifiedAt
++		}
++	}
++	for _, key := range blockedConfigOptions {
++		delete(payload.ConfigOptions, key)
++	}
++	return payload, modifiedAt
++}
++
++// nextModifiedAt 生成全局唯一的策略版本号。客户端只保存上次下发的值并在下次心跳回传,
++// 与服务端相等就不再下发, 因此版本号必须比现有所有策略都大 —— 同一秒内的多次修改也要能区分。
++func (ss *StrategyService) nextModifiedAt() int64 {
++	var max int64
++	DB.Model(&model.Strategy{}).Select("COALESCE(MAX(modified_at), 0)").Scan(&max)
++	if now := time.Now().Unix(); now > max {
++		return now
++	}
++	return max + 1
++}
++
++// checkStrategyOptions 拒绝管理员配置了但客户端一定会丢弃的配置项
++func checkStrategyOptions(options map[string]string) error {
++	blocked := blockedStrategyOptions(options)
++	if len(blocked) == 0 {
++		return nil
++	}
++	return fmt.Errorf("option %s can not be delivered by strategy", blocked)
++}
++
++func blockedStrategyOptions(options map[string]string) []string {
++	blocked := make([]string, 0, len(options))
++	for _, key := range blockedConfigOptions {
++		if _, ok := options[key]; ok {
++			blocked = append(blocked, key)
++		}
++	}
++	return blocked
++}
++
++func sameStrategyOptions(a, b map[string]string) bool {
++	if len(a) != len(b) {
++		return false
++	}
++	for k, v := range a {
++		if bv, ok := b[k]; !ok || bv != v {
++			return false
++		}
++	}
++	return true
++}
+diff --git a/service/strategy_test.go b/service/strategy_test.go
+new file mode 100644
+index 0000000..60cf0d6
+--- /dev/null
++++ b/service/strategy_test.go
+@@ -0,0 +1,91 @@
++package service
++
++import (
++	"reflect"
++	"strings"
++	"testing"
++
++	"github.com/lejianwen/rustdesk-api/v2/model"
++	"github.com/lejianwen/rustdesk-api/v2/model/custom_types"
++)
++
++func TestMergeStrategiesPeerOverridesGroup(t *testing.T) {
++	group := &model.Strategy{
++		ConfigOptions: custom_types.AutoStringMap{
++			"enable-audio":       "N",
++			"enable-clipboard":   "N",
++			"approve-mode":       "password",
++			"auto-disconnect":    "",
++			"allow-only-cm-open": "Y",
++		},
++		Extra:      custom_types.AutoStringMap{"watermark": "group"},
++		ModifiedAt: 100,
++	}
++	peer := &model.Strategy{
++		ConfigOptions: custom_types.AutoStringMap{
++			"enable-audio": "Y",
++			// 空值表示清除该项, 必须原样下发
++			"enable-clipboard": "",
++		},
++		Extra:      custom_types.AutoStringMap{"watermark": "peer", "tray": "N"},
++		ModifiedAt: 200,
++	}
++	payload, modifiedAt := mergeStrategies(group, peer)
++	if modifiedAt != 200 {
++		t.Fatalf("modifiedAt = %d, want 200", modifiedAt)
++	}
++	want := map[string]string{
++		"enable-audio":       "Y",
++		"enable-clipboard":   "",
++		"approve-mode":       "password",
++		"auto-disconnect":    "",
++		"allow-only-cm-open": "Y",
++	}
++	if !reflect.DeepEqual(payload.ConfigOptions, want) {
++		t.Fatalf("config_options = %v, want %v", payload.ConfigOptions, want)
++	}
++	wantExtra := map[string]string{"watermark": "peer", "tray": "N"}
++	if !reflect.DeepEqual(payload.Extra, wantExtra) {
++		t.Fatalf("extra = %v, want %v", payload.Extra, wantExtra)
++	}
++}
++
++func TestMergeStrategiesWithoutAssignment(t *testing.T) {
++	payload, modifiedAt := mergeStrategies(nil, nil)
++	if payload != nil || modifiedAt != 0 {
++		t.Fatalf("payload = %v, modifiedAt = %d, want nil, 0", payload, modifiedAt)
++	}
++}
++
++func TestMergeStrategiesDropsBlockedOptions(t *testing.T) {
++	group := &model.Strategy{
++		ConfigOptions: custom_types.AutoStringMap{
++			"custom-rendezvous-server": "attacker",
++			"api-server":               "attacker",
++			"key":                      "attacker",
++			"relay-server":             "",
++			"2fa":                      "N",
++			"stop-service":             "Y",
++			"enable-audio":             "N",
++		},
++		ModifiedAt: 100,
++	}
++	payload, _ := mergeStrategies(group, nil)
++	want := map[string]string{"enable-audio": "N"}
++	if !reflect.DeepEqual(payload.ConfigOptions, want) {
++		t.Fatalf("config_options = %v, want %v", payload.ConfigOptions, want)
++	}
++}
++
++func TestCheckStrategyOptionsRejectsBlocked(t *testing.T) {
++	err := checkStrategyOptions(custom_types.AutoStringMap{"enable-audio": "N", "key": "x", "2fa": "Y"})
++	if err == nil {
++		t.Fatal("blocked options must be rejected")
++	}
++	if !strings.Contains(err.Error(), "key") || !strings.Contains(err.Error(), "2fa") {
++		t.Fatalf("error %q should name the blocked options", err)
++	}
++	if err := checkStrategyOptions(custom_types.AutoStringMap{"enable-audio": "N"}); err != nil {
++		t.Fatalf("allowed option rejected: %v", err)
++	}
++}

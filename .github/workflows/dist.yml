@@ -1,0 +1,180 @@
+name: dist
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+env:
+  LIBCLANG_PATH: C:\Program Files\LLVM\bin
+  TRIPLET: x64-windows-static
+  APP_NAME: RustAgent
+
+jobs:
+  dist:
+    runs-on: windows-2022
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: checkout self
+        uses: actions/checkout@v4
+
+      - name: checkout rustdesk
+        uses: actions/checkout@v4
+        with:
+          repository: rustdesk/rustdesk
+          ref: db75331268219adedc271704aab150f109ed751c
+          submodules: recursive
+          fetch-depth: 1
+          path: src
+
+      - name: checkout rustdesk-api
+        uses: actions/checkout@v4
+        with:
+          repository: lejianwen/rustdesk-api
+          ref: c5687e150615bfb00d9d105f0883a2802750a8ad
+          fetch-depth: 1
+          path: api
+
+      - name: apply patches
+        run: |
+          git -C src apply --whitespace=nowarn (Join-Path $env:GITHUB_WORKSPACE 'm1.patch')
+          if ($LASTEXITCODE -ne 0) { Write-Host 'm1.patch failed'; exit 1 }
+          git -C src diff --stat
+          git -C api apply --whitespace=nowarn (Join-Path $env:GITHUB_WORKSPACE 'api.patch')
+          if ($LASTEXITCODE -ne 0) { Write-Host 'api.patch failed'; exit 1 }
+          git -C api status --short | Select-Object -First 20
+
+      - name: toolchain probe
+        run: |
+          go version
+          $g = Get-Command gcc -ErrorAction SilentlyContinue
+          if (-not $g) { $g = Get-Command 'C:/msys64/mingw64/bin/gcc.exe' -ErrorAction SilentlyContinue }
+          if ($g) { Write-Host ("gcc: " + $g.Source); & $g.Source --version | Select-Object -First 1 } else { Write-Host 'NO GCC'; exit 1 }
+
+      - name: build api
+        run: |
+          Push-Location api
+          go env -w CGO_ENABLED=1
+          if (-not (Get-Command gcc -ErrorAction SilentlyContinue)) { $env:PATH = "C:/msys64/mingw64/bin;" + $env:PATH }
+          go env -w GOFLAGS=-mod=mod
+          go mod download 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/go-build.log
+          go build -o rustdesk-api.exe ./cmd 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/go-build.log -Append
+          $code = $LASTEXITCODE
+          Pop-Location
+          if ($code -ne 0) { Get-Content $env:GITHUB_WORKSPACE/go-build.log -Tail 40; exit 1 }
+          Get-Item api/rustdesk-api.exe | Select-Object Name,Length
+
+      - name: rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: vcpkg
+        uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgDirectory: C:/vcpkg
+          vcpkgGitCommitId: 9e593bb18ea69cc5095e012465dcd675a822ed0d
+
+      - name: cache c deps
+        uses: actions/cache@v4
+        with:
+          path: C:/vcpkg/installed
+          key: vcpkg-${{ env.TRIPLET }}-9e593bb-aom-opus-libvpx-libyuv-libjpeg
+
+      - name: c deps
+        run: |
+          if (Test-Path "C:/vcpkg/installed/$env:TRIPLET/lib/vpx.lib") { Write-Host 'cache hit'; exit 0 }
+          New-Item -ItemType Directory -Force C:/vcpkg-classic | Out-Null
+          Push-Location C:/vcpkg-classic
+          & C:/vcpkg/vcpkg install aom opus libvpx libyuv libjpeg-turbo --triplet $env:TRIPLET --x-install-root=C:/vcpkg/installed 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/vcpkg.log
+          $code = $LASTEXITCODE
+          Pop-Location
+          if ($code -ne 0) { exit 1 }
+
+      - name: build client (headless)
+        env:
+          VCPKG_ROOT: C:/vcpkg
+        working-directory: src
+        run: |
+          cargo build --release --locked --features headless --bin rustdesk 2>&1 | Tee-Object -FilePath $env:GITHUB_WORKSPACE/build.log
+          if ($LASTEXITCODE -ne 0) { Get-Content $env:GITHUB_WORKSPACE/build.log -Tail 80; exit 1 }
+
+      - name: assemble package
+        run: |
+          $Out = Join-Path $env:GITHUB_WORKSPACE 'pkg'
+          New-Item -ItemType Directory -Force $Out | Out-Null
+          Copy-Item src/target/release/rustdesk.exe (Join-Path $Out "$env:APP_NAME.exe") -Force
+          foreach ($f in @('custom.txt', 'install.ps1', 'uninstall.ps1', 'README.txt')) {
+            Copy-Item (Join-Path $env:GITHUB_WORKSPACE "dist\$f") $Out -Force
+          }
+          Get-ChildItem $Out | Select-Object Name,Length | Format-Table -AutoSize | Out-String | Write-Host
+          Compress-Archive -Path (Join-Path $Out '*') -DestinationPath (Join-Path $env:GITHUB_WORKSPACE "$env:APP_NAME-dist.zip") -Force
+          Get-Item (Join-Path $env:GITHUB_WORKSPACE "$env:APP_NAME-dist.zip") | Select-Object Name,Length
+
+      - name: smoke test package
+        continue-on-error: true
+        run: |
+          $log = Join-Path $env:GITHUB_WORKSPACE 'dist-report.txt'
+          $fails = @()
+          function Check([string]$n, [bool]$c, [string]$d) {
+            $line = if ($c) { "PASS  $n :: $d" } else { "FAIL  $n :: $d"; $script:fails += $n }
+            Write-Host $line; $line | Add-Content $log
+          }
+          "==== install ====" | Add-Content $log
+          & (Join-Path $env:GITHUB_WORKSPACE 'pkg\install.ps1') -Server '127.0.0.1' -Key 'distSmokeTestKey=' -Password 'Dist!Smoke2026' *>&1 |
+            ForEach-Object { $_.ToString() } | Tee-Object -FilePath $log -Append
+          $A = 'RustAgent'
+          $exe = "C:\Program Files\$A\$A.exe"
+          Start-Sleep -Seconds 10
+          $svc = Get-Service -Name $A -ErrorAction SilentlyContinue
+          Check 'service-running' ([bool]($svc -and $svc.Status -eq 'Running')) ([string]$svc.Status)
+          Check 'exe-in-program-files' (Test-Path $exe) $exe
+          $files = @(Get-ChildItem "C:\Program Files\$A" -File | ForEach-Object { $_.Name })
+          Check 'install-dir-exe-and-custom' (($files -contains "$A.exe") -and ($files -contains 'custom.txt') -and $files.Count -eq 2) ($files -join ',')
+          $userCfg = Join-Path $env:APPDATA "$A\config\${A}2.toml"
+          Check 'user-config-app-dir' (Test-Path $userCfg) $userCfg
+          $sysCfg = Join-Path $env:SystemRoot "System32\config\systemprofile\AppData\Roaming\$A\config\${A}2.toml"
+          Check 'system-config-app-dir' (Test-Path $sysCfg) $sysCfg
+          $reg = (Get-ItemProperty "HKLM:\SOFTWARE\$A\InstallState\$A" -ErrorAction SilentlyContinue).InstallLocation
+          Check 'installstate-registry' ($reg -eq "C:\Program Files\$A\") ([string]$reg)
+          $procs = @(Get-CimInstance Win32_Process -Filter "Name='$A.exe'" -ErrorAction SilentlyContinue)
+          Check 'processes-running' ($procs.Count -ge 1) ("$($procs.Count) process(es): " + (($procs | ForEach-Object { "sid=$($_.SessionId) $($_.CommandLine)" }) -join ' ; '))
+          $gui = @(Get-Process -Name $A -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 })
+          Check 'no-visible-window' ($gui.Count -eq 0) "windowed procs=$($gui.Count)"
+          $id = (& $exe --get-id 2>&1 | Out-String).Trim()
+          Check 'get-id' ($id -match '^\d{6,}$') "[$id]"
+          $opt = (& $exe --option custom-rendezvous-server 2>&1 | Out-String).Trim()
+          Check 'config-read-by-client' ($opt -eq '127.0.0.1') "[$opt]"
+          $ft = (& $exe --option enable-file-transfer 2>&1 | Out-String).Trim()
+          "INFO  enable-file-transfer = [$ft]" | Add-Content $log
+          "==== uninstall ====" | Add-Content $log
+          & (Join-Path $env:GITHUB_WORKSPACE 'pkg\uninstall.ps1') *>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath $log -Append
+          Start-Sleep -Seconds 5
+          Check 'service-gone' (-not (Get-Service -Name $A -ErrorAction SilentlyContinue)) 'sc query empty'
+          Check 'install-dir-gone' (-not (Test-Path "C:\Program Files\$A")) 'dir removed'
+          Check 'user-config-gone' (-not (Test-Path "$env:APPDATA\$A")) 'appdata removed'
+          Check 'registry-gone' (-not (Test-Path "HKLM:\SOFTWARE\$A")) 'hklm key removed'
+          "==== summary ====" | Add-Content $log
+          if ($script:fails.Count -eq 0) { 'ALL DIST CHECKS PASSED' | Add-Content $log; exit 0 }
+          ("FAILED: " + ($script:fails -join ', ')) | Add-Content $log
+          exit 1
+
+      - name: publish
+        if: always()
+        run: |
+          foreach ($f in @('dist-report.txt', 'build.log', 'go-build.log', 'vcpkg.log', 'RustAgent-dist.zip', 'rustdesk-api.exe')) {
+            if (-not (Test-Path $f)) { '' | Set-Content $f }
+          }
+          Copy-Item api/rustdesk-api.exe . -ErrorAction SilentlyContinue
+          Get-FileHash RustAgent-dist.zip -Algorithm SHA256 -ErrorAction SilentlyContinue |
+            ForEach-Object { "RustAgent-dist.zip  " + $_.Hash } | Set-Content SHA256SUMS.txt
+          Get-FileHash rustdesk-api.exe -Algorithm SHA256 -ErrorAction SilentlyContinue |
+            ForEach-Object { "rustdesk-api.exe     " + $_.Hash } | Add-Content SHA256SUMS.txt
+          Get-ChildItem RustAgent-dist.zip, rustdesk-api.exe, dist-report.txt | Select-Object Name,Length
+          git config user.name m0
+          git config user.email m0@users.noreply.github.com
+          git checkout --orphan dist-out
+          git add -f RustAgent-dist.zip rustdesk-api.exe dist-report.txt SHA256SUMS.txt build.log go-build.log vcpkg.log
+          git commit -m "dist: package [skip ci]"
+          git push -f origin dist-out
